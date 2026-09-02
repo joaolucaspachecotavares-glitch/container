@@ -14,6 +14,7 @@ import { Location } from "@/components/sections/Location";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { LeadGateModal } from "@/components/lead/LeadGateModal";
 
 export default function HomePage() {
   return (
@@ -46,6 +47,7 @@ export default function HomePage() {
 
       <Footer />
       <WhatsAppFloat />
+      <LeadGateModal />
     </>
   );
 }

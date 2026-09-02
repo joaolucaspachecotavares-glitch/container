@@ -46,20 +46,23 @@ src/
     sitemap.ts / robots.ts
     icon.svg            favicon
     opengraph-image.tsx imagem social gerada em build
+    api/lead/route.ts   endpoint que grava o lead no Postgres
+    admin/              painel de leads (Basic Auth) + /admin/export (CSV)
+  middleware.ts         protege /admin com usuário e senha
   components/
     layout/             Header, Footer, WhatsAppFloat, Logo
     sections/           Hero, Concept, Benefits, Studios, GallerySection,
                         InteriorTour, Process, Amenities, Sustainability,
                         Location, Testimonials, Faq, FinalCta
     gallery/            Gallery (filtros + mosaico), GalleryLightbox
-    forms/              InterestForm
+    lead/               LeadGateModal (modal de entrada na 1ª visita)
     ui/                 Button, Badge, Section, Container, Accordion,
                         Reveal, SmartImage
   data/                 studios.ts, gallery.ts, amenities.ts, faq.ts,
                         testimonials.ts, benefits.ts, interior-tour.ts, process.ts
   config/
     site.ts             ⭐ configuração central (contatos, localização, flags)
-  lib/                  cn.ts, whatsapp.ts
+  lib/                  cn.ts, whatsapp.ts, db.ts, lead.ts
 public/
   images/brand|containers|studios|location/
 IMAGENS.md              guia completo de troca de fotos
@@ -161,14 +164,66 @@ Para usar uma foto real: apague esse arquivo e coloque um
 
 ---
 
+## Captura de leads (modal de entrada)
+
+Na **primeira visita**, um modal pede Nome, Celular e E-mail (com aceite da
+política de privacidade). Ao enviar, os dados vão para um banco Postgres.
+O visitante pode fechar em "Agora não" — o modal não volta a aparecer
+(controle por `localStorage`, chave `bls_lead_v1`).
+
+O botão do fim da página (seção "Vamos conversar") é **só o link do WhatsApp** —
+não tem mais formulário.
+
+### 1. Criar o banco (Vercel Postgres / Neon) — ~1 min
+
+1. No painel da Vercel, abra o projeto → aba **Storage** → **Create Database**.
+2. Escolha **Postgres (Neon)** → **Continue** → região mais próxima → **Create**.
+3. Em **Connect Project**, conecte ao projeto `container` nos ambientes
+   Production, Preview e Development.
+   → Isso injeta `POSTGRES_URL` (e afins) automaticamente. **Nada mais a fazer** —
+   a tabela `leads` é criada sozinha no primeiro envio.
+
+### 2. Definir a senha do painel `/admin`
+
+Em **Settings → Environment Variables**, adicione:
+
+| Variável | Valor |
+|---|---|
+| `ADMIN_PASSWORD` | uma senha forte (obrigatório) |
+| `ADMIN_USER` | opcional, padrão `admin` |
+
+Faça **Redeploy** para as variáveis entrarem em vigor.
+
+### 3. Ver e exportar os leads
+
+- Acesse **`/admin`** — o navegador pede usuário e senha (as de cima).
+- Tabela com todos os leads (mais recentes primeiro) + botão **Baixar CSV**.
+- `/admin` e `/api` ficam fora do Google (`robots.txt` + `noindex`).
+
+### Rodar localmente com banco
+
+Crie `.env.local` (veja `.env.example`) com:
+
+```bash
+POSTGRES_URL=postgres://...        # string "pooled" do Neon/Vercel
+ADMIN_PASSWORD=alguma-senha
+```
+
+Depois de criar o banco na Vercel você pode puxar as variáveis com
+`vercel env pull .env.local`. Sem `POSTGRES_URL`, o modal responde com erro
+honesto (não finge que salvou) e o `/api/lead` retorna 503.
+
+---
+
 ## Deploy na Vercel
 
 1. Suba o projeto para um repositório Git (GitHub/GitLab/Bitbucket).
 2. Em [vercel.com](https://vercel.com) → **Add New → Project** → importe o repositório.
 3. A Vercel detecta Next.js automaticamente. Não é necessário configurar build.
-4. **Environment Variables** (opcional):
-   - `NEXT_PUBLIC_SITE_URL` — URL pública final (ex.: `https://boxlivingstudios.com.br`).
-     Usada em metadata, sitemap e JSON-LD.
+4. **Environment Variables**:
+   - `NEXT_PUBLIC_SITE_URL` — URL pública final (ex.: `https://boxlivingstudios.com.br`). Opcional.
+   - `POSTGRES_URL` — criado automaticamente ao adicionar o banco (ver seção acima).
+   - `ADMIN_PASSWORD` — senha do painel `/admin` (obrigatório para o painel funcionar).
 5. **Deploy**. Depois, conecte o domínio em **Settings → Domains**.
 
 Deploy por CLI:
