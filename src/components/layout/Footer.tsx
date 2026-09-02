@@ -12,7 +12,7 @@ export function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Logo variant="light" width={168} />
+            <Logo variant="light" width={132} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream">
               Studios mobiliados construidos a partir de containers. Design
               inteligente, conforto e arquitetura sustentavel.

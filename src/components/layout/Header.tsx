@@ -40,7 +40,7 @@ export function Header() {
     >
       <Container className="flex h-20 items-center justify-between">
         <a href="#top" className="flex items-center" aria-label="Box Living Studios, ir para o topo">
-          <Logo width={156} />
+          <Logo width={76} />
         </a>
 
         <nav aria-label="Navegacao principal" className="hidden lg:block">

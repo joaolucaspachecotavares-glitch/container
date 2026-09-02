@@ -9,20 +9,11 @@ interface LogoProps {
   width?: number;
 }
 
-/**
- * Logo da marca.
- * Arquivo em /public/images/brand/box-living-logo.svg (placeholder editorial).
- * Para usar o logo oficial em PNG, veja instrucoes no README ("Trocar o logo").
- * A versao "light" usa o logo monocromatico claro para fundos escuros.
- */
-/** Proporcao do arquivo SVG do logo (viewBox 330 x 104). */
-const LOGO_ASPECT = 330 / 104;
+/** Logo oficial recortado do arquivo fornecido pela marca. */
+const LOGO_ASPECT = 820 / 650;
 
 export function Logo({ className, variant = "default", width = 168 }: LogoProps) {
-  const src =
-    variant === "light"
-      ? "/images/brand/box-living-logo-light.svg"
-      : "/images/brand/box-living-logo.svg";
+  const src = "/images/brand/box-living-logo-studios.png";
 
   return (
     <Image
@@ -32,7 +23,11 @@ export function Logo({ className, variant = "default", width = 168 }: LogoProps)
       height={Math.round(width / LOGO_ASPECT)}
       priority
       className={cn("h-auto w-auto", className)}
-      style={{ width, height: "auto" }}
+      style={{
+        width,
+        height: "auto",
+        filter: variant === "light" ? "brightness(0) invert(1)" : undefined,
+      }}
     />
   );
 }
