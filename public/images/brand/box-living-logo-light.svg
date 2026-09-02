@@ -12,8 +12,8 @@
     <polygon points="56,55 63,58.5 63,65 56,61.5" fill="#f4f0e6" fill-opacity="0.06" />
   </g>
 
-  <g font-family="'Manrope','Segoe UI',system-ui,sans-serif" fill="#f4f0e6">
+  <g font-family="'Manrope','Segoe UI',system-ui,sans-serif" fill="#f6f2e9">
     <text x="72" y="49" font-size="30" font-weight="800" letter-spacing="0.5">BOXLIVING</text>
-    <text x="73" y="69" font-size="12.5" font-weight="600" letter-spacing="7" fill="#e3cba7">RESIDENCE</text>
+    <text x="73" y="69" font-size="12.5" font-weight="600" letter-spacing="7" fill="#f6f2e9" fill-opacity="0.92">RESIDENCE</text>
   </g>
 </svg>

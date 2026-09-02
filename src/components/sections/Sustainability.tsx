@@ -40,7 +40,7 @@ export function Sustainability() {
             description="Sem promessas vazias. Aqui esta o que a construcao modular com containers realmente representa."
             tone="light"
           />
-          <p className="mt-6 text-sm leading-relaxed text-cream/70">
+          <p className="mt-6 text-sm leading-relaxed text-cream">
             Nao divulgamos percentuais de reducao, neutralidade de carbono ou
             certificacoes sem evidencia. Quando esses dados existirem e forem
             verificados, eles aparecerao aqui.
@@ -54,7 +54,7 @@ export function Sustainability() {
               <Reveal
                 key={pillar.title}
                 delay={index * 60}
-                className="rounded-card border border-cream/15 bg-cream/5 p-5"
+                className="rounded-card border border-cream/25 bg-cream/5 p-5"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cream/10 text-cream">
                   <Icon className="h-5 w-5" aria-hidden="true" />
@@ -62,7 +62,7 @@ export function Sustainability() {
                 <h3 className="mt-3 text-base font-semibold text-cream">
                   {pillar.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-cream/70">
+                <p className="mt-1.5 text-sm leading-relaxed text-cream">
                   {pillar.description}
                 </p>
               </Reveal>

@@ -8,12 +8,12 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-olive-dark text-cream/80">
+    <footer className="bg-olive-dark text-cream">
       <Container className="py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Logo variant="light" width={168} />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/70">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream">
               Studios mobiliados construidos a partir de containers. Design
               inteligente, conforto e arquitetura sustentavel.
             </p>
@@ -26,7 +26,10 @@ export function Footer() {
             <ul className="mt-4 space-y-2 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="transition-colors hover:text-cream">
+                  <a
+                    href={link.href}
+                    className="text-cream underline-offset-4 transition-colors hover:underline"
+                  >
                     {link.label}
                   </a>
                 </li>
@@ -44,7 +47,7 @@ export function Footer() {
                   href={buildWhatsAppUrl(defaultWhatsAppMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-cream"
+                  className="inline-flex items-center gap-2 text-cream underline-offset-4 transition-colors hover:underline"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   {siteConfig.contact.whatsappLabel}
@@ -53,7 +56,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-cream"
+                  className="inline-flex items-center gap-2 text-cream underline-offset-4 transition-colors hover:underline"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   {siteConfig.contact.email}
@@ -65,7 +68,7 @@ export function Footer() {
                     href={siteConfig.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 transition-colors hover:text-cream"
+                    className="inline-flex items-center gap-2 text-cream underline-offset-4 transition-colors hover:underline"
                   >
                     <Instagram className="h-4 w-4" aria-hidden="true" />
                     {siteConfig.social.instagramHandle}
@@ -76,21 +79,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-cream/15 pt-6 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-cream/25 pt-6 text-xs text-cream sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {siteConfig.name}. Todos os direitos reservados.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <a
               href={siteConfig.privacyPolicyUrl}
-              className="transition-colors hover:text-cream"
+              className="text-cream underline-offset-4 transition-colors hover:underline"
             >
               Politica de privacidade
             </a>
           </div>
         </div>
 
-        <p className="mt-6 max-w-3xl text-[11px] leading-relaxed text-cream/45">
+        <p className="mt-6 max-w-3xl text-[11px] leading-relaxed text-cream">
           {siteConfig.contentDisclaimer}
         </p>
       </Container>

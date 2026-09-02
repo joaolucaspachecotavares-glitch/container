@@ -84,7 +84,7 @@ export function SectionHeader({
         <p
           className={cn(
             "mt-4 text-lg leading-relaxed",
-            tone === "dark" ? "text-ink-soft" : "text-cream/80",
+            tone === "dark" ? "text-ink-soft" : "text-cream",
           )}
         >
           {description}
