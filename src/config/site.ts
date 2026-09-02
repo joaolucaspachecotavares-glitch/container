@@ -9,13 +9,37 @@
  * ============================================================================
  */
 
+/** Dominio de producao usado como fallback final. PREENCHER: dominio real. */
+const PRODUCTION_DOMAIN = "https://boxlivingstudios.com.br";
+
+/**
+ * Resolve a URL canonica do site de forma segura (nunca retorna string vazia,
+ * o que quebraria `new URL()` no build da Vercel).
+ * Ordem: NEXT_PUBLIC_SITE_URL -> dominio de producao da Vercel -> URL do deploy
+ * -> dominio de producao fixo.
+ */
+function resolveSiteUrl(): string {
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    process.env.VERCEL_URL,
+  ];
+
+  for (const raw of candidates) {
+    const value = raw?.trim();
+    if (!value) continue;
+    const withProtocol = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    return withProtocol.replace(/\/$/, "");
+  }
+
+  return PRODUCTION_DOMAIN;
+}
+
 export const siteConfig = {
   name: "Box Living Studios",
   shortName: "Box Living",
   domain: "boxlivingstudios.com.br", // PREENCHER: dominio final
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-    "https://boxlivingstudios.com.br",
+  url: resolveSiteUrl(),
 
   description:
     "Studios mobiliados construidos a partir de containers, com design inteligente, conforto e arquitetura sustentavel. Consulte disponibilidade e agende uma visita.",
