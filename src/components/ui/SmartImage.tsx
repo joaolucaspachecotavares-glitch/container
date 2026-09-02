@@ -1,0 +1,72 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { ImageOff } from "lucide-react";
+import { cn } from "@/lib/cn";
+
+interface SmartImageProps {
+  src: string;
+  alt: string;
+  /** Proporcao css, ex.: "4/3", "16/10", "3/4", "1/1". */
+  ratio?: string;
+  className?: string;
+  imageClassName?: string;
+  sizes?: string;
+  /** Apenas para a imagem principal acima da dobra. */
+  priority?: boolean;
+  /** Rotulo do placeholder (o que colocar aqui). */
+  placeholderLabel?: string;
+  fill?: boolean;
+}
+
+/**
+ * next/image com fallback elegante: se o arquivo real ainda nao existir
+ * (erro de carregamento), exibe um placeholder de marca com o nome esperado
+ * do arquivo. A ausencia de uma imagem nunca quebra o layout.
+ */
+export function SmartImage({
+  src,
+  alt,
+  ratio = "4/3",
+  className,
+  imageClassName,
+  sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
+  priority = false,
+  placeholderLabel,
+}: SmartImageProps) {
+  const [failed, setFailed] = useState(false);
+  const label = placeholderLabel ?? src.split("/").pop() ?? "imagem";
+
+  return (
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-card bg-line/60",
+        className,
+      )}
+      style={{ aspectRatio: ratio }}
+    >
+      {failed ? (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(135deg,rgba(60,74,38,0.06)_0px,rgba(60,74,38,0.06)_10px,transparent_10px,transparent_20px)] p-4 text-center">
+          <ImageOff className="h-6 w-6 text-olive/50" aria-hidden="true" />
+          <span className="text-xs font-medium text-ink-soft">
+            Foto real da Box Living
+          </span>
+          <code className="rounded bg-surface/80 px-2 py-0.5 text-[11px] text-ink-soft">
+            {label}
+          </code>
+        </div>
+      ) : (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={cn("object-cover", imageClassName)}
+          onError={() => setFailed(true)}
+        />
+      )}
+    </div>
+  );
+}

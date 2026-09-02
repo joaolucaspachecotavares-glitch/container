@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 104" role="img" aria-label="Box Living Studios">
+  <title>Box Living Studios</title>
+  <!-- ===================================================================
+       PLACEHOLDER EDITORIAL do logo da Box Living Studios.
+       Recriacao aproximada a partir da referencia do cliente (modulo verde
+       sobre modulo de madeira + palmeira + assinatura tipografica).
+       Substitua por box-living-logo.svg oficial OU ajuste o componente
+       src/components/layout/Logo.tsx para apontar para um PNG.
+       ==================================================================== -->
+  <g>
+    <!-- sombra do terreno -->
+    <ellipse cx="60" cy="80" rx="52" ry="6" fill="#20231d" opacity="0.10" />
+
+    <!-- modulo de madeira (inferior) -->
+    <g>
+      <rect x="6" y="46" width="74" height="32" rx="2" fill="#c88f4e" />
+      <rect x="6" y="46" width="74" height="32" rx="2" fill="none" stroke="#a26f36" stroke-width="1.5" />
+      <g stroke="#a26f36" stroke-width="1.4" opacity="0.7">
+        <line x1="16" y1="49" x2="16" y2="75" />
+        <line x1="26" y1="49" x2="26" y2="75" />
+        <line x1="36" y1="49" x2="36" y2="75" />
+        <line x1="56" y1="49" x2="56" y2="75" />
+        <line x1="66" y1="49" x2="66" y2="75" />
+      </g>
+      <rect x="40" y="52" width="14" height="20" rx="1" fill="#2f3b1f" opacity="0.85" />
+    </g>
+
+    <!-- modulo verde (superior) -->
+    <g>
+      <rect x="52" y="24" width="66" height="28" rx="2" fill="#3c4a26" />
+      <rect x="52" y="24" width="66" height="28" rx="2" fill="none" stroke="#263019" stroke-width="1.5" />
+      <rect x="60" y="30" width="16" height="12" rx="1" fill="#f6f2e9" opacity="0.9" />
+      <g stroke="#263019" stroke-width="1.3" opacity="0.6">
+        <line x1="92" y1="27" x2="92" y2="49" />
+        <line x1="100" y1="27" x2="100" y2="49" />
+        <line x1="108" y1="27" x2="108" y2="49" />
+      </g>
+    </g>
+
+    <!-- palmeira -->
+    <g stroke="#3c4a26" stroke-linecap="round" fill="none">
+      <path d="M120 78 C122 64 124 52 123 40" stroke-width="3" />
+      <g stroke-width="3">
+        <path d="M123 40 C114 33 106 32 99 35" />
+        <path d="M123 40 C132 33 140 33 147 37" />
+        <path d="M123 40 C118 30 116 22 118 15" />
+        <path d="M123 40 C130 31 137 27 145 26" />
+        <path d="M123 40 C112 36 104 38 98 43" />
+      </g>
+    </g>
+  </g>
+
+  <!-- assinatura tipografica -->
+  <g fill="#2f3b1f" font-family="'Manrope','Segoe UI',system-ui,sans-serif">
+    <text x="150" y="52" font-size="30" font-weight="800" letter-spacing="0.5">BOXLIVING</text>
+    <g>
+      <line x1="150" y1="68" x2="176" y2="68" stroke="#2f3b1f" stroke-width="1.4" />
+      <text x="181" y="72" font-size="12.5" font-weight="600" letter-spacing="4">STUDIOS</text>
+      <line x1="268" y1="68" x2="294" y2="68" stroke="#2f3b1f" stroke-width="1.4" />
+    </g>
+  </g>
+</svg>

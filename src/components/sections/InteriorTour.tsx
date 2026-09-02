@@ -1,0 +1,67 @@
+import { Check } from "lucide-react";
+import { Section, SectionHeader } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
+import { SmartImage } from "@/components/ui/SmartImage";
+import { interiorBlocks } from "@/data/interior-tour";
+import { cn } from "@/lib/cn";
+
+export function InteriorTour() {
+  return (
+    <Section id="tour" tone="white">
+      <SectionHeader
+        eyebrow="Tour visual"
+        title="Por dentro de um studio Box Living"
+        description="Detalhes reais dos ambientes que voce vai usar todos os dias."
+      />
+
+      <div className="mt-14 space-y-16 lg:space-y-24">
+        {interiorBlocks.map((block, index) => {
+          const reversed = index % 2 === 1;
+          return (
+            <div
+              key={block.title}
+              className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
+            >
+              <Reveal className={cn(reversed && "lg:order-2")}>
+                <SmartImage
+                  src={block.image}
+                  alt={block.imageAlt}
+                  ratio="4/3"
+                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  className="shadow-soft"
+                  placeholderLabel={block.image.split("/").pop()}
+                />
+              </Reveal>
+
+              <Reveal delay={100} className={cn(reversed && "lg:order-1")}>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
+                  {block.eyebrow}
+                </p>
+                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                  {block.title}
+                </h3>
+                <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">
+                  {block.description}
+                </p>
+                <ul className="mt-6 space-y-2.5">
+                  {block.highlights.map((highlight) => (
+                    <li
+                      key={highlight}
+                      className="flex items-start gap-2.5 text-sm font-medium text-ink"
+                    >
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-olive"
+                        aria-hidden="true"
+                      />
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
