@@ -276,7 +276,7 @@ export function InterestForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-pill bg-olive px-7 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-olive-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-dark disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-pill bg-olive px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-olive-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-dark disabled:opacity-60 sm:w-auto"
       >
         {status === "loading" ? (
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />

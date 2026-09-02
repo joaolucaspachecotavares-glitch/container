@@ -119,16 +119,22 @@ referência do cliente.
    `width * (60 / 168)`. Se o seu PNG tiver outra proporção, atualize os
    números `60` e `168` para as dimensões reais do arquivo.
 
+> O placeholder atual usa a assinatura **"BOXLIVING RESIDENCE"** (da referência
+> enviada). O nome da marca nos textos do site continua **"Box Living Studios"**
+> — ajuste em `src/config/site.ts` (`siteConfig.name`) se quiser unificar.
+
 ### Opção 2 — manter SVG
 
 Substitua o conteúdo dos arquivos `.svg` existentes. Mantenha o `viewBox`
-proporcional (~2.8:1) para não distorcer no cabeçalho/rodapé.
+proporcional (~3.17:1, `330 x 104`) para não distorcer no cabeçalho/rodapé. Se
+mudar a proporção, atualize `LOGO_ASPECT` em `src/components/layout/Logo.tsx`.
 
-### Conferir a cor da marca
+### Cor da marca
 
-O verde principal está em `src/app/globals.css` como `--color-olive`.
-Abra o logo oficial, extraia o verde-oliva com um conta-gotas e ajuste o token
-se necessário — mantendo contraste **WCAG AA** com os textos claros.
+Verde-assinatura: **Suvinil "Trilha na Mata" (N874) = `#6d7c5f`**, em
+`src/app/globals.css` como `--color-olive`. Para textos, botões e rodapé o site
+usa `--color-olive-dark` (`#384a2c`, o mesmo verde escurecido) para garantir
+contraste **WCAG AA**. Ajuste os dois tokens juntos se trocar o verde.
 
 ---
 

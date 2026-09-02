@@ -7,19 +7,20 @@
  *  TOKENS DE MARCA - BOX LIVING STUDIOS
  * ============================================================================
  *  Ajuste as cores aqui. Elas alimentam o tailwind.config.ts.
- *  Verde principal conferido a partir do logo (verde-oliva do modulo superior).
- *  Contraste texto x fundo validado para WCAG AA.
+ *  Verde-assinatura: Suvinil "Trilha na Mata" (N874) = #6d7c5f.
+ *  Para textos e fundos escuros usamos uma versao escurecida do mesmo verde
+ *  (--color-olive-dark), garantindo contraste WCAG AA.
  * ============================================================================
  */
 :root {
-  --color-olive: #3c4a26; /* verde-oliva principal (logo) */
-  --color-olive-dark: #263019; /* verde escuro para contraste */
-  --color-terracotta: #b77a32; /* dourado/terracota inspirado no container de madeira */
-  --color-cream: #f6f2e9; /* off-white / creme de fundo */
+  --color-olive: #6d7c5f; /* verde-assinatura - Suvinil "Trilha na Mata" N874 */
+  --color-olive-dark: #384a2c; /* Trilha na Mata escurecido - textos, botoes, rodape */
+  --color-terracotta: #9c6a33; /* madeira/mel do logo (honey) - legivel em creme e branco */
+  --color-cream: #f4f0e6; /* off-white / creme quente (fundo do logo) */
   --color-surface: #ffffff; /* branco puro para cards */
-  --color-ink: #20231d; /* texto principal */
-  --color-ink-soft: #5c6154; /* texto secundario (AA sobre creme e branco) */
-  --color-line: #e4ddcd; /* linhas e bordas discretas */
+  --color-ink: #29311f; /* texto principal - quase-preto esverdeado */
+  --color-ink-soft: #5e6253; /* texto secundario (AA sobre creme e branco) */
+  --color-line: #e6dfcd; /* linhas e bordas discretas */
 }
 
 @layer base {

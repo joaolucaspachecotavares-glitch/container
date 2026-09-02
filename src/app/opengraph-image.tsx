@@ -21,8 +21,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          backgroundColor: "#3c4a26",
-          color: "#f6f2e9",
+          backgroundColor: "#384a2c",
+          color: "#f4f0e6",
           fontFamily: "sans-serif",
         }}
       >
@@ -32,7 +32,7 @@ export default function OpengraphImage() {
               width: 44,
               height: 44,
               borderRadius: 10,
-              backgroundColor: "#c88f4e",
+              backgroundColor: "#c99a5b",
             }}
           />
           <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: 1 }}>
@@ -44,12 +44,12 @@ export default function OpengraphImage() {
           <span style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.1 }}>
             Um novo jeito de morar.
           </span>
-          <span style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.1, color: "#e7cfa9" }}>
+          <span style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.1, color: "#dcc39a" }}>
             Compacto, completo e sustentavel.
           </span>
         </div>
 
-        <span style={{ fontSize: 26, color: "#d8d3c4" }}>
+        <span style={{ fontSize: 26, color: "#d9d3c2" }}>
           Studios mobiliados feitos a partir de containers
         </span>
       </div>
