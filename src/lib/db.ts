@@ -18,12 +18,23 @@ type Sql = ReturnType<typeof postgres>;
 let client: Sql | null = null;
 
 function connectionString(): string | null {
-  return (
+  // Nomes padrao.
+  const direct =
     process.env.POSTGRES_URL ||
     process.env.DATABASE_URL ||
-    process.env.POSTGRES_PRISMA_URL ||
-    null
+    process.env.POSTGRES_PRISMA_URL;
+  if (direct) return direct;
+
+  // Fallback: integracoes (ex.: Neon na Vercel) prefixam as variaveis com o
+  // nome do banco, ex. "boxliving_POSTGRES_URL". Pega a versao pooled.
+  const keys = Object.keys(process.env);
+  const pooled = keys.find(
+    (k) => /_POSTGRES_URL$/.test(k) && !/NON_POOLING|NO_SSL/.test(k),
   );
+  if (pooled && process.env[pooled]) return process.env[pooled] as string;
+
+  const anyUrl = keys.find((k) => /_(POSTGRES_URL|DATABASE_URL)$/.test(k));
+  return anyUrl ? (process.env[anyUrl] as string) ?? null : null;
 }
 
 /** true quando ha um banco configurado. */
