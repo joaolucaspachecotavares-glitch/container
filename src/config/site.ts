@@ -50,8 +50,8 @@ export const siteConfig = {
    */
   contact: {
     // Formato internacional apenas com digitos: 55 + DDD + numero.
-    whatsapp: "5599999999999", // PREENCHER: numero real de WhatsApp
-    whatsappLabel: "(00) 00000-0000", // PREENCHER: numero formatado para exibicao
+    whatsapp: "5548988217710", // WhatsApp corporativo Box Living
+    whatsappLabel: "(48) 98821-7710", // numero formatado para exibicao
     email: "contato@boxlivingstudios.com.br", // PREENCHER: e-mail real
   },
 
