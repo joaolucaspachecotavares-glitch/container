@@ -51,9 +51,9 @@ export const studios: Studio[] = [
     ],
     status: "disponivel",
     price: null, // PREENCHER: valor mensal ou manter null para "Consulte valores"
-    image: "/images/studios/studio-compacto.webp",
+    image: "/images/studios/studio-compacto.png",
     imageAlt:
-      "Interior de studio compacto da Box Living com cama, area de estar e cozinha integrada.",
+      "Interior de studio compacto da Box Living com cama, cozinha integrada, banheiro e marcenaria em madeira.",
   },
   {
     id: "studio-plus",
@@ -68,9 +68,9 @@ export const studios: Studio[] = [
     ],
     status: "ultimas-unidades",
     price: null, // PREENCHER
-    image: "/images/studios/studio-plus.webp",
+    image: "/images/studios/studio-plus.png",
     imageAlt:
-      "Studio Plus da Box Living com marcenaria planejada, bancada de trabalho e varanda.",
+      "Studio Plus da Box Living com cama, cozinha integrada, banheiro e varanda com vista para a area verde.",
   },
   {
     id: "studio-duo",
@@ -85,8 +85,8 @@ export const studios: Studio[] = [
     ],
     status: "disponivel",
     price: null, // PREENCHER
-    image: "/images/studios/studio-duo.webp",
+    image: "/images/studios/studio-duo.png",
     imageAlt:
-      "Studio Duo da Box Living, com layout amplo para duas pessoas e area externa.",
+      "Studio Duo da Box Living com cama, cozinha integrada, banheiro e area de circulacao ampla.",
   },
 ];

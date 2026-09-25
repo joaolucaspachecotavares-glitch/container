@@ -65,7 +65,7 @@ export function Hero() {
           <div className="relative">
             <SmartImage
               src="/images/containers/hero-container.webp"
-              alt="Studio da Box Living construido a partir de container, com revestimento de madeira e amplas janelas ao entardecer."
+              alt="Fachada dos studios Box Living construidos a partir de containers, iluminada ao entardecer e integrada ao paisagismo."
               ratio="16/10"
               priority
               sizes="(min-width: 1024px) 48vw, 100vw"
