@@ -8,12 +8,12 @@ export function Concept() {
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <Reveal>
           <SmartImage
-            src="/images/containers/fachada-01.webp"
-            alt="Fachada de um studio Box Living, com estrutura de container revestida em madeira e integrada ao paisagismo."
-            ratio="4/3"
+            src="/images/containers/conceito-vista-geral.webp"
+            alt="Vista geral do projeto Box Living, com studios em containers, jardim central, unidades superiores e estacionamento."
+            ratio="5/7"
             sizes="(min-width: 1024px) 46vw, 100vw"
             className="shadow-soft"
-            placeholderLabel="fachada-01.webp"
+            placeholderLabel="conceito-vista-geral.webp"
           />
         </Reveal>
 

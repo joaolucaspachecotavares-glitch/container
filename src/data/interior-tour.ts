@@ -39,21 +39,21 @@ export const interiorBlocks: InteriorBlock[] = [
     highlights: [
       "Cama de casal e roupeiro amplo",
       "Separacao visual do estar",
-      "Janela com boa vedacao e blackout",
+      "Janela com boa vedação e blackout",
     ],
   },
   {
     eyebrow: "Banheiro",
     title: "Compacto, mas nada apertado",
     description:
-      "Layout otimizado com box amplo, nichos embutidos e ventilacao adequada. Revestimentos neutros que combinam com qualquer estilo.",
+      "Layout otimizado com box amplo, nichos embutidos e ventilação adequada. Revestimentos neutros que combinam com qualquer estilo.",
     image: "/images/containers/banheiro-01.webp",
     imageAlt:
-      "Banheiro de studio Box Living com box de vidro, nichos embutidos e revestimento neutro.",
+      "Banheiro de studio Box Living com bancada ampla, espelho iluminado, box de vidro e revestimento neutro.",
     highlights: [
       "Box de vidro e chuveiro com aquecimento",
-      "Nichos e armario sob a bancada",
-      "Ventilacao natural ou exaustao",
+      "Nichos e armário sob a bancada",
+      "Ventilação natural ou exaustão",
     ],
   },
 ];

@@ -41,41 +41,25 @@ export const studios: Studio[] = [
   {
     id: "studio-compacto",
     name: "Studio Compacto",
-    area: "A confirmar", // PREENCHER: metragem real
+    area: "20 m²", // PREENCHER: metragem real
     capacity: "1 a 2 pessoas",
     includes: [
-      "Cama de casal e roupeiro",
+      "Cama de solteiro e roupeiro",
       "Cozinha equipada com cooktop e geladeira",
       "Banheiro completo com aquecimento",
-      "Ar-condicionado e ventilacao cruzada",
+      "Ar-condicionado e ventilação cruzada",
     ],
     status: "disponivel",
-    price: null, // PREENCHER: valor mensal ou manter null para "Consulte valores"
+    price: 1500.00,
     image: "/images/studios/studio-compacto.png",
     imageAlt:
       "Interior de studio compacto da Box Living com cama, cozinha integrada, banheiro e marcenaria em madeira.",
   },
-  {
-    id: "studio-plus",
-    name: "Studio Plus",
-    area: "A confirmar", // PREENCHER
-    capacity: "1 a 2 pessoas",
-    includes: [
-      "Ambiente de dormir separado por marcenaria",
-      "Bancada ampliada para home office",
-      "Cozinha equipada e area de refeicoes",
-      "Varanda com fechamento",
-    ],
-    status: "ultimas-unidades",
-    price: null, // PREENCHER
-    image: "/images/studios/studio-plus.png",
-    imageAlt:
-      "Studio Plus da Box Living com cama, cozinha integrada, banheiro e varanda com vista para a area verde.",
-  },
+
   {
     id: "studio-duo",
     name: "Studio Duo",
-    area: "A confirmar", // PREENCHER
+    area: "20 m²", // PREENCHER
     capacity: "2 a 3 pessoas",
     includes: [
       "Layout para casal ou colegas de moradia",
@@ -84,7 +68,7 @@ export const studios: Studio[] = [
       "Area externa compartilhada",
     ],
     status: "disponivel",
-    price: null, // PREENCHER
+    price: 2000.00,
     image: "/images/studios/studio-duo.png",
     imageAlt:
       "Studio Duo da Box Living com cama, cozinha integrada, banheiro e area de circulacao ampla.",
