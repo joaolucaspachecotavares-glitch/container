@@ -7,25 +7,25 @@ const pillars = [
     icon: Recycle,
     title: "Reaproveitamento estrutural",
     description:
-      "A estrutura do container e reaproveitada e adaptada, em vez de ser descartada.",
+      "A estrutura do container é reaproveitada e adaptada, em vez de ser descartada.",
   },
   {
     icon: Boxes,
-    title: "Construcao modular",
+    title: "Construção modular",
     description:
       "A montagem modular organiza as etapas da obra e reduz improviso no canteiro.",
   },
   {
     icon: Layers,
-    title: "Planejamento contra desperdicio",
+    title: "Planejamento contra desperdício",
     description:
-      "Os cortes e acabamentos sao planejados para aproveitar melhor os materiais.",
+      "Os cortes e acabamentos são planejados para aproveitar melhor os materiais.",
   },
   {
     icon: Sprout,
-    title: "Melhorias em evolucao",
+    title: "Melhorias em evolução",
     description:
-      "Solucoes adicionais de eficiencia podem ser incorporadas e serao informadas pelo cliente.",
+      "Soluções adicionais de eficiência podem ser incorporadas e serão informadas pelo cliente.",
   },
 ];
 
@@ -36,14 +36,14 @@ export function Sustainability() {
         <div>
           <SectionHeader
             eyebrow="Sustentabilidade"
-            title="Sustentavel de um jeito honesto"
-            description="Sem promessas vazias. Aqui esta o que a construcao modular com containers realmente representa."
+            title="Sustentável de um jeito honesto"
+            description="Sem promessas vazias. Aqui está o que a construção modular com containers realmente representa."
             tone="light"
           />
           <p className="mt-6 text-sm leading-relaxed text-cream">
-            Nao divulgamos percentuais de reducao, neutralidade de carbono ou
-            certificacoes sem evidencia. Quando esses dados existirem e forem
-            verificados, eles aparecerao aqui.
+            Não divulgamos percentuais de redução, neutralidade de carbono ou
+            certificações sem evidência. Quando esses dados existirem e forem
+            verificados, eles aparecerão aqui.
           </p>
         </div>
 

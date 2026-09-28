@@ -12,7 +12,7 @@ export function Process() {
       <SectionHeader
         eyebrow="Do container ao lar"
         title="Como um container vira um studio"
-        description="Tres etapas de uma transformacao modular, planejada para aproveitar o que ja existe."
+        description="Três etapas de uma transformação modular, planejada para aproveitar o que já existe."
       />
 
       <ol className="mt-12 grid gap-6 md:grid-cols-3">

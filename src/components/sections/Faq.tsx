@@ -13,7 +13,7 @@ export function Faq() {
           <SectionHeader
             eyebrow="FAQ"
             title="Perguntas frequentes"
-            description="Nao encontrou o que procurava? A equipe responde tudo pelo WhatsApp."
+            description="Não encontrou o que procurava? A equipe responde tudo pelo WhatsApp."
           />
           <Button
             as="a"

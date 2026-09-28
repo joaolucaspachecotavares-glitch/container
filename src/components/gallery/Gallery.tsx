@@ -110,7 +110,7 @@ export function Gallery() {
 
       {visibleImages.length === 0 ? (
         <p className="mt-10 text-sm text-ink-soft">
-          Ainda nao ha fotos nesta categoria. Em breve.
+          Ainda não há fotos nesta categoria. Em breve.
         </p>
       ) : (
         <div className="mt-8 sm:columns-2 lg:columns-3 [column-gap:1rem]">

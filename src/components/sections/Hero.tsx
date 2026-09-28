@@ -8,7 +8,7 @@ import { buildWhatsAppUrl, defaultWhatsAppMessage } from "@/lib/whatsapp";
 const highlights = [
   { icon: Sofa, label: "Mobiliado" },
   { icon: Lightbulb, label: "Design inteligente" },
-  { icon: Recycle, label: "Construcao sustentavel" },
+  { icon: Recycle, label: "Construção sustentável" },
 ];
 
 export function Hero() {
@@ -21,7 +21,7 @@ export function Hero() {
               Morar bem pode ser mais simples
             </p>
             <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              Um novo jeito de morar. Compacto, completo e sustentavel.
+              Um novo jeito de morar. Compacto, completo e sustentável.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
               Studios mobiliados feitos a partir de containers, com design
@@ -65,7 +65,7 @@ export function Hero() {
           <div className="relative">
             <SmartImage
               src="/images/containers/hero-container.webp"
-              alt="Fachada dos studios Box Living construidos a partir de containers, iluminada ao entardecer e integrada ao paisagismo."
+              alt="Fachada dos studios Box Living construídos a partir de containers, iluminada ao entardecer e integrada ao paisagismo."
               ratio="16/10"
               priority
               sizes="(min-width: 1024px) 48vw, 100vw"

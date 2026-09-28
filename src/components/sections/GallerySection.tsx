@@ -6,8 +6,8 @@ export function GallerySection() {
     <Section id="galeria" tone="cream">
       <SectionHeader
         eyebrow="Galeria"
-        title="Conheca cada detalhe da Box Living"
-        description="Fachadas, interiores e o processo de construcao. Clique em qualquer foto para ampliar e navegar."
+        title="Conheça cada detalhe da Box Living"
+        description="Fachadas, interiores e o processo de construção. Clique em qualquer foto para ampliar e navegar."
       />
       <div className="mt-10">
         <Gallery />

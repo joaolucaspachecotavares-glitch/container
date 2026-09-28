@@ -11,11 +11,11 @@ export function FinalCta() {
           Vamos conversar
         </p>
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Seu proximo espaco pode caber perfeitamente na sua vida
+          Seu próximo espaço pode caber perfeitamente na sua vida
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-          Consulte disponibilidade, tire duvidas e agende uma visita. O jeito
-          mais rapido de falar com a gente e pelo WhatsApp.
+          Consulte disponibilidade, tire dúvidas e agende uma visita. O jeito
+          mais rápido de falar com a gente é pelo WhatsApp.
         </p>
 
         <a
@@ -29,7 +29,7 @@ export function FinalCta() {
         </a>
 
         <p className="mt-4 text-sm text-ink-soft">
-          Atendimento de segunda a sabado. Resposta em ate um dia util.
+          Atendimento de segunda a sábado. Resposta em até um dia útil.
         </p>
       </Reveal>
     </Section>

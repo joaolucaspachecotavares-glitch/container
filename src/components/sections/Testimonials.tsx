@@ -14,7 +14,7 @@ export function Testimonials() {
     <Section id="depoimentos" tone="white">
       <SectionHeader
         eyebrow="Depoimentos"
-        title="Quem ja mora na Box Living"
+        title="Quem já mora na Box Living"
         align="center"
       />
 

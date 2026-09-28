@@ -42,7 +42,7 @@ export const siteConfig = {
   url: resolveSiteUrl(),
 
   description:
-    "Studios mobiliados construidos a partir de containers, com design inteligente, conforto e arquitetura sustentavel. Consulte disponibilidade e agende uma visita.",
+    "Studios mobiliados construídos a partir de containers, com design inteligente, conforto e arquitetura sustentável. Consulte disponibilidade e agende uma visita.",
 
   /**
    * Contato principal. O telefone e a fonte unica de verdade para todos os
@@ -69,7 +69,7 @@ export const siteConfig = {
    */
   location: {
     isConfirmed: false,
-    region: "Regiao a confirmar", // PREENCHER: bairro / cidade / UF
+    region: "Região a confirmar", // PREENCHER: bairro / cidade / UF
     addressLine: "", // PREENCHER: endereco completo quando disponivel
     // Cole aqui a URL de incorporacao do Google Maps (iframe src) apos definir o endereco.
     mapEmbedUrl: "",
@@ -99,7 +99,7 @@ export const siteConfig = {
    * Aviso exibido no rodape.
    */
   contentDisclaimer:
-    "Imagens e informacoes ilustrativas, podem ser atualizadas sem aviso previo. Consulte a equipe para dados oficiais de disponibilidade, valores e metragem.",
+    "Imagens e informações ilustrativas, podem ser atualizadas sem aviso prévio. Consulte a equipe para dados oficiais de disponibilidade, valores e metragem.",
 } as const;
 
 export type SiteConfig = typeof siteConfig;
@@ -109,7 +109,7 @@ export const navLinks = [
   { label: "O conceito", href: "#conceito" },
   { label: "Studios", href: "#studios" },
   { label: "Galeria", href: "#galeria" },
-  { label: "Beneficios", href: "#beneficios" },
-  { label: "Localizacao", href: "#localizacao" },
+  { label: "Benefícios", href: "#beneficios" },
+  { label: "Localização", href: "#localizacao" },
   { label: "FAQ", href: "#faq" },
 ] as const;

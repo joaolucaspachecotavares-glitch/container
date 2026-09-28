@@ -30,11 +30,11 @@ export interface Amenity {
  */
 export const amenities: Amenity[] = [
   { icon: Wifi, label: "Internet de alta velocidade", detail: "A confirmar" }, // REVISAR
-  { icon: Trees, label: "Areas verdes e paisagismo", detail: "A confirmar" }, // REVISAR
-  { icon: Bike, label: "Bicicletario", detail: "A confirmar" }, // REVISAR
+  { icon: Trees, label: "Áreas verdes e paisagismo", detail: "A confirmar" }, // REVISAR
+  { icon: Bike, label: "Bicicletário", detail: "A confirmar" }, // REVISAR
   { icon: ShieldCheck, label: "Portaria e acesso controlado", detail: "A confirmar" }, // REVISAR
   { icon: WashingMachine, label: "Lavanderia compartilhada", detail: "A confirmar" }, // REVISAR
   { icon: PackageOpen, label: "Recebimento de encomendas", detail: "A confirmar" }, // REVISAR
-  { icon: Sun, label: "Espacos de convivio ao ar livre", detail: "A confirmar" }, // REVISAR
+  { icon: Sun, label: "Espaços de convívio ao ar livre", detail: "A confirmar" }, // REVISAR
   { icon: Dog, label: "Ambiente pet friendly", detail: "A confirmar" }, // REVISAR
 ];

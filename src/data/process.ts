@@ -16,15 +16,15 @@ export const processSteps: ProcessStep[] = [
     step: "Antes",
     title: "O container de origem",
     description:
-      "A estrutura chega inteira e passa por inspecao. O que estava pronto para ser descartado vira ponto de partida do projeto.",
+      "A estrutura chega inteira e passa por inspeção. O que estava pronto para ser descartado vira ponto de partida do projeto.",
     image: "/images/containers/processo-antes.webp",
-    imageAlt: "Container de carga usado, ainda sem modificacoes, antes da transformacao.",
+    imageAlt: "Container de carga usado, ainda sem modificações, antes da transformação.",
   },
   {
     step: "Durante",
-    title: "Adaptacao modular",
+    title: "Adaptação modular",
     description:
-      "Aberturas, reforcos, instalacoes e isolamento sao executados em etapas organizadas, com pouco desperdicio de material.",
+      "Aberturas, reforços, instalações e isolamento são executados em etapas organizadas, com pouco desperdício de material.",
     image: "/images/containers/processo-durante.webp",
     imageAlt: "Container em obra, com aberturas cortadas e estrutura interna em montagem.",
   },
@@ -32,8 +32,8 @@ export const processSteps: ProcessStep[] = [
     step: "Depois",
     title: "Studio pronto para morar",
     description:
-      "O modulo finalizado recebe acabamento, mobiliario e paisagismo, entregando um espaco confortavel e contemporaneo.",
+      "O módulo finalizado recebe acabamento, mobiliário e paisagismo, entregando um espaço confortável e contemporâneo.",
     image: "/images/containers/processo-depois.webp",
-    imageAlt: "Studio Box Living finalizado, com revestimento de madeira e area verde.",
+    imageAlt: "Studio Box Living finalizado, com revestimento de madeira e área verde.",
   },
 ];

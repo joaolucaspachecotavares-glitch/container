@@ -128,7 +128,7 @@ export function GalleryLightbox({
           <button
             type="button"
             onClick={goNext}
-            aria-label="Proxima foto"
+            aria-label="Próxima foto"
             className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream/90 text-ink shadow-soft transition-colors hover:bg-cream"
           >
             <ChevronRight className="h-5 w-5" />

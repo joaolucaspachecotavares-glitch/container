@@ -11,11 +11,11 @@ export function buildWhatsAppUrl(message: string): string {
 
 /** Mensagem padrao para CTAs genericos (hero, header, CTA final). */
 export const defaultWhatsAppMessage =
-  "Ola! Conheci a Box Living Studios pelo site e gostaria de consultar disponibilidade e valores.";
+  "Olá! Conheci a Box Living Studios pelo site e gostaria de consultar disponibilidade e valores.";
 
 /** Mensagem contextual para o CTA de um card de studio. */
 export function studioWhatsAppMessage(studioName: string): string {
-  return `Ola! Tenho interesse no studio "${studioName}" da Box Living Studios. Poderia me passar disponibilidade e valores?`;
+  return `Olá! Tenho interesse no studio "${studioName}" da Box Living Studios. Poderia me passar disponibilidade e valores?`;
 }
 
 /**
@@ -30,13 +30,13 @@ export function interestFormWhatsAppMessage(input: {
   message?: string;
 }): string {
   const lines = [
-    "Ola! Vim pelo site da Box Living Studios e quero saber mais.",
+    "Olá! Vim pelo site da Box Living Studios e quero saber mais.",
     "",
     `Nome: ${input.name}`,
     `Telefone/WhatsApp: ${input.phone}`,
   ];
   if (input.email?.trim()) lines.push(`E-mail: ${input.email.trim()}`);
-  if (input.unit?.trim() && input.unit !== "Sem preferencia") {
+  if (input.unit?.trim() && input.unit !== "Sem preferência") {
     lines.push(`Unidade de interesse: ${input.unit.trim()}`);
   }
   if (input.message?.trim()) lines.push(`Mensagem: ${input.message.trim()}`);

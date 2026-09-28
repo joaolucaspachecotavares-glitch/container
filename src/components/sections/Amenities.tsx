@@ -12,7 +12,7 @@ export function Amenities() {
       <SectionHeader
         eyebrow="Comodidades"
         title="Estrutura pensada para o dia a dia"
-        description="A lista final de comodidades esta em definicao. Confirme com a equipe o que ja esta garantido no seu contrato."
+        description="A lista final de comodidades está em definição. Confirme com a equipe o que já está garantido no seu contrato."
       />
 
       <div
@@ -21,7 +21,7 @@ export function Amenities() {
       >
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
         <span>
-          Itens ilustrativos, sujeitos a confirmacao. Nada nesta lista deve ser
+          Itens ilustrativos, sujeitos a confirmação. Nada nesta lista deve ser
           considerado definitivo antes do aval da Box Living.
         </span>
       </div>

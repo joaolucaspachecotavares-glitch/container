@@ -14,14 +14,14 @@ export function Footer() {
           <div>
             <Logo variant="light" width={132} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream">
-              Studios mobiliados construidos a partir de containers. Design
-              inteligente, conforto e arquitetura sustentavel.
+              Studios mobiliados construídos a partir de containers. Design
+              inteligente, conforto e arquitetura sustentável.
             </p>
           </div>
 
-          <nav aria-label="Navegacao do rodape">
+          <nav aria-label="Navegação do rodapé">
             <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-cream">
-              Navegacao
+              Navegação
             </h2>
             <ul className="mt-4 space-y-2 text-sm">
               {navLinks.map((link) => (
@@ -88,7 +88,7 @@ export function Footer() {
               href={siteConfig.privacyPolicyUrl}
               className="text-cream underline-offset-4 transition-colors hover:underline"
             >
-              Politica de privacidade
+              Política de privacidade
             </a>
           </div>
         </div>

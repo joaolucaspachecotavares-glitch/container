@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "studio mobiliado",
     "aluguel de studio",
     "casa container",
-    "moradia sustentavel",
+    "moradia sustentável",
     "Box Living Studios",
   ],
   applicationName: siteConfig.name,

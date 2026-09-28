@@ -11,7 +11,7 @@ export function InteriorTour() {
       <SectionHeader
         eyebrow="Tour visual"
         title="Por dentro de um studio Box Living"
-        description="Detalhes reais dos ambientes que voce vai usar todos os dias."
+        description="Detalhes reais dos ambientes que você vai usar todos os dias."
       />
 
       <div className="mt-14 space-y-16 lg:space-y-24">

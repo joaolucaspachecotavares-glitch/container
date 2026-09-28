@@ -43,7 +43,7 @@ export function Header() {
           <Logo width={76} />
         </a>
 
-        <nav aria-label="Navegacao principal" className="hidden lg:block">
+        <nav aria-label="Navegação principal" className="hidden lg:block">
           <ul className="flex items-center gap-8 text-sm font-medium text-ink">
             {navLinks.map((link) => (
               <li key={link.href}>

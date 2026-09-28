@@ -23,36 +23,36 @@ export const benefits: Benefit[] = [
     icon: KeyRound,
     title: "Pronto para morar",
     description:
-      "O studio chega mobiliado e organizado. Voce entra com a mala e ja comeca a viver.",
+      "O studio chega mobiliado e organizado. Você entra com a mala e já começa a viver.",
   },
   {
     icon: LayoutGrid,
     title: "Ambientes planejados",
     description:
-      "Cada metro foi desenhado com proposito: dormir, cozinhar, trabalhar e receber, sem desperdicio.",
+      "Cada metro foi desenhado com propósito: dormir, cozinhar, trabalhar e receber, sem desperdício.",
   },
   {
     icon: Sparkles,
     title: "Praticidade no dia a dia",
     description:
-      "Manutencao simples, rotina leve e menos tempo perdido com o que nao importa.",
+      "Manutenção simples, rotina leve e menos tempo perdido com o que não importa.",
   },
   {
     icon: Ruler,
-    title: "Uso inteligente do espaco",
+    title: "Uso inteligente do espaço",
     description:
-      "Marcenaria sob medida e solucoes compactas que fazem o studio parecer maior do que e.",
+      "Marcenaria sob medida e soluções compactas que fazem o studio parecer maior do que é.",
   },
   {
     icon: Recycle,
-    title: "Construcao modular",
+    title: "Construção modular",
     description:
-      "A estrutura do container e reaproveitada e adaptada, com montagem modular e organizada.",
+      "A estrutura do container é reaproveitada e adaptada, com montagem modular e organizada.",
   },
   {
     icon: HeartHandshake,
-    title: "Experiencia acolhedora",
+    title: "Experiência acolhedora",
     description:
-      "Estetica contemporanea, materiais naturais e um clima de lar do primeiro momento.",
+      "Estética contemporânea, materiais naturais e um clima de lar desde o primeiro momento.",
   },
 ];

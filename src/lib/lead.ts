@@ -23,7 +23,7 @@ export function validateLead(input: Partial<LeadInput>): LeadErrors {
 
   const digits = (input.phone ?? "").replace(/\D/g, "");
   if (digits.length < 10 || digits.length > 13) {
-    errors.phone = "Informe um celular valido com DDD.";
+    errors.phone = "Informe um celular válido com DDD.";
   }
 
   const email = (input.email ?? "").trim();
@@ -33,7 +33,7 @@ export function validateLead(input: Partial<LeadInput>): LeadErrors {
   if (email.length > 180) errors.email = "E-mail muito longo.";
 
   if (input.consent !== true) {
-    errors.consent = "E preciso aceitar a politica de privacidade.";
+    errors.consent = "É preciso aceitar a política de privacidade.";
   }
 
   return errors;

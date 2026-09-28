@@ -45,7 +45,7 @@ export default function OpengraphImage() {
             Um novo jeito de morar.
           </span>
           <span style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.1, color: "#dcc39a" }}>
-            Compacto, completo e sustentavel.
+            Compacto, completo e sustentável.
           </span>
         </div>
 

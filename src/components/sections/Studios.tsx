@@ -26,9 +26,9 @@ export function Studios() {
   return (
     <Section id="studios" tone="white">
       <SectionHeader
-        eyebrow="Studios disponiveis"
+        eyebrow="Studios disponíveis"
         title="Escolha o studio que combina com o seu momento"
-        description="Unidades pensadas para diferentes rotinas. Metragens, valores e disponibilidade sao confirmados pela equipe."
+        description="Unidades pensadas para diferentes rotinas. Metragens, valores e disponibilidade são confirmados pela equipe."
       />
 
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -111,10 +111,6 @@ export function Studios() {
         })}
       </div>
 
-      <p className="mt-8 text-sm text-ink-soft">
-        Novas unidades sao adicionadas conforme a obra avanca. Fale com a equipe
-        para saber o que esta aberto agora.
-      </p>
     </Section>
   );
 }

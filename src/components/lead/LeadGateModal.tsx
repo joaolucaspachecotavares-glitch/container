@@ -157,7 +157,7 @@ export function LeadGateModal() {
       setStatus("form");
       setServerError(
         res.status === 503
-          ? "Nao foi possivel salvar agora. Tente novamente em instantes."
+          ? "Não foi possível salvar agora. Tente novamente em instantes."
           : "Algo deu errado no envio. Tente novamente.",
       );
     } catch {
@@ -215,7 +215,7 @@ export function LeadGateModal() {
                 onClick={() => setOpen(false)}
                 className="text-sm font-medium text-ink-soft underline underline-offset-4 hover:text-ink"
               >
-                Ver a pagina
+                Ver a página
               </button>
             </div>
           </div>
@@ -342,7 +342,7 @@ export function LeadGateModal() {
                     rel="noopener noreferrer"
                     className="font-medium text-olive underline underline-offset-2"
                   >
-                    politica de privacidade
+                    política de privacidade
                   </a>{" "}
                   e autorizo o contato sobre os studios.
                 </span>
@@ -375,7 +375,7 @@ export function LeadGateModal() {
                 onClick={() => close("dismissed")}
                 className="block w-full text-center text-xs font-medium text-ink-soft underline underline-offset-4 hover:text-ink"
               >
-                Agora nao
+                Agora não
               </button>
             </form>
           </>

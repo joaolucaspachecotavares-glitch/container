@@ -22,17 +22,17 @@ export function Concept() {
             O conceito Box Living
           </p>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Menos excesso. Mais espaco para viver.
+            Menos excesso. Mais espaço para viver.
           </h2>
           <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-ink-soft">
             <p>
-              A arquitetura modular parte de uma estrutura que ja existe: o
+              A arquitetura modular parte de uma estrutura que já existe: o
               container. A partir dela, cada studio ganha isolamento, aberturas
-              bem posicionadas, instalacoes completas e acabamento pensado para
+              bem posicionadas, instalações completas e acabamento pensado para
               o dia a dia.
             </p>
             <p>
-              O resultado nao lembra um container. Lembra um lar: iluminacao
+              O resultado não lembra um container. Lembra um lar: iluminação
               natural, materiais quentes, marcenaria sob medida e ambientes que
               funcionam de verdade em poucos metros quadrados.
             </p>
@@ -42,8 +42,8 @@ export function Concept() {
             {[
               "Estrutura reaproveitada e adaptada",
               "Montagem modular e organizada",
-              "Conforto termico e acustico no projeto",
-              "Acabamento contemporaneo e acolhedor",
+              "Conforto térmico e acústico no projeto",
+              "Acabamento contemporâneo e acolhedor",
             ].map((item) => (
               <li
                 key={item}

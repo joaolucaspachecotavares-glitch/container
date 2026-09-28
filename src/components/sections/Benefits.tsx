@@ -6,9 +6,9 @@ export function Benefits() {
   return (
     <Section id="beneficios" tone="cream">
       <SectionHeader
-        eyebrow="Beneficios"
-        title="O que voce ganha morando na Box Living"
-        description="Vantagens concretas do primeiro dia: um espaco pronto, planejado e facil de manter."
+        eyebrow="Benefícios"
+        title="O que você ganha morando na Box Living"
+        description="Vantagens concretas do primeiro dia: um espaço pronto, planejado e fácil de manter."
       />
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

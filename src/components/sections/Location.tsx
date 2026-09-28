@@ -10,9 +10,9 @@ export function Location() {
   return (
     <Section id="localizacao" tone="cream">
       <SectionHeader
-        eyebrow="Localizacao"
+        eyebrow="Localização"
         title="Perto do que importa na sua rotina"
-        description="A regiao foi escolhida pensando em deslocamento curto, servicos por perto e boa vizinhanca."
+        description="A região foi escolhida pensando em deslocamento curto, serviços por perto e boa vizinhança."
       />
 
       <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:items-stretch">
@@ -34,11 +34,11 @@ export function Location() {
             ) : (
               <>
                 <h3 className="mt-4 text-xl font-semibold text-ink">
-                  Localizacao estrategica &mdash; detalhes em breve
+                  Localização estratégica &mdash; detalhes em breve
                 </h3>
                 <p className="mt-2 text-sm text-ink-soft">
-                  Estamos finalizando as informacoes oficiais de endereco e
-                  acessos. Fale com a equipe para saber a regiao exata.
+                  Estamos finalizando as informações oficiais de endereço e
+                  acessos. Fale com a equipe para saber a região exata.
                 </p>
               </>
             )}
@@ -66,7 +66,7 @@ export function Location() {
           {location.isConfirmed && location.mapEmbedUrl ? (
             <iframe
               src={location.mapEmbedUrl}
-              title={`Mapa da localizacao: ${location.region}`}
+              title={`Mapa da localização: ${location.region}`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-full min-h-[320px] w-full"
@@ -75,7 +75,7 @@ export function Location() {
           ) : (
             <SmartImage
               src={location.image}
-              alt="Foto da regiao onde a Box Living Studios esta sendo construida."
+              alt="Foto da região onde a Box Living Studios está sendo construída."
               ratio="4/3"
               sizes="(min-width: 1024px) 46vw, 100vw"
               className="h-full rounded-none border-0"

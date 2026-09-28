@@ -32,9 +32,9 @@ export interface Studio {
 }
 
 export const STUDIO_STATUS_LABEL: Record<StudioStatus, string> = {
-  disponivel: "Disponivel",
-  "ultimas-unidades": "Ultimas unidades",
-  indisponivel: "Indisponivel",
+  disponivel: "Disponível",
+  "ultimas-unidades": "Últimas unidades",
+  indisponivel: "Indisponível",
 };
 
 export const studios: Studio[] = [
@@ -65,12 +65,12 @@ export const studios: Studio[] = [
       "Layout para casal ou colegas de moradia",
       "Dois pontos de armazenamento amplos",
       "Cozinha equipada com forno",
-      "Area externa compartilhada",
+      "Área externa compartilhada",
     ],
     status: "disponivel",
     price: 2000.00,
     image: "/images/studios/studio-duo.png",
     imageAlt:
-      "Studio Duo da Box Living com cama, cozinha integrada, banheiro e area de circulacao ampla.",
+      "Studio Duo da Box Living com cama, cozinha integrada, banheiro e área de circulação ampla.",
   },
 ];
