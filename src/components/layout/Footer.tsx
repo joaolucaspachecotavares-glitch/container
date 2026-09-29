@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Mail, MessageCircle, Instagram } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { navLinks, siteConfig } from "@/config/site";
@@ -84,12 +85,18 @@ export function Footer() {
             &copy; {year} {siteConfig.name}. Todos os direitos reservados.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <a
+            <Link
               href={siteConfig.privacyPolicyUrl}
               className="text-cream underline-offset-4 transition-colors hover:underline"
             >
               Política de privacidade
-            </a>
+            </Link>
+            <Link
+              href={siteConfig.termsUrl}
+              className="text-cream underline-offset-4 transition-colors hover:underline"
+            >
+              Termos de uso
+            </Link>
           </div>
         </div>
 

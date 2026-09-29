@@ -31,7 +31,11 @@ npm run build      # build de produção
 npm run start      # sobe o build de produção localmente
 npm run lint       # ESLint (next/core-web-vitals)
 npm run typecheck  # checagem de tipos (tsc --noEmit)
+npm test           # testes (Vitest)
 ```
+
+Operação em produção (backup, staging, rollback, logs, senha do admin):
+veja [`docs/OPERACAO.md`](./docs/OPERACAO.md).
 
 ---
 
@@ -46,11 +50,16 @@ src/
     sitemap.ts / robots.ts
     icon.svg            favicon
     opengraph-image.tsx imagem social gerada em build
-    api/lead/route.ts   endpoint que grava o lead no Postgres
+    api/lead/route.ts   endpoint que grava o lead no Postgres (com rate limit)
     admin/              painel de leads (Basic Auth) + /admin/export (CSV)
+    studios/[slug]/     página de cada studio
+    politica-de-privacidade/ · termos-de-uso/   páginas legais (LGPD)
+    not-found.tsx · error.tsx · global-error.tsx  páginas de erro
   middleware.ts         protege /admin com usuário e senha
   components/
-    layout/             Header, Footer, WhatsAppFloat, Logo
+    layout/             Header, Footer, WhatsAppFloat, Logo, PageShell
+    studio/             StudioDetail, StudioStatusBadge
+    legal/              LegalDocument
     sections/           Hero, Concept, Benefits, Studios, GallerySection,
                         InteriorTour, Process, Amenities, Sustainability,
                         Location, Testimonials, Faq, FinalCta
@@ -63,7 +72,9 @@ src/
   config/
     site.ts             ⭐ configuração central (contatos, localização, flags)
   lib/                  cn.ts, whatsapp.ts, db.ts (Postgres + queries de leads),
-                        lead.ts (validação), focus-trap.ts (dialogs)
+                        migrations.ts, lead.ts (validação), rate-limit.ts,
+                        auth.ts, csv.ts, log.ts, focus-trap.ts
+                        (*.test.ts ao lado de cada módulo)
 public/
   images/brand|containers|studios|location/
 IMAGENS.md              guia completo de troca de fotos

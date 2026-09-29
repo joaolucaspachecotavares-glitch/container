@@ -19,7 +19,7 @@ export const interiorBlocks: InteriorBlock[] = [
     title: "Uma cozinha que dá conta da rotina",
     description:
       "Bancada em altura confortável, armários até o teto e espaço pensado para cozinhar de verdade, mesmo em poucos metros. Tudo ao alcance da mão.",
-    image: "/images/containers/cozinha-01.png",
+    image: "/images/containers/tour-cozinha.webp",
     imageAlt:
       "Cozinha de studio Box Living com armários planejados, cooktop, pia, micro-ondas e iluminação sob a prateleira.",
     highlights: [
@@ -33,7 +33,7 @@ export const interiorBlocks: InteriorBlock[] = [
     title: "O descanso em primeiro lugar",
     description:
       "A área de dormir foi isolada do restante do ambiente com marcenaria e cortinas, criando um canto silencioso para dormir e começar bem o dia.",
-    image: "/images/containers/quarto-01.png",
+    image: "/images/containers/tour-quarto.webp",
     imageAlt:
       "Quarto de studio Box Living com cama de casal, TV, varanda com vista para a área verde e luz natural.",
     highlights: [

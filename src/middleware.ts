@@ -1,8 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { parseBasicAuth, safeEqual } from "@/lib/auth";
 
 /**
  * Protege /admin com HTTP Basic Auth.
  * Defina ADMIN_PASSWORD (e opcionalmente ADMIN_USER, padrao "admin") no ambiente.
+ * Para trocar a senha: altere ADMIN_PASSWORD na Vercel e faca Redeploy.
  */
 export const config = {
   matcher: ["/admin/:path*"],
@@ -19,20 +21,12 @@ export function middleware(request: NextRequest) {
     );
   }
 
-  const header = request.headers.get("authorization");
-  if (header?.startsWith("Basic ")) {
-    let decoded = "";
-    try {
-      decoded = atob(header.slice(6));
-    } catch {
-      decoded = "";
-    }
-    const index = decoded.indexOf(":");
-    const user = index >= 0 ? decoded.slice(0, index) : "";
-    const pass = index >= 0 ? decoded.slice(index + 1) : "";
-    if (user === expectedUser && pass === expectedPass) {
-      return NextResponse.next();
-    }
+  const credentials = parseBasicAuth(request.headers.get("authorization"));
+  if (credentials) {
+    // Compara usuario e senha sempre (sem curto-circuito) e em tempo constante.
+    const userOk = safeEqual(credentials.user, expectedUser);
+    const passOk = safeEqual(credentials.pass, expectedPass);
+    if (userOk && passOk) return NextResponse.next();
   }
 
   return new NextResponse("Autenticacao necessaria.", {

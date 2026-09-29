@@ -1,4 +1,6 @@
 import postgres from "postgres";
+import { log } from "./log";
+import { MIGRATIONS } from "./migrations";
 
 /**
  * ============================================================================
@@ -55,25 +57,37 @@ export function getDb(): Sql | null {
   return client;
 }
 
-let tableReady: Promise<void> | null = null;
+let schemaReady: Promise<void> | null = null;
 
-/** Cria a tabela `leads` se ainda nao existir (idempotente, roda uma vez por processo). */
-function ensureLeadsTable(sql: Sql): Promise<void> {
-  if (!tableReady) {
-    tableReady = sql`
-      CREATE TABLE IF NOT EXISTS leads (
-        id          BIGSERIAL PRIMARY KEY,
-        name        TEXT NOT NULL,
-        phone       TEXT NOT NULL,
-        email       TEXT,
-        consent     BOOLEAN NOT NULL DEFAULT FALSE,
-        source      TEXT,
-        user_agent  TEXT,
-        created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
-      )
-    `.then(() => undefined);
+/** Aplica as migrations pendentes (uma vez por processo; tenta de novo se falhar). */
+function ensureSchema(sql: Sql): Promise<void> {
+  if (!schemaReady) {
+    schemaReady = runMigrations(sql).catch((error) => {
+      schemaReady = null;
+      throw error;
+    });
   }
-  return tableReady;
+  return schemaReady;
+}
+
+async function runMigrations(sql: Sql): Promise<void> {
+  await sql`
+    CREATE TABLE IF NOT EXISTS schema_migrations (
+      id          TEXT PRIMARY KEY,
+      applied_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `;
+  const rows = await sql<{ id: string }[]>`SELECT id FROM schema_migrations`;
+  const applied = new Set(rows.map((row) => row.id));
+
+  for (const migration of MIGRATIONS) {
+    if (applied.has(migration.id)) continue;
+    for (const statement of migration.statements) {
+      await sql.unsafe(statement);
+    }
+    await sql`INSERT INTO schema_migrations (id) VALUES (${migration.id}) ON CONFLICT (id) DO NOTHING`;
+    log.info("db.migration_applied", { id: migration.id });
+  }
 }
 
 export async function insertLead(
@@ -85,18 +99,31 @@ export async function insertLead(
     consent: boolean;
     source: string;
     userAgent: string;
+    ipHash: string | null;
   },
 ): Promise<void> {
-  await ensureLeadsTable(sql);
+  await ensureSchema(sql);
   await sql`
-    INSERT INTO leads (name, phone, email, consent, source, user_agent)
-    VALUES (${lead.name}, ${lead.phone}, ${lead.email}, ${lead.consent}, ${lead.source}, ${lead.userAgent})
+    INSERT INTO leads (name, phone, email, consent, source, user_agent, ip_hash)
+    VALUES (${lead.name}, ${lead.phone}, ${lead.email}, ${lead.consent}, ${lead.source}, ${lead.userAgent}, ${lead.ipHash})
   `;
+}
+
+/** Quantos leads o mesmo visitante (ip_hash) enviou nos ultimos `minutes` minutos. */
+export async function countRecentLeads(sql: Sql, ipHash: string, minutes: number): Promise<number> {
+  await ensureSchema(sql);
+  const [row] = await sql<{ count: number }[]>`
+    SELECT count(*)::int AS count
+    FROM leads
+    WHERE ip_hash = ${ipHash}
+      AND created_at > now() - make_interval(mins => ${minutes})
+  `;
+  return row?.count ?? 0;
 }
 
 /** Leads mais recentes primeiro. Sem `limit`, retorna todos. */
 export async function listLeads(sql: Sql, limit?: number): Promise<LeadRow[]> {
-  await ensureLeadsTable(sql);
+  await ensureSchema(sql);
   const rows = await sql<LeadRow[]>`
     SELECT id, name, phone, email, consent, source, user_agent, created_at
     FROM leads

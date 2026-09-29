@@ -86,10 +86,25 @@ export const siteConfig = {
     showTestimonials: false, // So ativar com depoimentos reais autorizados
   },
 
+  /** Paginas legais (src/app/politica-de-privacidade e src/app/termos-de-uso). */
+  privacyPolicyUrl: "/politica-de-privacidade",
+  termsUrl: "/termos-de-uso",
+
   /**
-   * Politica de privacidade. Aponte para a pagina/arquivo real quando existir.
+   * Dados da empresa exibidos na politica de privacidade e nos termos de uso.
+   * PREENCHER com os dados oficiais e revisar os textos com um advogado.
    */
-  privacyPolicyUrl: "#politica-de-privacidade", // PREENCHER
+  legal: {
+    companyName: "[RAZÃO SOCIAL]", // PREENCHER
+    cnpj: "[CNPJ]", // PREENCHER
+    address: "[ENDEREÇO COMPLETO]", // PREENCHER
+    /** Encarregado de dados (DPO), exigido pela LGPD. */
+    dpoName: "[NOME DO ENCARREGADO]", // PREENCHER
+    dpoEmail: "contato@boxlivingstudios.com.br", // PREENCHER: e-mail do encarregado
+    /** Foro para os termos de uso. */
+    jurisdiction: "[CIDADE/UF]", // PREENCHER
+    lastUpdated: "29 de setembro de 2026",
+  },
 
   /**
    * Aviso exibido no rodape.
