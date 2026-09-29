@@ -38,6 +38,8 @@ export interface Studio {
   status: StudioStatus;
   /** Valor mensal em reais. null => "Consulte valores". */
   price: number | null;
+  /** Condominio mensal em reais, cobrado a parte. null => nao exibe. */
+  condoFee: number | null;
   /** Caminho da foto de capa. */
   image: string;
   /** alt descritivo da foto de capa. */
@@ -61,21 +63,97 @@ export const STUDIO_STATUS_LABEL: Record<StudioStatus, string> = {
   indisponivel: "Indisponível",
 };
 
+const priceFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0,
+});
+
+export function formatStudioPrice(price: number | null): string {
+  return price === null ? "Consulte valores" : priceFormatter.format(price);
+}
+
+/** Condominio mensal, cobrado a parte do aluguel. */
+const CONDO_FEE = 200;
+
+/** Contas incluidas no valor do aluguel (vale para todos os studios). */
+export const RENT_INCLUDES = ["Água", "Luz", "Internet"] as const;
+
+/** Ex.: "Água, luz e internet inclusas". */
+export function formatRentIncludes(): string {
+  const items = RENT_INCLUDES.map((item, index) => (index === 0 ? item : item.toLowerCase()));
+  const last = items.pop();
+  return `${items.join(", ")} e ${last} inclusas`;
+}
+
+/** Grupos da ficha tecnica sobre o que esta (ou nao) no valor do aluguel. */
+const RENT_SPEC_GROUPS: StudioSpecGroup[] = [
+  {
+    title: "Incluso no aluguel",
+    items: ["Studio mobiliado com os itens listados", ...RENT_INCLUDES],
+  },
+  {
+    title: "Cobrado à parte",
+    items: [`Condomínio: ${formatStudioPrice(CONDO_FEE)} por mês`],
+  },
+];
+
+/** Mobilia, cozinha, banheiro e estrutura sao iguais em todos os studios. */
+const SHARED_SPEC_GROUPS: StudioSpecGroup[] = [
+  { title: "Mobiliário", items: ["Cama de casal", "Roupeiro", "Bancada de refeições"] },
+  {
+    title: "Cozinha",
+    items: [
+      "Fogão de indução de duas bocas",
+      "Coifa",
+      "Geladeira",
+      "Micro-ondas",
+      "Airfryer",
+      "Talheres, pratos e utensílios",
+      "Pia com bancada",
+      "Armários planejados",
+    ],
+  },
+  {
+    title: "Banheiro",
+    items: [
+      "Chuveiro com aquecimento",
+      "Box de vidro",
+      "Lavatório com gabinete",
+      "Ventilação natural com janela dentro do box",
+    ],
+  },
+  {
+    title: "Estrutura e conforto",
+    items: [
+      "Container adaptado com construção modular",
+      "Tratamento térmico e acústico nos fechamentos",
+      "Ar-condicionado",
+      "Ventilação cruzada",
+      "Acesso à área externa compartilhada",
+    ],
+  },
+];
+
+/** Todos os studios tem a mesma metragem. PREENCHER: metragem real. */
+const STUDIO_AREA = "20 m²";
+
 export const studios: Studio[] = [
   {
     id: "studio-compacto",
     name: "Studio Compacto",
-    area: "20 m²", // PREENCHER: metragem real
-    capacity: "1 a 2 pessoas",
+    area: STUDIO_AREA,
+    capacity: "1 pessoa",
     includes: [
-      "Cama de solteiro e roupeiro",
-      "Cozinha equipada com cooktop e geladeira",
+      "Cama de casal e roupeiro",
+      "Cozinha completa com indução e airfryer",
       "Banheiro completo com aquecimento",
       "Ar-condicionado e ventilação cruzada",
     ],
     status: "disponivel",
     price: 1500,
-    image: "/images/studios/studio-compacto.webp",
+    condoFee: CONDO_FEE,
+    image: "/images/studios/studio-duo.webp",
     imageAlt:
       "Interior de studio compacto da Box Living com cama, cozinha integrada, banheiro e marcenaria em madeira.",
 
@@ -86,13 +164,13 @@ export const studios: Studio[] = [
     ],
     gallery: [
       {
-        src: "/images/studios/studio-compacto.webp",
+        src: "/images/studios/studio-duo.webp",
         alt: "Visão geral do Studio Compacto com cama, cozinha integrada e marcenaria em madeira.",
         caption: "Visão geral do studio.",
       },
       {
         src: "/images/studios/studio-compacto/foto-02.webp",
-        alt: "Área de dormir do Studio Compacto com cama de solteiro, TV, luminária de cabeceira e porta de vidro para a varanda com vista para o jardim.",
+        alt: "Área de dormir do Studio Compacto com cama de casal, TV, luminária de cabeceira e porta de vidro para a varanda com vista para o jardim.",
         caption: "Área de dormir com acesso à varanda.",
       },
       {
@@ -103,29 +181,8 @@ export const studios: Studio[] = [
     ],
     specs: [
       // REVISAR: confirmar cada item com a equipe.
-      { title: "Mobiliário", items: ["Cama de Casal", "Roupeiro", "Bancada de apoio"] },
-      {
-        title: "Cozinha",
-        items: ["Cooktop elétrico", "Geladeira", "Pia com bancada", "Armários planejados"],
-      },
-      { title: "Banheiro", items: ["Chuveiro com aquecimento", "Box de vidro", "Lavatório com gabinete"] },
-      {
-        title: "Estrutura e conforto",
-        items: [
-          "Container adaptado com construção modular",
-          "Tratamento térmico e acústico nos fechamentos",
-          "Ar-condicionado",
-          "Ventilação cruzada",
-        ],
-      },
-      {
-        title: "Incluso no aluguel",
-        items: [
-          "Studio mobiliado com os itens listados",
-          "Contas de consumo: a confirmar com a equipe",
-          "Condomínio e taxas: a confirmar com a equipe",
-        ],
-      },
+      ...SHARED_SPEC_GROUPS,
+      ...RENT_SPEC_GROUPS,
     ],
     floorPlan: {
       src: "/images/studios/planta-studio.webp",
@@ -136,29 +193,30 @@ export const studios: Studio[] = [
   {
     id: "studio-duo",
     name: "Studio Duo",
-    area: "20 m²", // PREENCHER
-    capacity: "2 a 3 pessoas",
+    area: STUDIO_AREA,
+    capacity: "Até 2 pessoas",
     includes: [
       "Layout para casal ou colegas de moradia",
-      "Dois pontos de armazenamento amplos",
-      "Cozinha equipada com forno",
-      "Área externa compartilhada",
+      "Cama de casal e roupeiro",
+      "Cozinha completa com indução e airfryer",
+      "Ar-condicionado e área externa compartilhada",
     ],
     status: "disponivel",
     price: 2000,
+    condoFee: CONDO_FEE,
     image: "/images/studios/studio-duo.webp",
     imageAlt:
-      "Studio Duo da Box Living com cama, cozinha integrada, banheiro e área de circulação ampla.",
+      "Studio Duo da Box Living com cama, cozinha integrada, banheiro e acesso à área externa.",
 
     // REVISAR: textos de rascunho.
     description: [
-      "O Studio Duo foi desenhado para dividir o espaço sem abrir mão do conforto: a circulação é mais ampla e o armazenamento é dobrado, para que cada morador tenha o seu canto organizado.",
-      "Uma boa escolha para casais ou colegas de moradia que querem uma casa pronta, com cozinha equipada com forno e acesso à área externa compartilhada para os momentos ao ar livre.",
+      "O Studio Duo foi desenhado para dividir o espaço sem abrir mão do conforto: cama de casal, roupeiro e uma cozinha completa para a rotina a dois.",
+      "Uma boa escolha para casais ou colegas de moradia que querem uma casa pronta, com fogão de indução, airfryer e acesso à área externa compartilhada para os momentos ao ar livre.",
     ],
     gallery: [
       {
         src: "/images/studios/studio-duo.webp",
-        alt: "Visão geral do Studio Duo com cama, cozinha integrada e área de circulação ampla.",
+        alt: "Visão geral do Studio Duo com cama, cozinha integrada e acesso à varanda.",
         caption: "Visão geral do studio.",
       },
       {
@@ -174,32 +232,8 @@ export const studios: Studio[] = [
     ],
     specs: [
       // REVISAR: confirmar cada item com a equipe.
-      {
-        title: "Mobiliário",
-        items: ["Cama de casal", "Dois roupeiros amplos", "Bancada de refeições"],
-      },
-      {
-        title: "Cozinha",
-        items: ["Cooktop elétrico", "Forno", "Geladeira", "Pia com bancada", "Armários planejados"],
-      },
-      { title: "Banheiro", items: ["Chuveiro com aquecimento", "Box de vidro", "Lavatório com gabinete"] },
-      {
-        title: "Estrutura e conforto",
-        items: [
-          "Container adaptado com construção modular",
-          "Tratamento térmico e acústico nos fechamentos",
-          "Circulação ampla para duas pessoas",
-          "Acesso à área externa compartilhada",
-        ],
-      },
-      {
-        title: "Incluso no aluguel",
-        items: [
-          "Studio mobiliado com os itens listados",
-          "Contas de consumo: a confirmar com a equipe",
-          "Condomínio e taxas: a confirmar com a equipe",
-        ],
-      },
+      ...SHARED_SPEC_GROUPS,
+      ...RENT_SPEC_GROUPS,
     ],
     floorPlan: {
       src: "/images/studios/planta-studio.webp",
@@ -210,14 +244,4 @@ export const studios: Studio[] = [
 
 export function getStudio(id: string): Studio | undefined {
   return studios.find((studio) => studio.id === id);
-}
-
-const priceFormatter = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-  maximumFractionDigits: 0,
-});
-
-export function formatStudioPrice(price: number | null): string {
-  return price === null ? "Consulte valores" : priceFormatter.format(price);
 }

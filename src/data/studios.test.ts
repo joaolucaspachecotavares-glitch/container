@@ -1,7 +1,13 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { STUDIO_STATUS_LABEL, formatStudioPrice, getStudio, studios } from "./studios";
+import {
+  STUDIO_STATUS_LABEL,
+  formatRentIncludes,
+  formatStudioPrice,
+  getStudio,
+  studios,
+} from "./studios";
 
 const publicFile = (src: string) => join(process.cwd(), "public", src);
 
@@ -41,4 +47,21 @@ describe("getStudio / formatStudioPrice", () => {
     expect(formatStudioPrice(1500).replace(/\s/g, " ")).toBe("R$ 1.500");
     expect(formatStudioPrice(null)).toBe("Consulte valores");
   });
+});
+
+describe("aluguel e condominio", () => {
+  it("descreve as contas inclusas", () => {
+    expect(formatRentIncludes()).toBe("Água, luz e internet inclusas");
+  });
+
+  it.each(studios.map((s) => [s.name, s] as const))(
+    "%s: condominio na ficha tecnica bate com condoFee",
+    (_, studio) => {
+      const extra = studio.specs.find((group) => group.title === "Cobrado à parte");
+      if (studio.condoFee === null) return expect(extra).toBeUndefined();
+      expect(extra?.items.join(" ").replace(/\s/g, " ")).toContain(
+        formatStudioPrice(studio.condoFee).replace(/\s/g, " "),
+      );
+    },
+  );
 });

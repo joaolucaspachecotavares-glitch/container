@@ -16,16 +16,17 @@ export interface InteriorBlock {
 export const interiorBlocks: InteriorBlock[] = [
   {
     eyebrow: "Cozinha",
-    title: "Uma cozinha que dá conta da rotina",
+    title: "Cozinha completa, pronta para usar",
     description:
-      "Bancada em altura confortável, armários até o teto e espaço pensado para cozinhar de verdade, mesmo em poucos metros. Tudo ao alcance da mão.",
+      "Fogão de indução com duas bocas, airfryer e todos os eletrodomésticos essenciais já instalados. Bancada em altura confortável e armários até o teto para cozinhar de verdade, mesmo em poucos metros. É só chegar e usar.",
     image: "/images/containers/tour-cozinha.webp",
     imageAlt:
-      "Cozinha de studio Box Living com armários planejados, cooktop, pia, micro-ondas e iluminação sob a prateleira.",
+      "Cozinha de studio Box Living com armários planejados, fogão de indução, pia, micro-ondas e iluminação sob a prateleira.",
     highlights: [
-      "Cooktop, geladeira e pontos para forno",
-      "Armários superiores e inferiores planejados",
-      "Iluminação dedicada sobre a bancada",
+      "Fogão de indução de duas bocas e coifa",
+      "Geladeira, micro-ondas e airfryer",
+      "Talheres, pratos e utensílios inclusos",
+      "Armários planejados e iluminação sobre a bancada",
     ],
   },
   {
@@ -46,14 +47,14 @@ export const interiorBlocks: InteriorBlock[] = [
     eyebrow: "Banheiro",
     title: "Compacto, mas nada apertado",
     description:
-      "Layout otimizado com box amplo, nichos embutidos e ventilação adequada. Revestimentos neutros que combinam com qualquer estilo.",
+      "Layout otimizado com box amplo, nichos embutidos e ventilação natural por uma janela dentro do box. Revestimentos neutros que combinam com qualquer estilo.",
     image: "/images/containers/banheiro-01.webp",
     imageAlt:
       "Banheiro de studio Box Living com bancada ampla, espelho iluminado, box de vidro e revestimento neutro.",
     highlights: [
       "Box de vidro e chuveiro com aquecimento",
       "Nichos e armário sob a bancada",
-      "Ventilação natural ou exaustão",
+      "Ventilação natural com janela dentro do box",
     ],
   },
 ];

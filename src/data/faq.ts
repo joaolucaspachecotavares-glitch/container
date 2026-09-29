@@ -25,14 +25,14 @@ export const faqItems: FaqItem[] = [
       "O projeto prevê tratamento térmico e acústico nos fechamentos dos módulos. As especificações técnicas detalhadas (materiais e espessuras) são apresentadas pela equipe durante a visita, para que você avalie de perto.",
   },
   {
-    question: "Animais de estimação são permitidos?",
+    question: "Posso morar com pets ou crianças?",
     answer:
-      "A política para pets ainda está sendo definida. Se você mora com um animal de estimação, informe no primeiro contato para confirmarmos as condições antes de agendar a visita.",
+      "Não. Para manter a ordem e a tranquilidade do condomínio, não são permitidos animais de estimação nem crianças nos studios.",
   },
   {
     question: "O que está incluído na locação?",
     answer:
-      "A locação inclui o studio mobiliado e os itens listados na unidade escolhida. Custos como contas de consumo, condomínio ou serviços adicionais são apresentados de forma transparente na proposta. Consulte a equipe para o detalhamento completo.",
+      "O aluguel inclui o studio mobiliado com os itens da unidade escolhida, além de água, luz e internet. O condomínio, de R$ 200 por mês, é cobrado à parte. Consulte a equipe para o detalhamento completo da proposta.",
   },
   {
     question: "Como agendar uma visita?",

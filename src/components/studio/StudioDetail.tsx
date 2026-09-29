@@ -7,8 +7,9 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { StudioGallery } from "@/components/gallery/StudioGallery";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { formatStudioPrice, type Studio } from "@/data/studios";
+import type { Studio } from "@/data/studios";
 import { buildWhatsAppUrl, studioWhatsAppMessage } from "@/lib/whatsapp";
+import { StudioPrice } from "./StudioPrice";
 import { StudioStatusBadge } from "./StudioStatusBadge";
 
 export function StudioDetail({ studio }: { studio: Studio }) {
@@ -57,10 +58,7 @@ export function StudioDetail({ studio }: { studio: Studio }) {
               </div>
 
               <div className="mt-6 border-t border-line pt-5">
-                <p className="text-xs uppercase tracking-widest text-ink-soft">Valor mensal</p>
-                <p className="text-3xl font-semibold text-ink">
-                  {formatStudioPrice(studio.price)}
-                </p>
+                <StudioPrice studio={studio} size="lg" />
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">

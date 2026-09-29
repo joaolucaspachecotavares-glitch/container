@@ -64,11 +64,12 @@ export const siteConfig = {
    * ("Localizacao estrategica - detalhes em breve") e NAO renderiza mapa.
    */
   location: {
-    isConfirmed: false,
-    region: "Região a confirmar", // PREENCHER: bairro / cidade / UF
-    addressLine: "", // PREENCHER: endereco completo quando disponivel
-    // Cole aqui a URL de incorporacao do Google Maps (iframe src) apos definir o endereco.
-    mapEmbedUrl: "",
+    isConfirmed: true,
+    region: "Florianópolis, Santa Catarina",
+    addressLine: "Servidão Maria Reis Silva, 49 – Florianópolis, SC",
+    // URL de incorporacao do Google Maps (iframe src).
+    mapEmbedUrl:
+      "https://www.google.com/maps?q=Servid%C3%A3o+Maria+Reis+Silva,+49,+Florian%C3%B3polis,+SC&output=embed",
     // Foto real da regiao ou do empreendimento.
     image: "/images/location/regiao-01.webp",
     nearby: [
@@ -82,7 +83,7 @@ export const siteConfig = {
    */
   features: {
     showBeforeAfter: true, // Secao "Antes e depois / processo de transformacao"
-    showAmenities: true, // Secao "Comodidades" (conteudo demonstrativo - revisar)
+    showAmenities: true, // Secao "Comodidades"
     showTestimonials: false, // So ativar com depoimentos reais autorizados
   },
 

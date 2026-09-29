@@ -1,4 +1,3 @@
-import { Info } from "lucide-react";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { amenities } from "@/data/amenities";
@@ -12,21 +11,10 @@ export function Amenities() {
       <SectionHeader
         eyebrow="Comodidades"
         title="Estrutura pensada para o dia a dia"
-        description="A lista final de comodidades está em definição. Confirme com a equipe o que já está garantido no seu contrato."
+        description="Espaços e serviços do condomínio para deixar a rotina mais prática e tranquila."
       />
 
-      <div
-        className="mt-6 inline-flex items-start gap-2 rounded-card border border-terracotta/30 bg-terracotta/5 px-4 py-3 text-sm text-ink-soft"
-        role="note"
-      >
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
-        <span>
-          Itens ilustrativos, sujeitos a confirmação. Nada nesta lista deve ser
-          considerado definitivo antes do aval da Box Living.
-        </span>
-      </div>
-
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {amenities.map((amenity, index) => {
           const Icon = amenity.icon;
           return (

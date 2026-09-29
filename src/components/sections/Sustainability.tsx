@@ -40,11 +40,7 @@ export function Sustainability() {
             description="Sem promessas vazias. Aqui está o que a construção modular com containers realmente representa."
             tone="light"
           />
-          <p className="mt-6 text-sm leading-relaxed text-cream">
-            Não divulgamos percentuais de redução, neutralidade de carbono ou
-            certificações sem evidência. Quando esses dados existirem e forem
-            verificados, eles aparecerão aqui.
-          </p>
+        
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">

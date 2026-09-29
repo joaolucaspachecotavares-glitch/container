@@ -5,7 +5,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { StudioStatusBadge } from "@/components/studio/StudioStatusBadge";
-import { formatStudioPrice, studios } from "@/data/studios";
+import { StudioPrice } from "@/components/studio/StudioPrice";
+import { studios } from "@/data/studios";
 import { buildWhatsAppUrl, studioWhatsAppMessage } from "@/lib/whatsapp";
 
 export function Studios() {
@@ -76,15 +77,8 @@ export function Studios() {
                   ))}
                 </ul>
 
-                <div className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-4">
-                  <div>
-                    <p className="text-xs uppercase tracking-widest text-ink-soft">
-                      Valor mensal
-                    </p>
-                    <p className="text-lg font-semibold text-ink">
-                      {formatStudioPrice(studio.price)}
-                    </p>
-                  </div>
+                <div className="mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-t border-line pt-4">
+                  <StudioPrice studio={studio} />
                   <Link
                     href={detailsHref}
                     className="inline-flex items-center gap-1 text-sm font-semibold text-olive underline-offset-4 hover:underline"
