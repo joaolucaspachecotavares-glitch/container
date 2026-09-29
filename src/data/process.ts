@@ -2,8 +2,11 @@ export interface ProcessStep {
   step: string;
   title: string;
   description: string;
+  /** Foto da etapa. Se houver `video`, vira o poster (capa) do video. */
   image: string;
   imageAlt: string;
+  /** Video mudo em loop (opcional), em /public/videos/. */
+  video?: string;
 }
 
 /**
@@ -18,7 +21,7 @@ export const processSteps: ProcessStep[] = [
     description:
       "A estrutura chega inteira e passa por inspeção. O que estava pronto para ser descartado vira ponto de partida do projeto.",
     image: "/images/containers/processo-antes.webp",
-    imageAlt: "Container de carga usado, ainda sem modificações, antes da transformação.",
+    imageAlt: "Containers verdes empilhados no terreno, recém-entregues por caminhão munck, antes da transformação.",
   },
   {
     step: "Durante",
@@ -26,7 +29,9 @@ export const processSteps: ProcessStep[] = [
     description:
       "Aberturas, reforços, instalações e isolamento são executados em etapas organizadas, com pouco desperdício de material.",
     image: "/images/containers/processo-durante.webp",
-    imageAlt: "Container em obra, com aberturas cortadas e estrutura interna em montagem.",
+    imageAlt:
+      "Vídeo por dentro de um container em obra: piso instalado, paredes revestidas e box de vidro ainda com fitas de proteção.",
+    video: "/videos/processo-durante.mp4",
   },
   {
     step: "Depois",
@@ -34,6 +39,7 @@ export const processSteps: ProcessStep[] = [
     description:
       "O módulo finalizado recebe acabamento, mobiliário e paisagismo, entregando um espaço confortável e contemporâneo.",
     image: "/images/containers/processo-depois.webp",
-    imageAlt: "Studio Box Living finalizado, com revestimento de madeira e área verde.",
+    imageAlt:
+      "Studio Box Living finalizado: cama de casal, bancada de refeições, cozinha compacta, banheiro com box de vidro e varanda com vista para a área verde.",
   },
 ];
