@@ -103,7 +103,7 @@ export const studios: Studio[] = [
     ],
     specs: [
       // REVISAR: confirmar cada item com a equipe.
-      { title: "Mobiliário", items: ["Cama de solteiro", "Roupeiro", "Bancada de apoio"] },
+      { title: "Mobiliário", items: ["Cama de Casal", "Roupeiro", "Bancada de apoio"] },
       {
         title: "Cozinha",
         items: ["Cooktop elétrico", "Geladeira", "Pia com bancada", "Armários planejados"],
