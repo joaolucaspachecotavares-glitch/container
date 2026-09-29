@@ -28,7 +28,6 @@ export function Process() {
               alt={step.imageAlt}
               ratio="4/3"
               sizes="(min-width: 768px) 32vw, 100vw"
-              placeholderLabel={step.image.split("/").pop()}
             />
             <div className="p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">

@@ -1,14 +1,13 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Tone = "neutral" | "success" | "warning" | "muted" | "light";
+type Tone = "neutral" | "success" | "warning" | "muted";
 
 const tones: Record<Tone, string> = {
   neutral: "bg-olive/10 text-olive-dark",
   success: "bg-olive/15 text-olive-dark",
   warning: "bg-terracotta/15 text-terracotta",
   muted: "bg-ink/8 text-ink-soft",
-  light: "bg-cream/15 text-cream",
 };
 
 interface BadgeProps {

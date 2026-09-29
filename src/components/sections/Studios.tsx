@@ -13,13 +13,14 @@ const statusTone: Record<StudioStatus, "success" | "warning" | "muted"> = {
   indisponivel: "muted",
 };
 
+const priceFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0,
+});
+
 function formatPrice(price: number | null): string {
-  if (price === null) return "Consulte valores";
-  return new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-    maximumFractionDigits: 0,
-  }).format(price);
+  return price === null ? "Consulte valores" : priceFormatter.format(price);
 }
 
 export function Studios() {
@@ -46,7 +47,6 @@ export function Studios() {
                   alt={studio.imageAlt}
                   ratio="4/3"
                   sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-                  placeholderLabel={studio.image.split("/").pop()}
                 />
                 <div className="absolute left-3 top-3">
                   <Badge

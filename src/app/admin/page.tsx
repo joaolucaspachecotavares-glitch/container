@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getDb, ensureLeadsTable, isDbConfigured, type LeadRow } from "@/lib/db";
+import { getDb, listLeads, type LeadRow } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,7 +16,8 @@ const dateFmt = new Intl.DateTimeFormat("pt-BR", {
 });
 
 export default async function AdminLeadsPage() {
-  if (!isDbConfigured()) {
+  const sql = getDb();
+  if (!sql) {
     return (
       <Shell count={null}>
         <p style={{ color: "#b91c1c" }}>
@@ -27,20 +28,11 @@ export default async function AdminLeadsPage() {
     );
   }
 
-  const sql = getDb();
   let leads: LeadRow[] = [];
   let error: string | null = null;
 
   try {
-    if (!sql) throw new Error("conexao indisponivel");
-    await ensureLeadsTable(sql);
-    const rows = await sql<LeadRow[]>`
-      SELECT id, name, phone, email, consent, source, user_agent, created_at
-      FROM leads
-      ORDER BY created_at DESC
-      LIMIT 1000
-    `;
-    leads = Array.from(rows);
+    leads = await listLeads(sql, 1000);
   } catch (err) {
     error = err instanceof Error ? err.message : "Erro ao consultar o banco.";
   }

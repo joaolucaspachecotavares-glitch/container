@@ -1,4 +1,4 @@
-import { getDb, ensureLeadsTable, isDbConfigured, type LeadRow } from "@/lib/db";
+import { getDb, listLeads } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,19 +9,13 @@ function csvCell(value: unknown): string {
 }
 
 export async function GET() {
-  if (!isDbConfigured()) {
+  const sql = getDb();
+  if (!sql) {
     return new Response("Banco de dados nao configurado.", { status: 503 });
   }
 
-  const sql = getDb();
   try {
-    if (!sql) return new Response("Conexao indisponivel.", { status: 503 });
-    await ensureLeadsTable(sql);
-    const leads = await sql<LeadRow[]>`
-      SELECT id, name, phone, email, consent, source, user_agent, created_at
-      FROM leads
-      ORDER BY created_at DESC
-    `;
+    const leads = await listLeads(sql);
 
     const header = [
       "id",

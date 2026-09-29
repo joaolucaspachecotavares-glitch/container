@@ -2,11 +2,11 @@
 
 Landing page da **Box Living Studios**: locação de studios mobiliados
 construídos a partir de containers. Página única, focada em conversão via
-WhatsApp, com formulário de interesse como conversão secundária.
+WhatsApp, com um modal de captura de leads como conversão secundária.
 
 - **Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS · `next/image` · `next/font` · Lucide React
 - **Animações:** apenas CSS/Tailwind + IntersectionObserver (respeita `prefers-reduced-motion`)
-- **Sem backend:** o formulário e todos os CTAs encaminham para o WhatsApp
+- **Backend mínimo:** `/api/lead` grava os leads em Postgres; `/admin` lista e exporta (Basic Auth). Todos os CTAs levam ao WhatsApp
 
 ---
 
@@ -62,7 +62,8 @@ src/
                         testimonials.ts, benefits.ts, interior-tour.ts, process.ts
   config/
     site.ts             ⭐ configuração central (contatos, localização, flags)
-  lib/                  cn.ts, whatsapp.ts, db.ts, lead.ts
+  lib/                  cn.ts, whatsapp.ts, db.ts (Postgres + queries de leads),
+                        lead.ts (validação), focus-trap.ts (dialogs)
 public/
   images/brand|containers|studios|location/
 IMAGENS.md              guia completo de troca de fotos
@@ -108,29 +109,15 @@ Campos marcados com `// PREENCHER` dependem de dados do cliente.
 
 ## Trocar o logo
 
-O logo atual (`public/images/brand/box-living-logo.svg` e
-`box-living-logo-light.svg`) é um **placeholder editorial** recriado a partir da
-referência do cliente.
+O logo oficial fica em `public/images/brand/box-living-logo-studios.png` e é
+renderizado por `src/components/layout/Logo.tsx`. No rodapé escuro, a versão
+clara é gerada por filtro CSS (`variant="light"`), sem arquivo separado.
 
-### Opção 1 — logo oficial em PNG (recomendado pelo briefing)
+Para trocar:
 
-1. Salve o arquivo em `public/images/brand/box-living-logo.png`
-   (e, se tiver, uma versão clara em `box-living-logo-light.png`).
-2. Abra `src/components/layout/Logo.tsx` e troque a extensão `.svg` por `.png`
-   nas duas linhas do `src`.
-3. Ajuste a proporção: a `height` é calculada como
-   `width * (60 / 168)`. Se o seu PNG tiver outra proporção, atualize os
-   números `60` e `168` para as dimensões reais do arquivo.
-
-> O placeholder atual usa a assinatura **"BOXLIVING RESIDENCE"** (da referência
-> enviada). O nome da marca nos textos do site continua **"Box Living Studios"**
-> — ajuste em `src/config/site.ts` (`siteConfig.name`) se quiser unificar.
-
-### Opção 2 — manter SVG
-
-Substitua o conteúdo dos arquivos `.svg` existentes. Mantenha o `viewBox`
-proporcional (~3.17:1, `330 x 104`) para não distorcer no cabeçalho/rodapé. Se
-mudar a proporção, atualize `LOGO_ASPECT` em `src/components/layout/Logo.tsx`.
+1. Substitua o PNG mantendo o nome (ou atualize o `src` em `Logo.tsx`).
+2. Se a proporção mudar, atualize `LOGO_ASPECT` em `Logo.tsx`
+   (hoje `820 / 650`, largura / altura do arquivo).
 
 ### Cor da marca
 

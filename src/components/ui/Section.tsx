@@ -9,8 +9,6 @@ interface SectionProps {
   children: ReactNode;
   /** Fundo da secao. */
   tone?: "cream" | "white" | "olive";
-  /** Remove o padding vertical padrao. */
-  flush?: boolean;
 }
 
 const toneClasses: Record<NonNullable<SectionProps["tone"]>, string> = {
@@ -19,21 +17,11 @@ const toneClasses: Record<NonNullable<SectionProps["tone"]>, string> = {
   olive: "bg-olive-dark text-cream",
 };
 
-export function Section({
-  id,
-  className,
-  children,
-  tone = "cream",
-  flush = false,
-}: SectionProps) {
+export function Section({ id, className, children, tone = "cream" }: SectionProps) {
   return (
     <section
       id={id}
-      className={cn(
-        toneClasses[tone],
-        !flush && "py-16 sm:py-20 lg:py-28",
-        className,
-      )}
+      className={cn(toneClasses[tone], "py-16 sm:py-20 lg:py-28", className)}
     >
       <Container>{children}</Container>
     </section>
@@ -63,12 +51,7 @@ export function SectionHeader({
       )}
     >
       {eyebrow && (
-        <p
-          className={cn(
-            "mb-3 text-xs font-semibold uppercase tracking-[0.18em]",
-            tone === "dark" ? "text-terracotta" : "text-terracotta",
-          )}
-        >
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
           {eyebrow}
         </p>
       )}

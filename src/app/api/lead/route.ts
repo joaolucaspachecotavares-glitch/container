@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDb, ensureLeadsTable } from "@/lib/db";
+import { getDb, insertLead } from "@/lib/db";
 import { validateLead, hasErrors, normalizeLead } from "@/lib/lead";
 
 export const runtime = "nodejs";
@@ -54,16 +54,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const lead = normalizeLead(input);
-  const source = String(body.source ?? "modal-entrada").slice(0, 60);
-  const userAgent = (request.headers.get("user-agent") ?? "").slice(0, 300);
-
   try {
-    await ensureLeadsTable(sql);
-    await sql`
-      INSERT INTO leads (name, phone, email, consent, source, user_agent)
-      VALUES (${lead.name}, ${lead.phone}, ${lead.email}, ${lead.consent}, ${source}, ${userAgent})
-    `;
+    await insertLead(sql, {
+      ...normalizeLead(input),
+      source: String(body.source ?? "modal-entrada").slice(0, 60),
+      userAgent: (request.headers.get("user-agent") ?? "").slice(0, 300),
+    });
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (err) {
     console.error("[/api/lead] Falha ao gravar lead:", err);

@@ -17,28 +17,3 @@ export const defaultWhatsAppMessage =
 export function studioWhatsAppMessage(studioName: string): string {
   return `Olá! Tenho interesse no studio "${studioName}" da Box Living Studios. Poderia me passar disponibilidade e valores?`;
 }
-
-/**
- * Mensagem gerada pelo formulario de interesse.
- * Campos vazios sao omitidos para manter a mensagem limpa.
- */
-export function interestFormWhatsAppMessage(input: {
-  name: string;
-  phone: string;
-  email?: string;
-  unit?: string;
-  message?: string;
-}): string {
-  const lines = [
-    "Olá! Vim pelo site da Box Living Studios e quero saber mais.",
-    "",
-    `Nome: ${input.name}`,
-    `Telefone/WhatsApp: ${input.phone}`,
-  ];
-  if (input.email?.trim()) lines.push(`E-mail: ${input.email.trim()}`);
-  if (input.unit?.trim() && input.unit !== "Sem preferência") {
-    lines.push(`Unidade de interesse: ${input.unit.trim()}`);
-  }
-  if (input.message?.trim()) lines.push(`Mensagem: ${input.message.trim()}`);
-  return lines.join("\n");
-}

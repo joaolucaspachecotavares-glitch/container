@@ -29,7 +29,6 @@ export function InteriorTour() {
                   ratio="4/3"
                   sizes="(min-width: 1024px) 46vw, 100vw"
                   className="shadow-soft"
-                  placeholderLabel={block.image.split("/").pop()}
                 />
               </Reveal>
 
