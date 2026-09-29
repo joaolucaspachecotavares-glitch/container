@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { PageShell } from "@/components/layout/PageShell";
 import { StudioDetail } from "@/components/studio/StudioDetail";
 import { getStudio, studios } from "@/data/studios";
 
@@ -46,21 +44,8 @@ export default async function StudioPage({ params }: StudioPageProps) {
   if (!studio) notFound();
 
   return (
-    <>
-      <a
-        href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-olive-dark focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-      >
-        Pular para o conteúdo
-      </a>
-
-      <Header />
-      <main id="conteudo">
-        <span id="top" aria-hidden="true" />
-        <StudioDetail studio={studio} />
-      </main>
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    <PageShell>
+      <StudioDetail studio={studio} />
+    </PageShell>
   );
 }

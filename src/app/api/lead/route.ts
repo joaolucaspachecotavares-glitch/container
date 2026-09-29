@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
-import { getDb, insertLead } from "@/lib/db";
+import { countRecentLeads, getDb, insertLead } from "@/lib/db";
 import { validateLead, hasErrors, normalizeLead } from "@/lib/lead";
+import { log } from "@/lib/log";
+import { LEAD_RATE_LIMIT, clientIp, hashIp, isOverLeadLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,6 +14,7 @@ export const dynamic = "force-dynamic";
  * Respostas:
  *  201 { ok: true }                 -> gravado
  *  400 { ok: false, errors }        -> validacao falhou
+ *  429 { ok: false, error: "rate_limited" } -> envios demais do mesmo visitante
  *  503 { ok: false, error: "storage_unconfigured" } -> banco nao configurado
  *  500 { ok: false, error: "internal" }
  */
@@ -28,6 +31,7 @@ export async function POST(request: Request) {
 
   // Honeypot: campo que humanos nunca preenchem.
   if (typeof body.company === "string" && body.company.trim() !== "") {
+    log.warn("lead.honeypot_triggered");
     return NextResponse.json({ ok: true }, { status: 201 });
   }
 
@@ -45,24 +49,39 @@ export async function POST(request: Request) {
 
   const sql = getDb();
   if (!sql) {
-    console.error(
-      "[/api/lead] Banco nao configurado. Defina POSTGRES_URL (Vercel > Storage > Create Database).",
-    );
+    log.error("lead.storage_unconfigured", "Defina POSTGRES_URL (Vercel > Storage > Create Database).");
     return NextResponse.json(
       { ok: false, error: "storage_unconfigured" },
       { status: 503 },
     );
   }
 
+  const ip = clientIp(request.headers);
+  const ipHash = ip ? hashIp(ip) : null;
+
   try {
+    if (ipHash) {
+      const recent = await countRecentLeads(sql, ipHash, LEAD_RATE_LIMIT.windowMinutes);
+      if (isOverLeadLimit(recent)) {
+        log.warn("lead.rate_limited", { recent });
+        return NextResponse.json(
+          { ok: false, error: "rate_limited" },
+          { status: 429, headers: { "Retry-After": String(LEAD_RATE_LIMIT.windowMinutes * 60) } },
+        );
+      }
+    }
+
+    const source = String(body.source ?? "modal-entrada").slice(0, 60);
     await insertLead(sql, {
       ...normalizeLead(input),
-      source: String(body.source ?? "modal-entrada").slice(0, 60),
+      source,
       userAgent: (request.headers.get("user-agent") ?? "").slice(0, 300),
+      ipHash,
     });
+    log.info("lead.created", { source });
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (err) {
-    console.error("[/api/lead] Falha ao gravar lead:", err);
+    log.error("lead.insert_failed", err);
     return NextResponse.json(
       { ok: false, error: "internal" },
       { status: 500 },

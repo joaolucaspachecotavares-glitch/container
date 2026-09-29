@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDb, listLeads, type LeadRow } from "@/lib/db";
+import { log } from "@/lib/log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,6 +35,7 @@ export default async function AdminLeadsPage() {
   try {
     leads = await listLeads(sql, 1000);
   } catch (err) {
+    log.error("admin.list_failed", err);
     error = err instanceof Error ? err.message : "Erro ao consultar o banco.";
   }
 

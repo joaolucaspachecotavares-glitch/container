@@ -13,7 +13,7 @@ interface LogoProps {
 const LOGO_ASPECT = 820 / 650;
 
 export function Logo({ className, variant = "default", width = 168 }: LogoProps) {
-  const src = "/images/brand/box-living-logo-studios.png";
+  const src = "/images/brand/box-living-logo-studios.webp";
 
   return (
     <Image

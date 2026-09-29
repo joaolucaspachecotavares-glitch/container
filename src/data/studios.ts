@@ -75,7 +75,7 @@ export const studios: Studio[] = [
     ],
     status: "disponivel",
     price: 1500,
-    image: "/images/studios/studio-compacto.png",
+    image: "/images/studios/studio-compacto.webp",
     imageAlt:
       "Interior de studio compacto da Box Living com cama, cozinha integrada, banheiro e marcenaria em madeira.",
 
@@ -86,7 +86,7 @@ export const studios: Studio[] = [
     ],
     gallery: [
       {
-        src: "/images/studios/studio-compacto.png",
+        src: "/images/studios/studio-compacto.webp",
         alt: "Visão geral do Studio Compacto com cama, cozinha integrada e marcenaria em madeira.",
         caption: "Visão geral do studio.",
       },
@@ -146,7 +146,7 @@ export const studios: Studio[] = [
     ],
     status: "disponivel",
     price: 2000,
-    image: "/images/studios/studio-duo.png",
+    image: "/images/studios/studio-duo.webp",
     imageAlt:
       "Studio Duo da Box Living com cama, cozinha integrada, banheiro e área de circulação ampla.",
 
@@ -157,7 +157,7 @@ export const studios: Studio[] = [
     ],
     gallery: [
       {
-        src: "/images/studios/studio-duo.png",
+        src: "/images/studios/studio-duo.webp",
         alt: "Visão geral do Studio Duo com cama, cozinha integrada e área de circulação ampla.",
         caption: "Visão geral do studio.",
       },

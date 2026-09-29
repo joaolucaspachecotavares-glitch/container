@@ -168,9 +168,11 @@ export function LeadGateModal() {
 
       setStatus("form");
       setServerError(
-        res.status === 503
-          ? "Não foi possível salvar agora. Tente novamente em instantes."
-          : "Algo deu errado no envio. Tente novamente.",
+        res.status === 429
+          ? "Recebemos vários envios seguidos. Aguarde alguns minutos ou fale com a gente pelo WhatsApp."
+          : res.status === 503
+            ? "Não foi possível salvar agora. Tente novamente em instantes."
+            : "Algo deu errado no envio. Tente novamente.",
       );
     } catch {
       setStatus("form");
