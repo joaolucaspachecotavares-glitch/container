@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { navLinks } from "@/config/site";
@@ -39,9 +40,9 @@ export function Header() {
       )}
     >
       <Container className="flex h-20 items-center justify-between">
-        <a href="#top" className="flex items-center" aria-label="Box Living Studios, ir para o topo">
+        <Link href="/#top" className="flex items-center" aria-label="Box Living Studios, página inicial">
           <Logo width={76} />
-        </a>
+        </Link>
 
         <nav aria-label="Navegação principal" className="hidden lg:block">
           <ul className="flex items-center gap-8 text-sm font-medium text-ink">

@@ -1,27 +1,12 @@
-import { Users, Maximize, Check, Circle } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Users, Maximize, Check } from "lucide-react";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { studios, STUDIO_STATUS_LABEL, type StudioStatus } from "@/data/studios";
+import { StudioStatusBadge } from "@/components/studio/StudioStatusBadge";
+import { formatStudioPrice, studios } from "@/data/studios";
 import { buildWhatsAppUrl, studioWhatsAppMessage } from "@/lib/whatsapp";
-
-const statusTone: Record<StudioStatus, "success" | "warning" | "muted"> = {
-  disponivel: "success",
-  "ultimas-unidades": "warning",
-  indisponivel: "muted",
-};
-
-const priceFormatter = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-  maximumFractionDigits: 0,
-});
-
-function formatPrice(price: number | null): string {
-  return price === null ? "Consulte valores" : priceFormatter.format(price);
-}
 
 export function Studios() {
   return (
@@ -35,6 +20,7 @@ export function Studios() {
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {studios.map((studio, index) => {
           const isUnavailable = studio.status === "indisponivel";
+          const detailsHref = `/studios/${studio.id}`;
           return (
             <Reveal
               key={studio.id}
@@ -42,24 +28,30 @@ export function Studios() {
               className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft"
             >
               <div className="relative">
-                <SmartImage
-                  src={studio.image}
-                  alt={studio.imageAlt}
-                  ratio="4/3"
-                  sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-                />
+                <Link
+                  href={detailsHref}
+                  aria-label={`Ver detalhes do ${studio.name}`}
+                  className="group block"
+                >
+                  <SmartImage
+                    src={studio.image}
+                    alt={studio.imageAlt}
+                    ratio="4/3"
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                    imageClassName="transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </Link>
                 <div className="absolute left-3 top-3">
-                  <Badge
-                    tone={statusTone[studio.status]}
-                    icon={<Circle className="h-2.5 w-2.5 fill-current" aria-hidden="true" />}
-                  >
-                    {STUDIO_STATUS_LABEL[studio.status]}
-                  </Badge>
+                  <StudioStatusBadge status={studio.status} />
                 </div>
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl font-semibold text-ink">{studio.name}</h3>
+                <h3 className="text-xl font-semibold text-ink">
+                  <Link href={detailsHref} className="transition-colors hover:text-olive">
+                    {studio.name}
+                  </Link>
+                </h3>
 
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
                   <span className="inline-flex items-center gap-1.5">
@@ -84,15 +76,22 @@ export function Studios() {
                   ))}
                 </ul>
 
-                <div className="mt-6 flex items-end justify-between border-t border-line pt-4">
+                <div className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-4">
                   <div>
                     <p className="text-xs uppercase tracking-widest text-ink-soft">
                       Valor mensal
                     </p>
                     <p className="text-lg font-semibold text-ink">
-                      {formatPrice(studio.price)}
+                      {formatStudioPrice(studio.price)}
                     </p>
                   </div>
+                  <Link
+                    href={detailsHref}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-olive underline-offset-4 hover:underline"
+                  >
+                    Ver detalhes
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
                 </div>
 
                 <Button
@@ -110,7 +109,6 @@ export function Studios() {
           );
         })}
       </div>
-
     </Section>
   );
 }

@@ -3,7 +3,12 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { buildWhatsAppUrl, defaultWhatsAppMessage } from "@/lib/whatsapp";
 
-export function FinalCta() {
+export function FinalCta({
+  whatsAppMessage = defaultWhatsAppMessage,
+}: {
+  /** Mensagem pre-preenchida do WhatsApp (ex.: especifica de um studio). */
+  whatsAppMessage?: string;
+}) {
   return (
     <Section id="contato" tone="white">
       <Reveal className="mx-auto max-w-2xl text-center">
@@ -19,7 +24,7 @@ export function FinalCta() {
         </p>
 
         <a
-          href={buildWhatsAppUrl(defaultWhatsAppMessage)}
+          href={buildWhatsAppUrl(whatsAppMessage)}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-8 inline-flex items-center justify-center gap-2 rounded-pill bg-olive px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-olive-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-dark"

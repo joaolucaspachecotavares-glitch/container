@@ -3,11 +3,16 @@
 import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import type { GalleryImage } from "@/data/gallery";
 import { trapFocus } from "@/lib/focus-trap";
 
+export interface LightboxImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 interface GalleryLightboxProps {
-  images: GalleryImage[];
+  images: LightboxImage[];
   index: number;
   onClose: () => void;
   onNavigate: (_nextIndex: number) => void;

@@ -3,24 +3,37 @@
  *  STUDIOS DISPONIVEIS
  * ============================================================================
  *  Para adicionar/editar unidades, altere apenas este array.
+ *  Cada studio gera automaticamente a pagina /studios/<id>.
  *  - `area`, `capacity`, `price` e `status` sao editaveis livremente.
  *  - Deixe `price` como null para exibir "Consulte valores".
- *  - `image` aponta para /public/images/studios/. Se o arquivo nao existir,
- *    o card mostra um placeholder elegante (o layout nao quebra).
+ *  - Imagens apontam para /public/images/studios/. Se o arquivo nao existir,
+ *    o site mostra um placeholder elegante com o nome esperado (nada quebra).
+ *  - Textos marcados com // REVISAR sao rascunhos e precisam ser confirmados.
  * ============================================================================
  */
 
 export type StudioStatus = "disponivel" | "ultimas-unidades" | "indisponivel";
 
+export interface StudioPhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface StudioSpecGroup {
+  title: string;
+  items: string[];
+}
+
 export interface Studio {
-  /** Slug estavel, usado como key e em ancoras. */
+  /** Slug estavel: usado como key e na URL /studios/<id>. */
   id: string;
   name: string;
   /** Ex.: "18 m2" ou "A confirmar". Texto livre. */
   area: string;
   /** Ex.: "1 a 2 pessoas". Texto livre. */
   capacity: string;
-  /** Itens inclusos exibidos como lista. */
+  /** Itens inclusos exibidos no card da home. */
   includes: string[];
   status: StudioStatus;
   /** Valor mensal em reais. null => "Consulte valores". */
@@ -29,6 +42,17 @@ export interface Studio {
   image: string;
   /** alt descritivo da foto de capa. */
   imageAlt: string;
+
+  /* ---- Pagina do studio (/studios/<id>) ---- */
+
+  /** Paragrafos da descricao completa. */
+  description: string[];
+  /** Fotos da galeria do studio. */
+  gallery: StudioPhoto[];
+  /** Ficha tecnica agrupada. */
+  specs: StudioSpecGroup[];
+  /** Planta baixa com medidas. */
+  floorPlan: StudioPhoto;
 }
 
 export const STUDIO_STATUS_LABEL: Record<StudioStatus, string> = {
@@ -50,10 +74,63 @@ export const studios: Studio[] = [
       "Ar-condicionado e ventilação cruzada",
     ],
     status: "disponivel",
-    price: 1500.00,
+    price: 1500,
     image: "/images/studios/studio-compacto.png",
     imageAlt:
       "Interior de studio compacto da Box Living com cama, cozinha integrada, banheiro e marcenaria em madeira.",
+
+    // REVISAR: textos de rascunho.
+    description: [
+      "O Studio Compacto foi pensado para quem quer morar sozinho com praticidade: cada metro tem uma função, da cama ao roupeiro, da cozinha ao banheiro. Você chega com a mala e já encontra tudo pronto para a rotina.",
+      "Ideal para estudantes, profissionais em início de carreira ou quem passa boa parte do dia fora e quer um lugar confortável, organizado e fácil de manter para voltar.",
+    ],
+    gallery: [
+      {
+        src: "/images/studios/studio-compacto.png",
+        alt: "Visão geral do Studio Compacto com cama, cozinha integrada e marcenaria em madeira.",
+        caption: "Visão geral do studio.",
+      },
+      {
+        src: "/images/studios/studio-compacto/foto-02.webp",
+        alt: "Cozinha do Studio Compacto.", // REVISAR com a foto real
+        caption: "Cozinha equipada.",
+      },
+      {
+        src: "/images/studios/studio-compacto/foto-03.webp",
+        alt: "Banheiro do Studio Compacto.", // REVISAR com a foto real
+        caption: "Banheiro completo.",
+      },
+    ],
+    specs: [
+      // REVISAR: confirmar cada item com a equipe.
+      { title: "Mobiliário", items: ["Cama de solteiro", "Roupeiro", "Bancada de apoio"] },
+      {
+        title: "Cozinha",
+        items: ["Cooktop elétrico", "Geladeira", "Pia com bancada", "Armários planejados"],
+      },
+      { title: "Banheiro", items: ["Chuveiro com aquecimento", "Box de vidro", "Lavatório com gabinete"] },
+      {
+        title: "Estrutura e conforto",
+        items: [
+          "Container adaptado com construção modular",
+          "Tratamento térmico e acústico nos fechamentos",
+          "Ar-condicionado",
+          "Ventilação cruzada",
+        ],
+      },
+      {
+        title: "Incluso no aluguel",
+        items: [
+          "Studio mobiliado com os itens listados",
+          "Contas de consumo: a confirmar com a equipe",
+          "Condomínio e taxas: a confirmar com a equipe",
+        ],
+      },
+    ],
+    floorPlan: {
+      src: "/images/studios/studio-compacto/planta.webp",
+      alt: "Planta baixa do Studio Compacto com as medidas dos ambientes.",
+    },
   },
 
   {
@@ -68,9 +145,79 @@ export const studios: Studio[] = [
       "Área externa compartilhada",
     ],
     status: "disponivel",
-    price: 2000.00,
+    price: 2000,
     image: "/images/studios/studio-duo.png",
     imageAlt:
       "Studio Duo da Box Living com cama, cozinha integrada, banheiro e área de circulação ampla.",
+
+    // REVISAR: textos de rascunho.
+    description: [
+      "O Studio Duo foi desenhado para dividir o espaço sem abrir mão do conforto: a circulação é mais ampla e o armazenamento é dobrado, para que cada morador tenha o seu canto organizado.",
+      "Uma boa escolha para casais ou colegas de moradia que querem uma casa pronta, com cozinha equipada com forno e acesso à área externa compartilhada para os momentos ao ar livre.",
+    ],
+    gallery: [
+      {
+        src: "/images/studios/studio-duo.png",
+        alt: "Visão geral do Studio Duo com cama, cozinha integrada e área de circulação ampla.",
+        caption: "Visão geral do studio.",
+      },
+      {
+        src: "/images/studios/studio-duo/foto-02.webp",
+        alt: "Cozinha do Studio Duo.", // REVISAR com a foto real
+        caption: "Cozinha com forno.",
+      },
+      {
+        src: "/images/studios/studio-duo/foto-03.webp",
+        alt: "Área externa compartilhada do Studio Duo.", // REVISAR com a foto real
+        caption: "Área externa compartilhada.",
+      },
+    ],
+    specs: [
+      // REVISAR: confirmar cada item com a equipe.
+      {
+        title: "Mobiliário",
+        items: ["Cama de casal", "Dois roupeiros amplos", "Bancada de refeições"],
+      },
+      {
+        title: "Cozinha",
+        items: ["Cooktop elétrico", "Forno", "Geladeira", "Pia com bancada", "Armários planejados"],
+      },
+      { title: "Banheiro", items: ["Chuveiro com aquecimento", "Box de vidro", "Lavatório com gabinete"] },
+      {
+        title: "Estrutura e conforto",
+        items: [
+          "Container adaptado com construção modular",
+          "Tratamento térmico e acústico nos fechamentos",
+          "Circulação ampla para duas pessoas",
+          "Acesso à área externa compartilhada",
+        ],
+      },
+      {
+        title: "Incluso no aluguel",
+        items: [
+          "Studio mobiliado com os itens listados",
+          "Contas de consumo: a confirmar com a equipe",
+          "Condomínio e taxas: a confirmar com a equipe",
+        ],
+      },
+    ],
+    floorPlan: {
+      src: "/images/studios/studio-duo/planta.webp",
+      alt: "Planta baixa do Studio Duo com as medidas dos ambientes.",
+    },
   },
 ];
+
+export function getStudio(id: string): Studio | undefined {
+  return studios.find((studio) => studio.id === id);
+}
+
+const priceFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0,
+});
+
+export function formatStudioPrice(price: number | null): string {
+  return price === null ? "Consulte valores" : priceFormatter.format(price);
+}

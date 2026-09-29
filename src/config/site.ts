@@ -98,12 +98,15 @@ export const siteConfig = {
     "Imagens e informações ilustrativas, podem ser atualizadas sem aviso prévio. Consulte a equipe para dados oficiais de disponibilidade, valores e metragem.",
 } as const;
 
-/** Itens de navegacao (ancoras da pagina unica). */
+/**
+ * Itens de navegacao: ancoras da home. O prefixo "/" faz os links funcionarem
+ * tambem a partir das paginas de studio (/studios/...).
+ */
 export const navLinks = [
-  { label: "O conceito", href: "#conceito" },
-  { label: "Studios", href: "#studios" },
-  { label: "Galeria", href: "#galeria" },
-  { label: "Benefícios", href: "#beneficios" },
-  { label: "Localização", href: "#localizacao" },
-  { label: "FAQ", href: "#faq" },
+  { label: "O conceito", href: "/#conceito" },
+  { label: "Studios", href: "/#studios" },
+  { label: "Galeria", href: "/#galeria" },
+  { label: "Benefícios", href: "/#beneficios" },
+  { label: "Localização", href: "/#localizacao" },
+  { label: "FAQ", href: "/#faq" },
 ] as const;

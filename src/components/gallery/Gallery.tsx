@@ -20,7 +20,7 @@ const FILTERS: Array<{ key: Filter; label: string }> = [
   ).map(([key, label]) => ({ key, label })),
 ];
 
-function GalleryThumb({
+export function GalleryThumb({
   alt,
   src,
   onOpen,
