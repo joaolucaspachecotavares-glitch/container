@@ -92,13 +92,13 @@ export const studios: Studio[] = [
       },
       {
         src: "/images/studios/studio-compacto/foto-02.webp",
-        alt: "Cozinha do Studio Compacto.", // REVISAR com a foto real
-        caption: "Cozinha equipada.",
+        alt: "Área de dormir do Studio Compacto com cama de solteiro, TV, luminária de cabeceira e porta de vidro para a varanda com vista para o jardim.",
+        caption: "Área de dormir com acesso à varanda.",
       },
       {
         src: "/images/studios/studio-compacto/foto-03.webp",
-        alt: "Banheiro do Studio Compacto.", // REVISAR com a foto real
-        caption: "Banheiro completo.",
+        alt: "Vista do Studio Compacto a partir da cama: bancada de refeições, cozinha compacta, banheiro com box de vidro, roupeiro e porta de entrada.",
+        caption: "Visão do studio de ponta a ponta.",
       },
     ],
     specs: [
@@ -128,8 +128,8 @@ export const studios: Studio[] = [
       },
     ],
     floorPlan: {
-      src: "/images/studios/studio-compacto/planta.webp",
-      alt: "Planta baixa do Studio Compacto com as medidas dos ambientes.",
+      src: "/images/studios/planta-studio.webp",
+      alt: "Planta baixa do Studio Compacto: entrada com bancada de refeições, cozinha, banheiro, cama de casal e deck externo.",
     },
   },
 
@@ -163,13 +163,13 @@ export const studios: Studio[] = [
       },
       {
         src: "/images/studios/studio-duo/foto-02.webp",
-        alt: "Cozinha do Studio Duo.", // REVISAR com a foto real
-        caption: "Cozinha com forno.",
+        alt: "Área de dormir do Studio Duo com cama, TV, luminária de cabeceira e porta de vidro para a varanda com vista para o jardim.",
+        caption: "Área de dormir com acesso à varanda.",
       },
       {
         src: "/images/studios/studio-duo/foto-03.webp",
-        alt: "Área externa compartilhada do Studio Duo.", // REVISAR com a foto real
-        caption: "Área externa compartilhada.",
+        alt: "Vista do Studio Duo a partir da cama: bancada de refeições, cozinha compacta, banheiro com box de vidro, roupeiro e porta de entrada.",
+        caption: "Visão do studio de ponta a ponta.",
       },
     ],
     specs: [
@@ -202,8 +202,8 @@ export const studios: Studio[] = [
       },
     ],
     floorPlan: {
-      src: "/images/studios/studio-duo/planta.webp",
-      alt: "Planta baixa do Studio Duo com as medidas dos ambientes.",
+      src: "/images/studios/planta-studio.webp",
+      alt: "Planta baixa do Studio Duo: entrada com bancada de refeições, cozinha, banheiro, cama de casal e deck externo.",
     },
   },
 ];

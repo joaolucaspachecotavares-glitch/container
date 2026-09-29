@@ -137,14 +137,15 @@ export function StudioDetail({ studio }: { studio: Studio }) {
         <SectionHeader
           eyebrow="Planta baixa"
           title="A distribuição dos ambientes"
-          description="Medidas aproximadas. Confirme as dimensões oficiais com a equipe."
+          description="Layout ilustrativo. Confirme as medidas oficiais com a equipe."
         />
-        <Reveal className="mt-10 max-w-3xl">
+        <Reveal className="mt-10 max-w-md">
           <SmartImage
             src={studio.floorPlan.src}
             alt={studio.floorPlan.alt}
-            ratio="4/3"
-            sizes="(min-width: 1024px) 48rem, 100vw"
+            ratio="4/5"
+            fit="contain"
+            sizes="(min-width: 640px) 28rem, 100vw"
             className="border border-line bg-surface"
           />
         </Reveal>

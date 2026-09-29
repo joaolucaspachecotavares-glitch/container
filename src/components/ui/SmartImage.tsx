@@ -17,6 +17,8 @@ interface SmartImageProps {
   priority?: boolean;
   /** Rotulo do placeholder (o que colocar aqui). */
   placeholderLabel?: string;
+  /** "cover" preenche e corta; "contain" mostra a imagem inteira (ex.: plantas). */
+  fit?: "cover" | "contain";
 }
 
 /**
@@ -33,6 +35,7 @@ export function SmartImage({
   sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
   priority = false,
   placeholderLabel,
+  fit = "cover",
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
   const label = placeholderLabel ?? src.split("/").pop() ?? "imagem";
@@ -62,7 +65,7 @@ export function SmartImage({
           fill
           sizes={sizes}
           priority={priority}
-          className={cn("object-cover", imageClassName)}
+          className={cn(fit === "contain" ? "object-contain" : "object-cover", imageClassName)}
           onError={() => setFailed(true)}
         />
       )}
