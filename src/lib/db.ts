@@ -37,15 +37,7 @@ function connectionString(): string | null {
   return anyUrl ? (process.env[anyUrl] as string) ?? null : null;
 }
 
-/** true quando ha um banco configurado. */
-export function isDbConfigured(): boolean {
-  return connectionString() !== null;
-}
-
-/**
- * Retorna o cliente Postgres (singleton) ou null se nao houver banco configurado.
- * Chame isDbConfigured() antes se precisar diferenciar os casos.
- */
+/** Retorna o cliente Postgres (singleton) ou null se nao houver banco configurado. */
 export function getDb(): Sql | null {
   const url = connectionString();
   if (!url) return null;
@@ -66,7 +58,7 @@ export function getDb(): Sql | null {
 let tableReady: Promise<void> | null = null;
 
 /** Cria a tabela `leads` se ainda nao existir (idempotente, roda uma vez por processo). */
-export function ensureLeadsTable(sql: Sql): Promise<void> {
+function ensureLeadsTable(sql: Sql): Promise<void> {
   if (!tableReady) {
     tableReady = sql`
       CREATE TABLE IF NOT EXISTS leads (
@@ -82,6 +74,36 @@ export function ensureLeadsTable(sql: Sql): Promise<void> {
     `.then(() => undefined);
   }
   return tableReady;
+}
+
+export async function insertLead(
+  sql: Sql,
+  lead: {
+    name: string;
+    phone: string;
+    email: string | null;
+    consent: boolean;
+    source: string;
+    userAgent: string;
+  },
+): Promise<void> {
+  await ensureLeadsTable(sql);
+  await sql`
+    INSERT INTO leads (name, phone, email, consent, source, user_agent)
+    VALUES (${lead.name}, ${lead.phone}, ${lead.email}, ${lead.consent}, ${lead.source}, ${lead.userAgent})
+  `;
+}
+
+/** Leads mais recentes primeiro. Sem `limit`, retorna todos. */
+export async function listLeads(sql: Sql, limit?: number): Promise<LeadRow[]> {
+  await ensureLeadsTable(sql);
+  const rows = await sql<LeadRow[]>`
+    SELECT id, name, phone, email, consent, source, user_agent, created_at
+    FROM leads
+    ORDER BY created_at DESC
+    ${limit ? sql`LIMIT ${limit}` : sql``}
+  `;
+  return Array.from(rows);
 }
 
 export interface LeadRow {

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import type { GalleryImage } from "@/data/gallery";
+import { trapFocus } from "@/lib/focus-trap";
 
 interface GalleryLightboxProps {
   images: GalleryImage[];
@@ -58,20 +59,7 @@ export function GalleryLightbox({
         event.preventDefault();
         goNext();
       } else if (event.key === "Tab") {
-        // Focus trap
-        const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
-          'button, [href], [tabindex]:not([tabindex="-1"])',
-        );
-        if (!focusables || focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
+        trapFocus(event, dialogRef.current);
       }
     };
 

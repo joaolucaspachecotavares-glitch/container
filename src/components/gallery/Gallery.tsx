@@ -41,7 +41,7 @@ function GalleryThumb({
       className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-card border border-line bg-line/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
     >
       {failed ? (
-        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(135deg,rgba(109,124,95,0.10)_0px,rgba(109,124,95,0.10)_10px,transparent_10px,transparent_20px)] p-4 text-center">
+        <div className="placeholder-stripes flex aspect-[4/3] flex-col items-center justify-center gap-2 p-4 text-center">
           <ImageOff className="h-5 w-5 text-olive/50" aria-hidden="true" />
           <code className="rounded bg-surface/80 px-2 py-0.5 text-[11px] text-ink-soft">
             {src.split("/").pop()}

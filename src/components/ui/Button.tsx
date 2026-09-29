@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "light";
+type Variant = "primary" | "secondary";
 type Size = "md" | "lg";
 
 const base =
@@ -11,8 +11,6 @@ const variants: Record<Variant, string> = {
   primary: "bg-olive text-white hover:bg-olive-dark focus-visible:outline-olive-dark",
   secondary:
     "border border-olive/30 bg-transparent text-olive hover:border-olive hover:bg-olive/5 focus-visible:outline-olive",
-  ghost: "bg-transparent text-ink hover:bg-ink/5 focus-visible:outline-olive",
-  light: "bg-cream text-olive-dark hover:bg-white focus-visible:outline-cream",
 };
 
 const sizes: Record<Size, string> = {

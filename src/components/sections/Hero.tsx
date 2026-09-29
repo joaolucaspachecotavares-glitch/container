@@ -70,7 +70,6 @@ export function Hero() {
               priority
               sizes="(min-width: 1024px) 48vw, 100vw"
               className="shadow-soft-lg"
-              placeholderLabel="hero-container.webp"
             />
             <div className="absolute -bottom-5 -left-5 hidden rounded-card border border-line bg-surface px-5 py-4 shadow-soft sm:block">
               <p className="text-xs font-medium uppercase tracking-widest text-ink-soft">

@@ -37,8 +37,6 @@ function resolveSiteUrl(): string {
 
 export const siteConfig = {
   name: "Box Living Studios",
-  shortName: "Box Living",
-  domain: "boxlivingstudios.com.br", // PREENCHER: dominio final
   url: resolveSiteUrl(),
 
   description:
@@ -58,8 +56,6 @@ export const siteConfig = {
   social: {
     instagram: "https://instagram.com/boxlivingstudios", // PREENCHER
     instagramHandle: "@boxlivingstudios", // PREENCHER
-    // Deixe como string vazia para ocultar o link no rodape.
-    facebook: "",
   },
 
   /**
@@ -101,8 +97,6 @@ export const siteConfig = {
   contentDisclaimer:
     "Imagens e informacoes ilustrativas, podem ser atualizadas sem aviso previo. Consulte a equipe para dados oficiais de disponibilidade, valores e metragem.",
 } as const;
-
-export type SiteConfig = typeof siteConfig;
 
 /** Itens de navegacao (ancoras da pagina unica). */
 export const navLinks = [

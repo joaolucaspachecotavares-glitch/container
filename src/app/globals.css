@@ -80,6 +80,17 @@
     @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
   }
 
+  /* Fundo listrado exibido quando uma foto ainda nao existe. */
+  .placeholder-stripes {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(109, 124, 95, 0.1) 0px,
+      rgba(109, 124, 95, 0.1) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  }
+
   /* Reveal on scroll (progressivo, sem JS de animacao pesado). */
   .reveal {
     opacity: 0;

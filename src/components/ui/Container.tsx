@@ -1,13 +1,12 @@
-import type { ElementType, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 interface ContainerProps {
-  as?: ElementType;
   className?: string;
   children: ReactNode;
 }
 
 /** Largura maxima consistente + gutters responsivos. */
-export function Container({ as: Tag = "div", className, children }: ContainerProps) {
-  return <Tag className={cn("container-page", className)}>{children}</Tag>;
+export function Container({ className, children }: ContainerProps) {
+  return <div className={cn("container-page", className)}>{children}</div>;
 }

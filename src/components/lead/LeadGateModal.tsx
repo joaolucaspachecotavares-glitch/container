@@ -5,11 +5,14 @@ import {
   useEffect,
   useRef,
   useState,
+  type ComponentProps,
   type FormEvent,
+  type ReactNode,
 } from "react";
 import { X, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { siteConfig } from "@/config/site";
+import { trapFocus } from "@/lib/focus-trap";
 import { buildWhatsAppUrl, defaultWhatsAppMessage } from "@/lib/whatsapp";
 import { validateLead, hasErrors, type LeadErrors } from "@/lib/lead";
 
@@ -37,6 +40,35 @@ function writeFlag(value: Stored) {
 
 const fieldClass =
   "w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-soft/60 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20";
+
+type TextFieldProps = ComponentProps<"input"> & {
+  id: string;
+  label: ReactNode;
+  error?: string;
+};
+
+function TextField({ id, label, error, ...inputProps }: TextFieldProps) {
+  const errorId = `${id}-err`;
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-ink">
+        {label}
+      </label>
+      <input
+        id={id}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
+        className={cn(fieldClass, error && "border-red-500 focus:ring-red-500/20")}
+        {...inputProps}
+      />
+      {error && (
+        <p id={errorId} className="mt-1 text-xs text-red-600">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
 
 export function LeadGateModal() {
   const [open, setOpen] = useState(false);
@@ -85,20 +117,7 @@ export function LeadGateModal() {
         close("dismissed");
         return;
       }
-      if (event.key !== "Tab") return;
-      const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      );
-      if (!focusables || focusables.length === 0) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      if (event.key === "Tab") trapFocus(event, dialogRef.current);
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -128,14 +147,7 @@ export function LeadGateModal() {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: values.name,
-          phone: values.phone,
-          email: values.email,
-          consent: values.consent,
-          company: values.company,
-          source: "modal-entrada",
-        }),
+        body: JSON.stringify({ ...values, source: "modal-entrada" }),
       });
 
       if (res.ok) {
@@ -254,75 +266,42 @@ export function LeadGateModal() {
                 />
               </div>
 
-              <div>
-                <label htmlFor="lead-name" className="mb-1 block text-sm font-medium text-ink">
-                  Nome <span className="text-terracotta">*</span>
-                </label>
-                <input
-                  ref={firstFieldRef}
-                  id="lead-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  value={values.name}
-                  onChange={(e) => update("name", e.target.value)}
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? "lead-name-err" : undefined}
-                  className={cn(fieldClass, errors.name && "border-red-500 focus:ring-red-500/20")}
-                />
-                {errors.name && (
-                  <p id="lead-name-err" className="mt-1 text-xs text-red-600">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
+              <TextField
+                ref={firstFieldRef}
+                id="lead-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                label={<>Nome <span className="text-terracotta">*</span></>}
+                error={errors.name}
+                value={values.name}
+                onChange={(e) => update("name", e.target.value)}
+              />
 
-              <div>
-                <label htmlFor="lead-phone" className="mb-1 block text-sm font-medium text-ink">
-                  Celular / WhatsApp <span className="text-terracotta">*</span>
-                </label>
-                <input
-                  id="lead-phone"
-                  name="phone"
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  placeholder="(00) 00000-0000"
-                  value={values.phone}
-                  onChange={(e) => update("phone", e.target.value)}
-                  aria-invalid={Boolean(errors.phone)}
-                  aria-describedby={errors.phone ? "lead-phone-err" : undefined}
-                  className={cn(fieldClass, errors.phone && "border-red-500 focus:ring-red-500/20")}
-                />
-                {errors.phone && (
-                  <p id="lead-phone-err" className="mt-1 text-xs text-red-600">
-                    {errors.phone}
-                  </p>
-                )}
-              </div>
+              <TextField
+                id="lead-phone"
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="(00) 00000-0000"
+                label={<>Celular / WhatsApp <span className="text-terracotta">*</span></>}
+                error={errors.phone}
+                value={values.phone}
+                onChange={(e) => update("phone", e.target.value)}
+              />
 
-              <div>
-                <label htmlFor="lead-email" className="mb-1 block text-sm font-medium text-ink">
-                  E-mail <span className="text-ink-soft">(opcional)</span>
-                </label>
-                <input
-                  id="lead-email"
-                  name="email"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  value={values.email}
-                  onChange={(e) => update("email", e.target.value)}
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? "lead-email-err" : undefined}
-                  className={cn(fieldClass, errors.email && "border-red-500 focus:ring-red-500/20")}
-                />
-                {errors.email && (
-                  <p id="lead-email-err" className="mt-1 text-xs text-red-600">
-                    {errors.email}
-                  </p>
-                )}
-              </div>
+              <TextField
+                id="lead-email"
+                name="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                label={<>E-mail <span className="text-ink-soft">(opcional)</span></>}
+                error={errors.email}
+                value={values.email}
+                onChange={(e) => update("email", e.target.value)}
+              />
 
               <label className="flex items-start gap-2.5 text-xs text-ink-soft">
                 <input

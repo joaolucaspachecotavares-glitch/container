@@ -1,1 +1,1 @@
-Foto de capa de cada unidade. Nome sugerido: studio-compacto.webp, studio-plus.webp, studio-duo.webp. Veja IMAGENS.md.
+Foto de capa de cada unidade. Arquivos atuais: studio-compacto.png, studio-duo.png (definidos em src/data/studios.ts). Veja IMAGENS.md.

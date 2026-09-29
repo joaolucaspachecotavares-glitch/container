@@ -17,7 +17,6 @@ interface SmartImageProps {
   priority?: boolean;
   /** Rotulo do placeholder (o que colocar aqui). */
   placeholderLabel?: string;
-  fill?: boolean;
 }
 
 /**
@@ -47,7 +46,7 @@ export function SmartImage({
       style={{ aspectRatio: ratio }}
     >
       {failed ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(135deg,rgba(109,124,95,0.10)_0px,rgba(109,124,95,0.10)_10px,transparent_10px,transparent_20px)] p-4 text-center">
+        <div className="placeholder-stripes absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
           <ImageOff className="h-6 w-6 text-olive/50" aria-hidden="true" />
           <span className="text-xs font-medium text-ink-soft">
             Foto real da Box Living

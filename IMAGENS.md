@@ -85,14 +85,14 @@ Três etapas com `image` e `imageAlt`.
 
 ### Hero e Conceito
 Os caminhos estão diretamente em `src/components/sections/Hero.tsx` e
-`Concept.tsx` (`hero-container.webp` e `fachada-01.webp`). Basta substituir os
+`Concept.tsx` (`hero-container.webp` e `conceito-vista-geral.webp`). Basta substituir os
 arquivos em `public/images/containers/` mantendo o nome.
 
 ---
 
 ## 5. Logo
 
-Arquivo atual: `public/images/brand/box-living-logo.svg` (placeholder editorial)
-e `box-living-logo-light.svg` (versão clara para o rodapé escuro).
+Arquivo atual: `public/images/brand/box-living-logo-studios.png` (logo oficial).
+A versão clara do rodapé é gerada por filtro CSS, sem arquivo separado.
 
 Para usar o logo oficial: veja a seção **"Trocar o logo"** no `README.md`.
