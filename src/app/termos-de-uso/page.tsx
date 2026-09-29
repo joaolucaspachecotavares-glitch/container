@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContactChannel } from "@/components/legal/ContactChannel";
 import { LegalDocument, LegalSection } from "@/components/legal/LegalDocument";
 import { siteConfig } from "@/config/site";
 
@@ -109,11 +110,8 @@ export default function TermsPage() {
 
       <LegalSection title="10. Contato">
         <p>
-          Dúvidas sobre estes termos:{" "}
-          <a className="font-medium text-olive underline" href={`mailto:${contact.email}`}>
-            {contact.email}
-          </a>{" "}
-          ou WhatsApp {contact.whatsappLabel}.
+          Dúvidas sobre estes termos: fale com a gente pelo{" "}
+          <ContactChannel email={contact.email} withWhatsApp />.
         </p>
       </LegalSection>
     </LegalDocument>

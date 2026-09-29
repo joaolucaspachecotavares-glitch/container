@@ -81,7 +81,7 @@ function JsonLd() {
     name: siteConfig.name,
     url: siteUrl,
     description: siteConfig.description,
-    email: siteConfig.contact.email,
+    email: siteConfig.contact.email || undefined,
     sameAs: [siteConfig.social.instagram].filter(Boolean),
   };
 

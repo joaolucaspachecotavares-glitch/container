@@ -219,7 +219,7 @@ honesto (não finge que salvou) e o `/api/lead` retorna 503.
 2. Em [vercel.com](https://vercel.com) → **Add New → Project** → importe o repositório.
 3. A Vercel detecta Next.js automaticamente. Não é necessário configurar build.
 4. **Environment Variables**:
-   - `NEXT_PUBLIC_SITE_URL` — URL pública final (ex.: `https://boxlivingstudios.com.br`). Opcional.
+   - `NEXT_PUBLIC_SITE_URL` — URL pública final (ex.: `https://www.boxliving.com.br`). Opcional.
    - `POSTGRES_URL` — criado automaticamente ao adicionar o banco (ver seção acima).
    - `ADMIN_PASSWORD` — senha do painel `/admin` (obrigatório para o painel funcionar).
 5. **Deploy**. Depois, conecte o domínio em **Settings → Domains**.

@@ -54,15 +54,17 @@ export function Footer() {
                   {siteConfig.contact.whatsappLabel}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex items-center gap-2 text-cream underline-offset-4 transition-colors hover:underline"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  {siteConfig.contact.email}
-                </a>
-              </li>
+              {siteConfig.contact.email && (
+                <li>
+                  <a
+                    href={`mailto:${siteConfig.contact.email}`}
+                    className="inline-flex items-center gap-2 text-cream underline-offset-4 transition-colors hover:underline"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    {siteConfig.contact.email}
+                  </a>
+                </li>
+              )}
               {siteConfig.social.instagram && (
                 <li>
                   <a

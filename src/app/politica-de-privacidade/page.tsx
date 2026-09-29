@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactChannel } from "@/components/legal/ContactChannel";
 import { LegalDocument, LegalSection } from "@/components/legal/LegalDocument";
 import { siteConfig } from "@/config/site";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
  * preenchidos antes de ser considerado oficial.
  */
 export default function PrivacyPolicyPage() {
-  const { legal, contact, name } = siteConfig;
+  const { legal, name } = siteConfig;
 
   return (
     <LegalDocument title="Política de privacidade">
@@ -30,11 +31,8 @@ export default function PrivacyPolicyPage() {
           {legal.cnpj}, com sede em {legal.address}.
         </p>
         <p>
-          Encarregado pelo tratamento de dados (DPO): {legal.dpoName}, pelo e-mail{" "}
-          <a className="font-medium text-olive underline" href={`mailto:${legal.dpoEmail}`}>
-            {legal.dpoEmail}
-          </a>
-          .
+          Encarregado pelo tratamento de dados (DPO): {legal.dpoName}, pelo{" "}
+          <ContactChannel email={legal.dpoEmail} />.
         </p>
       </LegalSection>
 
@@ -115,11 +113,8 @@ export default function PrivacyPolicyPage() {
           <li>revogar o consentimento.</li>
         </ul>
         <p>
-          Para exercer qualquer direito, escreva para{" "}
-          <a className="font-medium text-olive underline" href={`mailto:${legal.dpoEmail}`}>
-            {legal.dpoEmail}
-          </a>
-          . Respondemos em até 15 dias. Você também pode reclamar à Autoridade
+          Para exercer qualquer direito, fale com a gente pelo{" "}
+          <ContactChannel email={legal.dpoEmail} />. Respondemos em até 15 dias. Você também pode reclamar à Autoridade
           Nacional de Proteção de Dados (ANPD).
         </p>
       </LegalSection>
@@ -157,11 +152,8 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection title="12. Contato">
         <p>
-          Dúvidas sobre esta política:{" "}
-          <a className="font-medium text-olive underline" href={`mailto:${legal.dpoEmail}`}>
-            {legal.dpoEmail}
-          </a>{" "}
-          ou WhatsApp {contact.whatsappLabel}.
+          Dúvidas sobre esta política: fale com a gente pelo{" "}
+          <ContactChannel email={legal.dpoEmail} withWhatsApp />.
         </p>
       </LegalSection>
     </LegalDocument>

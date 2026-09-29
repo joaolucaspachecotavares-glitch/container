@@ -9,8 +9,8 @@
  * ============================================================================
  */
 
-/** Dominio de producao usado como fallback final. PREENCHER: dominio real. */
-const PRODUCTION_DOMAIN = "https://boxlivingstudios.com.br";
+/** Dominio de producao usado como fallback final. */
+const PRODUCTION_DOMAIN = "https://www.boxliving.com.br";
 
 /**
  * Resolve a URL canonica do site de forma segura (nunca retorna string vazia,
@@ -50,7 +50,8 @@ export const siteConfig = {
     // Formato internacional apenas com digitos: 55 + DDD + numero.
     whatsapp: "5548988217710", // WhatsApp corporativo Box Living
     whatsappLabel: "(48) 98821-7710", // numero formatado para exibicao
-    email: "contato@boxlivingstudios.com.br", // PREENCHER: e-mail real
+    // PREENCHER: e-mail de contato. Vazio => o site mostra so o WhatsApp.
+    email: "" as string,
   },
 
   social: {
@@ -101,7 +102,8 @@ export const siteConfig = {
     address: "[ENDEREÇO COMPLETO]", // PREENCHER
     /** Encarregado de dados (DPO), exigido pela LGPD. */
     dpoName: "[NOME DO ENCARREGADO]", // PREENCHER
-    dpoEmail: "contato@boxlivingstudios.com.br", // PREENCHER: e-mail do encarregado
+    // PREENCHER: e-mail do encarregado. Vazio => a politica indica o WhatsApp.
+    dpoEmail: "" as string,
     /** Foro para os termos de uso. */
     jurisdiction: "[CIDADE/UF]", // PREENCHER
     lastUpdated: "29 de setembro de 2026",
