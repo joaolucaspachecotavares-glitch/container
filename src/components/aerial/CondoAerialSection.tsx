@@ -16,8 +16,19 @@ import {
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { L10n } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
+import { BarbecueIllustration } from "./BarbecueIllustration";
 import { CondoScene, type SceneUnit } from "./CondoScene";
-import { VIEW_H, VIEW_W, centroid, unitFace, type P3, type Pt } from "./condoGeometry";
+import {
+  BBQ_FOCUS,
+  BBQ_ID,
+  VIEW_H,
+  VIEW_W,
+  centroid,
+  project,
+  unitFace,
+  type P3,
+  type Pt,
+} from "./condoGeometry";
 
 /* ---------- Zoom e arrastar ---------- */
 const MIN_K = 1;
@@ -73,9 +84,9 @@ const COPY = {
     en: "Aerial view of the Box Living condominium. Drag to move and use the mouse wheel to zoom.",
   },
   hint: {
-    pt: "Arraste para mover, use a roda do mouse ou os botões para aproximar. Clique na fachada de um studio para ver a planta.",
-    es: "Arrastra para mover, usa la rueda del mouse o los botones para acercar. Haz clic en la fachada de un studio para ver la planta.",
-    en: "Drag to move, use the mouse wheel or the buttons to zoom. Click a studio's facade to see its floor plan.",
+    pt: "Arraste para mover, use a roda do mouse ou os botões para aproximar. Clique na fachada de um studio para ver a planta, ou no ponto da churrasqueira para ver a área de lazer.",
+    es: "Arrastra para mover, usa la rueda del mouse o los botones para acercar. Haz clic en la fachada de un studio para ver la planta, o en el punto de la parrilla para ver el área de ocio.",
+    en: "Drag to move, use the mouse wheel or the buttons to zoom. Click a studio's facade to see its floor plan, or the barbecue dot to see the leisure area.",
   },
   panelHint: {
     pt: "São 16 studios em dois blocos: 8 de frente para a rua e 8 de lado, com varandas para o jardim. Clique em um deles no mapa para ver a planta e o vídeo da unidade.",
@@ -98,6 +109,19 @@ const COPY = {
   zoomIn: { pt: "Aproximar", es: "Acercar", en: "Zoom in" },
   zoomOut: { pt: "Afastar", es: "Alejar", en: "Zoom out" },
   reset: { pt: "Centralizar", es: "Centrar", en: "Reset view" },
+  leisure: { pt: "Área de lazer", es: "Área de ocio", en: "Leisure area" },
+  bbq: { pt: "Churrasqueira", es: "Parrilla", en: "Barbecue" },
+  bbqPin: {
+    pt: "Área de lazer: churrasqueira. Clique para aproximar.",
+    es: "Área de ocio: parrilla. Haz clic para acercar.",
+    en: "Leisure area: barbecue. Click to zoom in.",
+  },
+  bbqText: {
+    pt: "Espaço coberto de uso comum dos moradores, com churrasqueira, bancada, geladeira e mesa para receber os amigos.",
+    es: "Espacio cubierto de uso común de los residentes, con parrilla, encimera, heladera y mesa para recibir a los amigos.",
+    en: "A covered space shared by the residents, with a barbecue grill, counter, fridge and a table to host friends.",
+  },
+  illustrative: { pt: "Imagem ilustrativa.", es: "Imagen ilustrativa.", en: "Illustrative image." },
 } satisfies Record<string, L10n>;
 
 type PanelTab = "plan" | "video";
@@ -128,6 +152,7 @@ export function CondoAerialSection() {
 
   const selected = UNITS.find((unit) => unit.id === selectedId);
   const hovered = UNITS.find((unit) => unit.id === hoveredId);
+  const bbqOpen = selectedId === BBQ_ID;
 
   const describe = (unit: ResolvedUnit) =>
     [
@@ -196,6 +221,11 @@ export function CondoAerialSection() {
 
   const openUnit = (id: string) => {
     if (movedRef.current) return;
+    if (id === BBQ_ID) {
+      setSelectedId(id);
+      setView(focusView(project(...BBQ_FOCUS)));
+      return;
+    }
     const unit = UNITS.find((u) => u.id === id);
     if (!unit?.studio) return;
     setSelectedId(id);
@@ -260,6 +290,7 @@ export function CondoAerialSection() {
                   >
                     <CondoScene
                       units={sceneUnits}
+                      bbqLabel={t(COPY.bbqPin)}
                       hoveredId={hoveredId}
                       selectedId={selectedId}
                       onSelect={openUnit}
@@ -289,7 +320,9 @@ export function CondoAerialSection() {
             </div>
 
             <p className="mt-4 min-h-[1.5rem] text-sm text-ink-soft">
-              {hovered
+              {hoveredId === BBQ_ID
+                ? `${t(COPY.leisure)} · ${t(COPY.bbq)}`
+                : hovered
                 ? hovered.studio
                   ? `${describe(hovered)} · ${t(STUDIO_STATUS_LABEL[hovered.studio.status])} · ${formatStudioPrice(hovered.studio.price, locale)}`
                   : describe(hovered)
@@ -298,7 +331,26 @@ export function CondoAerialSection() {
           </Reveal>
 
           <Reveal delay={120}>
-            {selected?.studio ? (
+            {bbqOpen ? (
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
+                  {t(COPY.leisure)}
+                </p>
+                <div className="mt-4 overflow-hidden rounded-card bg-surface shadow-soft">
+                  <BarbecueIllustration title={`${t(COPY.leisure)}: ${t(COPY.bbq)}`} />
+                </div>
+                <h3 className="mt-5 text-2xl font-semibold tracking-tight">{t(COPY.bbq)}</h3>
+                <p className="mt-2 text-ink-soft">{t(COPY.bbqText)}</p>
+                <p className="mt-1 text-xs text-ink-soft">{t(COPY.illustrative)}</p>
+                <button
+                  type="button"
+                  onClick={closePanel}
+                  className="mt-6 inline-flex items-center justify-center rounded-full border border-line px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface"
+                >
+                  {t(COPY.close)}
+                </button>
+              </div>
+            ) : selected?.studio ? (
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
                   {`${t(COPY.unit)} ${selected.id} · ${t(selected.floor === 0 ? COPY.ground : COPY.upper)} · ${t(selected.block === "frente" ? COPY.frontBlock : COPY.sideBlock)}`}

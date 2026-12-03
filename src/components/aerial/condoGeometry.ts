@@ -142,6 +142,11 @@ export const FRONT_BLOCK = { x0: 1.5, x1: 13.5, z0: 7.8, z1: 14, balconyZ0: 6.9,
 /** Bloco lateral: 4 unidades em fila, varandas viradas para o jardim (esquerda). */
 export const SIDE_BLOCK = { x0: 9.8, x1: 13.4, z0: 14.2, z1: 27.8, balconyX0: 8.9, slots: 4 };
 
+/** Area de lazer (churrasqueira): id do botao, ponto do botao e centro do zoom. */
+export const BBQ_ID = "lazer";
+export const BBQ_PIN: P3 = [6.0, 28.3, 2.8];
+export const BBQ_FOCUS: P3 = [6.2, 28.4, 1.2];
+
 /** Fachada da unidade (a parte clicavel), em pontos 3D. */
 export function unitFace(unit: Pick<CondoUnit, "block" | "floor" | "slot">): P3[] {
   const h0 = unit.floor * FLOOR_H;

@@ -4,6 +4,8 @@ import { memo, type KeyboardEvent } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { L10n } from "@/i18n/locales";
 import {
+  BBQ_ID,
+  BBQ_PIN,
   BLOCK_H,
   FLOOR_H,
   FRONT_BLOCK,
@@ -722,12 +724,12 @@ function Label({ at: [x, y], lines, anchor = "middle", size = 13 }: LabelProps) 
   );
 }
 
-function Leader({ from: [x1, y1], to: [x2, y2] }: { from: Pt; to: Pt }) {
+function Leader({ from: [x1, y1], to: [x2, y2], dot = true }: { from: Pt; to: Pt; dot?: boolean }) {
   return (
     <g style={{ pointerEvents: "none" }}>
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={C.labelStroke} strokeWidth={3} />
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={C.label} strokeWidth={1.2} />
-      <circle cx={x2} cy={y2} r={3.5} fill={C.label} stroke={C.labelStroke} strokeWidth={1.5} />
+      {dot && <circle cx={x2} cy={y2} r={3.5} fill={C.label} stroke={C.labelStroke} strokeWidth={1.5} />}
     </g>
   );
 }
@@ -758,7 +760,8 @@ function Labels() {
       <Leader from={[640, 104]} to={project(11.6, 22.5, BLOCK_H)} />
       <Label at={[784, 34]} anchor="end" lines={lines(LABELS.side)} size={12} />
 
-      <Leader from={[110, 66]} to={project(6.0, 28.3, 2.8)} />
+      {/* O ponto na ponta desta linha e o botao da area de lazer (AreaPin). */}
+      <Leader from={[110, 66]} to={project(...BBQ_PIN)} dot={false} />
       <Label at={[16, 34]} anchor="start" lines={lines(LABELS.bbq)} size={12} />
     </g>
   );
@@ -896,18 +899,85 @@ function UnitHotspot({ unit, hovered, selected, onSelect, onHover }: UnitHotspot
   );
 }
 
+/* ---------- Botao redondo da area de lazer, na ponta da linha do rotulo ---------- */
+interface AreaPinProps {
+  id: string;
+  at: Pt;
+  label: string;
+  hovered: boolean;
+  selected: boolean;
+  onSelect: (_id: string) => void;
+  onHover: (_id: string | null) => void;
+}
+
+function AreaPin({ id, at: [x, y], label, hovered, selected, onSelect, onHover }: AreaPinProps) {
+  const onKeyDown = (event: KeyboardEvent<SVGGElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelect(id);
+    }
+  };
+  const active = hovered || selected;
+  return (
+    <g
+      role="button"
+      tabIndex={0}
+      aria-label={label}
+      aria-pressed={selected}
+      onClick={() => onSelect(id)}
+      onKeyDown={onKeyDown}
+      onMouseEnter={() => onHover(id)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onHover(id)}
+      onBlur={() => onHover(null)}
+      className="outline-none"
+      style={{ cursor: "pointer" }}
+    >
+      {/* Pulso para mostrar que e clicavel */}
+      {!selected && (
+        <circle cx={x} cy={y} r={9} fill="none" stroke={C.label} strokeWidth={2} className="motion-reduce:hidden" style={{ pointerEvents: "none" }}>
+          <animate attributeName="r" values="9;20" dur="1.8s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+      )}
+      {/* Area de toque maior que o desenho */}
+      <circle cx={x} cy={y} r={18} fill="rgba(0,0,0,0)" />
+      <circle
+        cx={x}
+        cy={y}
+        r={active ? 11 : 9}
+        fill={selected ? "#e9a46f" : C.label}
+        stroke={C.labelStroke}
+        strokeWidth={3}
+        style={{ transition: "r 150ms ease-out" }}
+      />
+    </g>
+  );
+}
+
 interface CondoSceneProps {
   units: SceneUnit[];
+  /** Texto do botao da area de lazer, para leitores de tela. */
+  bbqLabel: string;
   hoveredId: string | null;
   selectedId: string | null;
   onSelect: (_id: string) => void;
   onHover: (_id: string | null) => void;
 }
 
-export function CondoScene({ units, hoveredId, selectedId, onSelect, onHover }: CondoSceneProps) {
+export function CondoScene({ units, bbqLabel, hoveredId, selectedId, onSelect, onHover }: CondoSceneProps) {
   return (
     <>
       <StaticScene />
+      <AreaPin
+        id={BBQ_ID}
+        at={project(...BBQ_PIN)}
+        label={bbqLabel}
+        hovered={hoveredId === BBQ_ID}
+        selected={selectedId === BBQ_ID}
+        onSelect={onSelect}
+        onHover={onHover}
+      />
       {units.map((unit) => (
         <UnitHotspot
           key={unit.id}
