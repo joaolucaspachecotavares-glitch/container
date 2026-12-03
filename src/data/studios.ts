@@ -217,7 +217,7 @@ const SHARED_SPEC_GROUPS: StudioSpecGroup[] = [
   },
 ];
 
-/** Todos os studios tem a mesma metragem. PREENCHER: metragem real. */
+/** Todos os studios tem a mesma metragem: 20 m2 (confirmado). */
 const STUDIO_AREA: L10n = { pt: "20 m²", es: "20 m²", en: "20 m²" };
 
 export const studios: Studio[] = [

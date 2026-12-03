@@ -52,13 +52,12 @@ export const siteConfig = {
     // Formato internacional apenas com digitos: 55 + DDD + numero.
     whatsapp: "5548988217710", // WhatsApp corporativo Box Living
     whatsappLabel: "(48) 98821-7710", // numero formatado para exibicao
-    // PREENCHER: e-mail de contato. Vazio => o site mostra so o WhatsApp.
-    email: "" as string,
+    email: "boxliving@gmail.com" as string,
   },
 
   social: {
-    instagram: "https://instagram.com/boxlivingstudios", // PREENCHER
-    instagramHandle: "@boxlivingstudios", // PREENCHER
+    instagram: "https://www.instagram.com/boxlivingstudio/",
+    instagramHandle: "@boxlivingstudio",
   },
 
   /**
@@ -80,8 +79,34 @@ export const siteConfig = {
     // Foto real da regiao ou do empreendimento.
     image: "/images/location/regiao-01.webp",
     nearby: [
-      // PREENCHER: pontos de interesse reais e distancias confirmadas.
-      // { label: { pt: "Estacao de metro", es: "...", en: "..." }, detail: { pt: "a definir", es: "...", en: "..." } },
+      {
+        label: { pt: "Ponto de ônibus", es: "Parada de autobús", en: "Bus stop" },
+        detail: { pt: "100 m", es: "100 m", en: "100 m away" },
+      },
+      {
+        label: { pt: "Praia dos Ingleses", es: "Playa dos Ingleses", en: "Praia dos Ingleses beach" },
+        detail: { pt: "700 m", es: "700 m", en: "700 m away" },
+      },
+      {
+        label: {
+          pt: "Brasil Atacadista (mercado)",
+          es: "Brasil Atacadista (supermercado)",
+          en: "Brasil Atacadista (supermarket)",
+        },
+        detail: { pt: "500 m", es: "500 m", en: "500 m away" },
+      },
+      {
+        label: { pt: "Farmácia Preço Bom", es: "Farmacia Preço Bom", en: "Preço Bom pharmacy" },
+        detail: { pt: "100 m", es: "100 m", en: "100 m away" },
+      },
+      {
+        label: { pt: "Boliche", es: "Bolera", en: "Bowling alley" },
+        detail: { pt: "200 m", es: "200 m", en: "200 m away" },
+      },
+      {
+        label: { pt: "Parque aquático", es: "Parque acuático", en: "Water park" },
+        detail: { pt: "500 m", es: "500 m", en: "500 m away" },
+      },
     ] as Array<{ label: L10n; detail: L10n }>,
   },
 
@@ -103,15 +128,15 @@ export const siteConfig = {
    * PREENCHER com os dados oficiais e revisar os textos com um advogado.
    */
   legal: {
-    companyName: "[RAZÃO SOCIAL]", // PREENCHER
-    cnpj: "[CNPJ]", // PREENCHER
-    address: "[ENDEREÇO COMPLETO]", // PREENCHER
+    companyName: "Place Holding", // Confirmar a razão social completa (ex.: com "Ltda"). Box Living é a marca.
+    cnpj: "23.331.623/0001-42",
+    address:
+      "Rua Intendente João Nunes Vieira, 126, sala 02, CEP 88058-001, Florianópolis/SC",
     /** Encarregado de dados (DPO), exigido pela LGPD. */
-    dpoName: "[NOME DO ENCARREGADO]", // PREENCHER
-    // PREENCHER: e-mail do encarregado. Vazio => a politica indica o WhatsApp.
-    dpoEmail: "" as string,
+    dpoName: "Viviane Ramos Pacheco Tavares",
+    dpoEmail: "boxliving@gmail.com" as string,
     /** Foro para os termos de uso. */
-    jurisdiction: "[CIDADE/UF]", // PREENCHER
+    jurisdiction: "Florianópolis/SC",
     lastUpdated: "29 de setembro de 2026",
   },
 
