@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { CondoAerialSection } from "@/components/aerial/CondoAerialSection";
 import { Hero } from "@/components/sections/Hero";
 import { Concept } from "@/components/sections/Concept";
 import { Benefits } from "@/components/sections/Benefits";
@@ -26,6 +27,7 @@ export default function HomePage() {
 
       <main id="conteudo">
         <span id="top" aria-hidden="true" />
+        <CondoAerialSection />
         <Hero />
         <Concept />
         <Benefits />
