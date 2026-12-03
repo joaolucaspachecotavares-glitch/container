@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteConfig } from "@/config/site";
+import { LocaleProvider } from "@/i18n/LocaleProvider";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -102,7 +103,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={manrope.variable}>
       <body className="font-sans antialiased">
-        {children}
+        <LocaleProvider>{children}</LocaleProvider>
         <JsonLd />
         {/* Metricas anonimas, sem cookies. Ative em Vercel -> Analytics / Speed Insights. */}
         <Analytics />

@@ -15,16 +15,12 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { LeadGateModal } from "@/components/lead/LeadGateModal";
+import { SkipLink } from "@/components/layout/SkipLink";
 
 export default function HomePage() {
   return (
     <>
-      <a
-        href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-olive-dark focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-      >
-        Pular para o conteudo
-      </a>
+      <SkipLink />
 
       <Header />
 

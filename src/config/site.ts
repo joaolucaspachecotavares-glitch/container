@@ -9,6 +9,8 @@
  * ============================================================================
  */
 
+import type { L10n } from "@/i18n/locales";
+
 /** Dominio de producao usado como fallback final. */
 const PRODUCTION_DOMAIN = "https://www.boxliving.com.br";
 
@@ -66,7 +68,11 @@ export const siteConfig = {
    */
   location: {
     isConfirmed: true,
-    region: "Florianópolis, Santa Catarina",
+    region: {
+      pt: "Florianópolis, Santa Catarina",
+      es: "Florianópolis, Santa Catarina",
+      en: "Florianópolis, Santa Catarina",
+    },
     addressLine: "Servidão Maria Reis Silva, 49 – Florianópolis, SC",
     // URL de incorporacao do Google Maps (iframe src).
     mapEmbedUrl:
@@ -75,8 +81,8 @@ export const siteConfig = {
     image: "/images/location/regiao-01.webp",
     nearby: [
       // PREENCHER: pontos de interesse reais e distancias confirmadas.
-      // { label: "Estacao de metro", detail: "a definir" },
-    ] as Array<{ label: string; detail: string }>,
+      // { label: { pt: "Estacao de metro", es: "...", en: "..." }, detail: { pt: "a definir", es: "...", en: "..." } },
+    ] as Array<{ label: L10n; detail: L10n }>,
   },
 
   /**
@@ -112,19 +118,31 @@ export const siteConfig = {
   /**
    * Aviso exibido no rodape.
    */
-  contentDisclaimer:
-    "Imagens e informações ilustrativas, podem ser atualizadas sem aviso prévio. Consulte a equipe para dados oficiais de disponibilidade, valores e metragem.",
+  contentDisclaimer: {
+    pt: "Imagens e informações ilustrativas, podem ser atualizadas sem aviso prévio. Consulte a equipe para dados oficiais de disponibilidade, valores e metragem.",
+    es: "Imágenes e información ilustrativas, pueden actualizarse sin previo aviso. Consulta con el equipo para obtener datos oficiales de disponibilidad, precios y metraje.",
+    en: "Images and information are illustrative and may be updated without prior notice. Check with our team for official availability, prices and area details.",
+  },
 } as const;
 
 /**
  * Itens de navegacao: ancoras da home. O prefixo "/" faz os links funcionarem
  * tambem a partir das paginas de studio (/studios/...).
  */
-export const navLinks = [
-  { label: "O conceito", href: "/#conceito" },
-  { label: "Studios", href: "/#studios" },
-  { label: "Galeria", href: "/#galeria" },
-  { label: "Benefícios", href: "/#beneficios" },
-  { label: "Localização", href: "/#localizacao" },
-  { label: "FAQ", href: "/#faq" },
-] as const;
+export const navLinks: Array<{ href: string; label: L10n }> = [
+  {
+    href: "/#conceito",
+    label: { pt: "O conceito", es: "El concepto", en: "Concept" },
+  },
+  { href: "/#studios", label: { pt: "Studios", es: "Studios", en: "Studios" } },
+  { href: "/#galeria", label: { pt: "Galeria", es: "Galería", en: "Gallery" } },
+  {
+    href: "/#beneficios",
+    label: { pt: "Benefícios", es: "Beneficios", en: "Benefits" },
+  },
+  {
+    href: "/#localizacao",
+    label: { pt: "Localização", es: "Ubicación", en: "Location" },
+  },
+  { href: "/#faq", label: { pt: "FAQ", es: "FAQ", en: "FAQ" } },
+];

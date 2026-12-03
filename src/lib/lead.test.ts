@@ -50,6 +50,44 @@ describe("validateLead", () => {
   });
 });
 
+describe("validateLead nos idiomas do site", () => {
+  it("usa portugues quando nao recebe idioma (o servidor)", () => {
+    expect(validateLead({}).name).toBe("Informe seu nome.");
+  });
+
+  it("devolve as mensagens em espanhol", () => {
+    expect(validateLead({}, "es")).toEqual({
+      name: "Ingresa tu nombre.",
+      phone: "Ingresa un celular válido con código de área.",
+      consent: "Debes aceptar la política de privacidad.",
+    });
+  });
+
+  it("devolve as mensagens em ingles", () => {
+    expect(validateLead({}, "en")).toEqual({
+      name: "Enter your name.",
+      phone: "Enter a valid mobile number with area code.",
+      consent: "You need to accept the privacy policy.",
+    });
+  });
+
+  it("traduz e-mail mal formado e nome longo", () => {
+    expect(validateLead({ ...valid, email: "maria@" }, "es").email).toBe(
+      "Correo electrónico no válido.",
+    );
+    expect(validateLead({ ...valid, name: "x".repeat(121) }, "en").name).toBe(
+      "Name is too long.",
+    );
+  });
+
+  it("mantem a validacao igual nos tres idiomas", () => {
+    const bad = { ...valid, phone: "123", consent: false };
+    for (const locale of ["pt", "es", "en"] as const) {
+      expect(Object.keys(validateLead(bad, locale)).sort()).toEqual(["consent", "phone"]);
+    }
+  });
+});
+
 describe("normalizeLead", () => {
   it("remove espacos e grava e-mail vazio como null", () => {
     expect(normalizeLead({ ...valid, name: "  Maria  ", email: "  " })).toEqual({

@@ -4,6 +4,16 @@ import Image from "next/image";
 import { useState } from "react";
 import { ImageOff } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useLocale } from "@/i18n/LocaleProvider";
+import type { L10n } from "@/i18n/locales";
+
+const COPY = {
+  placeholder: {
+    pt: "Foto real da Box Living",
+    es: "Foto real de Box Living",
+    en: "Real photo of Box Living",
+  },
+} satisfies Record<string, L10n>;
 
 interface SmartImageProps {
   src: string;
@@ -37,6 +47,7 @@ export function SmartImage({
   placeholderLabel,
   fit = "cover",
 }: SmartImageProps) {
+  const { t } = useLocale();
   const [failed, setFailed] = useState(false);
   const label = placeholderLabel ?? src.split("/").pop() ?? "imagem";
 
@@ -52,7 +63,7 @@ export function SmartImage({
         <div className="placeholder-stripes absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
           <ImageOff className="h-6 w-6 text-olive/50" aria-hidden="true" />
           <span className="text-xs font-medium text-ink-soft">
-            Foto real da Box Living
+            {t(COPY.placeholder)}
           </span>
           <code className="rounded bg-surface/80 px-2 py-0.5 text-[11px] text-ink-soft">
             {label}

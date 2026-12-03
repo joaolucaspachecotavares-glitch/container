@@ -1,7 +1,9 @@
+import type { L10n } from "@/i18n/locales";
+
 export interface Testimonial {
-  quote: string;
-  author: string;
-  role: string;
+  quote: L10n;
+  author: L10n;
+  role: L10n;
 }
 
 /**

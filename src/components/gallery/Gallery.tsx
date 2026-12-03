@@ -9,14 +9,31 @@ import {
   galleryImages,
   type GalleryCategory,
 } from "@/data/gallery";
+import { useLocale } from "@/i18n/LocaleProvider";
+import type { L10n } from "@/i18n/locales";
 import { GalleryLightbox } from "./GalleryLightbox";
+
+const COPY = {
+  all: { pt: "Todas", es: "Todas", en: "All" },
+  filterGroup: {
+    pt: "Filtrar galeria por ambiente",
+    es: "Filtrar galería por ambiente",
+    en: "Filter gallery by space",
+  },
+  empty: {
+    pt: "Ainda não há fotos nesta categoria. Em breve.",
+    es: "Todavía no hay fotos en esta categoría. Próximamente.",
+    en: "There are no photos in this category yet. Coming soon.",
+  },
+  enlarge: { pt: "Ampliar foto:", es: "Ampliar foto:", en: "Enlarge photo:" },
+} satisfies Record<string, L10n>;
 
 type Filter = "todas" | GalleryCategory;
 
-const FILTERS: Array<{ key: Filter; label: string }> = [
-  { key: "todas", label: "Todas" },
+const FILTERS: Array<{ key: Filter; label: L10n }> = [
+  { key: "todas", label: COPY.all },
   ...(
-    Object.entries(GALLERY_CATEGORIES) as [GalleryCategory, string][]
+    Object.entries(GALLERY_CATEGORIES) as [GalleryCategory, L10n][]
   ).map(([key, label]) => ({ key, label })),
 ];
 
@@ -26,18 +43,20 @@ export function GalleryThumb({
   onOpen,
   index,
 }: {
-  alt: string;
+  alt: L10n;
   src: string;
   onOpen: () => void;
   index: number;
 }) {
+  const { t } = useLocale();
   const [failed, setFailed] = useState(false);
+  const altText = t(alt);
 
   return (
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`Ampliar foto: ${alt}`}
+      aria-label={`${t(COPY.enlarge)} ${altText}`}
       className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-card border border-line bg-line/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
     >
       {failed ? (
@@ -51,7 +70,7 @@ export function GalleryThumb({
         <>
           <Image
             src={src}
-            alt={alt}
+            alt={altText}
             width={800}
             height={600}
             loading={index < 4 ? "eager" : "lazy"}
@@ -69,6 +88,7 @@ export function GalleryThumb({
 }
 
 export function Gallery() {
+  const { t } = useLocale();
   const [filter, setFilter] = useState<Filter>("todas");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -85,7 +105,7 @@ export function Gallery() {
       <div
         className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
         role="group"
-        aria-label="Filtrar galeria por ambiente"
+        aria-label={t(COPY.filterGroup)}
       >
         {FILTERS.map(({ key, label }) => {
           const active = filter === key;
@@ -102,7 +122,7 @@ export function Gallery() {
                   : "border-line bg-surface text-ink-soft hover:border-olive/40 hover:text-ink",
               )}
             >
-              {label}
+              {t(label)}
             </button>
           );
         })}
@@ -110,7 +130,7 @@ export function Gallery() {
 
       {visibleImages.length === 0 ? (
         <p className="mt-10 text-sm text-ink-soft">
-          Ainda não há fotos nesta categoria. Em breve.
+          {t(COPY.empty)}
         </p>
       ) : (
         <div className="mt-8 sm:columns-2 lg:columns-3 [column-gap:1rem]">

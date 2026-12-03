@@ -15,9 +15,93 @@ import { siteConfig } from "@/config/site";
 import { trapFocus } from "@/lib/focus-trap";
 import { buildWhatsAppUrl, defaultWhatsAppMessage } from "@/lib/whatsapp";
 import { validateLead, hasErrors, type LeadErrors } from "@/lib/lead";
+import { useLocale } from "@/i18n/LocaleProvider";
+import type { L10n } from "@/i18n/locales";
 
 const STORAGE_KEY = "bls_lead_v1";
 const OPEN_DELAY_MS = 1000;
+
+const COPY = {
+  close: { pt: "Fechar", es: "Cerrar", en: "Close" },
+  doneTitle: {
+    pt: "Recebemos seus dados",
+    es: "Recibimos tus datos",
+    en: "We received your details",
+  },
+  // {name} é trocado pelo nome do site.
+  doneText: {
+    pt: "A equipe da {name} vai entrar em contato. Se quiser adiantar, fale com a gente agora no WhatsApp.",
+    es: "El equipo de {name} se pondrá en contacto contigo. Si quieres adelantar, habla con nosotros ahora por WhatsApp.",
+    en: "The {name} team will get in touch with you. If you want to speed things up, chat with us now on WhatsApp.",
+  },
+  talkWhatsApp: {
+    pt: "Falar no WhatsApp",
+    es: "Hablar por WhatsApp",
+    en: "Chat on WhatsApp",
+  },
+  seePage: { pt: "Ver a página", es: "Ver la página", en: "View the page" },
+  title: {
+    pt: "Vamos te mostrar os studios",
+    es: "Te mostramos los studios",
+    en: "Let us show you the studios",
+  },
+  // {name} é trocado pelo nome do site.
+  intro: {
+    pt: "Deixe seu contato e a gente te envia disponibilidade, valores e o tour completo da {name}.",
+    es: "Deja tu contacto y te enviamos disponibilidad, valores y el tour completo de {name}.",
+    en: "Leave your details and we'll send you availability, prices and the full tour of {name}.",
+  },
+  company: { pt: "Empresa", es: "Empresa", en: "Company" },
+  name: { pt: "Nome", es: "Nombre", en: "Name" },
+  phone: {
+    pt: "Celular / WhatsApp",
+    es: "Celular / WhatsApp",
+    en: "Mobile / WhatsApp",
+  },
+  email: { pt: "E-mail", es: "Correo electrónico", en: "Email" },
+  optional: { pt: "(opcional)", es: "(opcional)", en: "(optional)" },
+  consentBefore: {
+    pt: "Li e aceito a",
+    es: "He leído y acepto la",
+    en: "I have read and accept the",
+  },
+  privacyLink: {
+    pt: "política de privacidade",
+    es: "política de privacidad",
+    en: "privacy policy",
+  },
+  consentAfter: {
+    pt: "e autorizo o contato sobre os studios.",
+    es: "y autorizo el contacto sobre los studios.",
+    en: "and agree to be contacted about the studios.",
+  },
+  submit: {
+    pt: "Quero ver os studios",
+    es: "Quiero ver los studios",
+    en: "I want to see the studios",
+  },
+  notNow: { pt: "Agora não", es: "Ahora no", en: "Not now" },
+  rateLimited: {
+    pt: "Recebemos vários envios seguidos. Aguarde alguns minutos ou fale com a gente pelo WhatsApp.",
+    es: "Recibimos varios envíos seguidos. Espera unos minutos o habla con nosotros por WhatsApp.",
+    en: "We received several submissions in a row. Please wait a few minutes or chat with us on WhatsApp.",
+  },
+  unavailable: {
+    pt: "Não foi possível salvar agora. Tente novamente em instantes.",
+    es: "No fue posible guardar tus datos ahora. Inténtalo de nuevo en unos instantes.",
+    en: "We couldn't save your details right now. Please try again in a moment.",
+  },
+  genericError: {
+    pt: "Algo deu errado no envio. Tente novamente.",
+    es: "Algo salió mal al enviar. Inténtalo de nuevo.",
+    en: "Something went wrong while sending. Please try again.",
+  },
+  networkError: {
+    pt: "Sem conexão. Verifique sua internet e tente de novo.",
+    es: "Sin conexión. Revisa tu internet e inténtalo de nuevo.",
+    en: "No connection. Check your internet and try again.",
+  },
+} satisfies Record<string, L10n>;
 
 type Stored = "done" | "dismissed";
 
@@ -71,6 +155,7 @@ function TextField({ id, label, error, ...inputProps }: TextFieldProps) {
 }
 
 export function LeadGateModal() {
+  const { locale, t } = useLocale();
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<"form" | "loading" | "done">("form");
   const [errors, setErrors] = useState<LeadErrors>({});
@@ -138,7 +223,7 @@ export function LeadGateModal() {
     event.preventDefault();
     setServerError(null);
 
-    const nextErrors = validateLead(values);
+    const nextErrors = validateLead(values, locale);
     setErrors(nextErrors);
     if (hasErrors(nextErrors)) return;
 
@@ -161,22 +246,27 @@ export function LeadGateModal() {
         | null;
 
       if (res.status === 400 && data?.errors) {
-        setErrors(data.errors);
-        setStatus("form");
-        return;
+        // O servidor responde com mensagens em portugues. As regras sao as
+        // mesmas, entao refazemos a validacao no idioma atual.
+        const local = validateLead(values, locale);
+        if (hasErrors(local)) {
+          setErrors(local);
+          setStatus("form");
+          return;
+        }
       }
 
       setStatus("form");
       setServerError(
         res.status === 429
-          ? "Recebemos vários envios seguidos. Aguarde alguns minutos ou fale com a gente pelo WhatsApp."
+          ? t(COPY.rateLimited)
           : res.status === 503
-            ? "Não foi possível salvar agora. Tente novamente em instantes."
-            : "Algo deu errado no envio. Tente novamente.",
+            ? t(COPY.unavailable)
+            : t(COPY.genericError),
       );
     } catch {
       setStatus("form");
-      setServerError("Sem conexao. Verifique sua internet e tente de novo.");
+      setServerError(t(COPY.networkError));
     }
   }
 
@@ -198,7 +288,7 @@ export function LeadGateModal() {
         <button
           type="button"
           onClick={() => close("dismissed")}
-          aria-label="Fechar"
+          aria-label={t(COPY.close)}
           className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
         >
           <X className="h-5 w-5" />
@@ -208,39 +298,37 @@ export function LeadGateModal() {
           <div className="py-2 text-center">
             <CheckCircle2 className="mx-auto h-10 w-10 text-olive" aria-hidden="true" />
             <h2 id="lead-modal-title" className="mt-3 text-xl font-semibold text-ink">
-              Recebemos seus dados
+              {t(COPY.doneTitle)}
             </h2>
             <p id="lead-modal-desc" className="mt-2 text-sm text-ink-soft">
-              A equipe da {siteConfig.name} vai entrar em contato. Se quiser
-              adiantar, fale com a gente agora no WhatsApp.
+              {t(COPY.doneText).replace("{name}", siteConfig.name)}
             </p>
             <div className="mt-5 flex flex-col gap-2">
               <a
-                href={buildWhatsAppUrl(defaultWhatsAppMessage)}
+                href={buildWhatsAppUrl(t(defaultWhatsAppMessage))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-pill bg-olive px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-olive-dark"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                Falar no WhatsApp
+                {t(COPY.talkWhatsApp)}
               </a>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 className="text-sm font-medium text-ink-soft underline underline-offset-4 hover:text-ink"
               >
-                Ver a página
+                {t(COPY.seePage)}
               </button>
             </div>
           </div>
         ) : (
           <>
             <h2 id="lead-modal-title" className="pr-8 text-xl font-semibold text-ink">
-              Vamos te mostrar os studios
+              {t(COPY.title)}
             </h2>
             <p id="lead-modal-desc" className="mt-2 text-sm text-ink-soft">
-              Deixe seu contato e a gente te envia disponibilidade, valores e o
-              tour completo da {siteConfig.name}.
+              {t(COPY.intro).replace("{name}", siteConfig.name)}
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3">
@@ -256,7 +344,7 @@ export function LeadGateModal() {
                   whiteSpace: "nowrap",
                 }}
               >
-                <label htmlFor="lead-company">Empresa</label>
+                <label htmlFor="lead-company">{t(COPY.company)}</label>
                 <input
                   id="lead-company"
                   type="text"
@@ -274,7 +362,7 @@ export function LeadGateModal() {
                 name="name"
                 type="text"
                 autoComplete="name"
-                label={<>Nome <span className="text-terracotta">*</span></>}
+                label={<>{t(COPY.name)} <span className="text-terracotta">*</span></>}
                 error={errors.name}
                 value={values.name}
                 onChange={(e) => update("name", e.target.value)}
@@ -287,7 +375,7 @@ export function LeadGateModal() {
                 inputMode="tel"
                 autoComplete="tel"
                 placeholder="(00) 00000-0000"
-                label={<>Celular / WhatsApp <span className="text-terracotta">*</span></>}
+                label={<>{t(COPY.phone)} <span className="text-terracotta">*</span></>}
                 error={errors.phone}
                 value={values.phone}
                 onChange={(e) => update("phone", e.target.value)}
@@ -299,7 +387,11 @@ export function LeadGateModal() {
                 type="email"
                 inputMode="email"
                 autoComplete="email"
-                label={<>E-mail <span className="text-ink-soft">(opcional)</span></>}
+                label={
+                  <>
+                    {t(COPY.email)} <span className="text-ink-soft">{t(COPY.optional)}</span>
+                  </>
+                }
                 error={errors.email}
                 value={values.email}
                 onChange={(e) => update("email", e.target.value)}
@@ -316,16 +408,16 @@ export function LeadGateModal() {
                   className="mt-0.5 h-4 w-4 rounded border-line text-olive focus:ring-olive/30"
                 />
                 <span>
-                  Li e aceito a{" "}
+                  {t(COPY.consentBefore)}{" "}
                   <a
                     href={siteConfig.privacyPolicyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium text-olive underline underline-offset-2"
                   >
-                    política de privacidade
+                    {t(COPY.privacyLink)}
                   </a>{" "}
-                  e autorizo o contato sobre os studios.
+                  {t(COPY.consentAfter)}
                 </span>
               </label>
               {errors.consent && (
@@ -348,7 +440,7 @@ export function LeadGateModal() {
                 {status === "loading" && (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                 )}
-                Quero ver os studios
+                {t(COPY.submit)}
               </button>
 
               <button
@@ -356,7 +448,7 @@ export function LeadGateModal() {
                 onClick={() => close("dismissed")}
                 className="block w-full text-center text-xs font-medium text-ink-soft underline underline-offset-4 hover:text-ink"
               >
-                Agora não
+                {t(COPY.notNow)}
               </button>
             </form>
           </>

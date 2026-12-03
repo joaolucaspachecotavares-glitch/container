@@ -19,20 +19,22 @@ export async function generateMetadata({ params }: StudioPageProps): Promise<Met
   const studio = getStudio((await params).slug);
   if (!studio) return {};
 
-  const description = studio.description[0];
+  // Metadata fica em portugues: le o valor pt dos campos traduziveis.
+  const name = studio.name.pt;
+  const description = studio.description[0].pt;
   const path = `/studios/${studio.id}`;
   return {
-    title: studio.name,
+    title: name,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: studio.name,
+      title: name,
       description,
       url: path,
-      images: [{ url: studio.image, alt: studio.imageAlt }],
+      images: [{ url: studio.image, alt: studio.imageAlt.pt }],
     },
     twitter: {
-      title: studio.name,
+      title: name,
       description,
       images: [studio.image],
     },

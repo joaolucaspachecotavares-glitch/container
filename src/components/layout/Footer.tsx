@@ -1,12 +1,18 @@
+"use client";
+
 import Link from "next/link";
 import { Mail, MessageCircle, Instagram } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { navLinks, siteConfig } from "@/config/site";
 import { buildWhatsAppUrl, defaultWhatsAppMessage } from "@/lib/whatsapp";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { ui } from "@/i18n/ui";
 import { Logo } from "./Logo";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { t } = useLocale();
 
   return (
     <footer className="bg-olive-dark text-cream">
@@ -15,14 +21,13 @@ export function Footer() {
           <div>
             <Logo variant="light" width={132} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream">
-              Studios mobiliados construídos a partir de containers. Design
-              inteligente, conforto e arquitetura sustentável.
+              {t(ui.footerTagline)}
             </p>
           </div>
 
-          <nav aria-label="Navegação do rodapé">
+          <nav aria-label={t(ui.footerNav)}>
             <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-cream">
-              Navegação
+              {t(ui.footerNavigation)}
             </h2>
             <ul className="mt-4 space-y-2 text-sm">
               {navLinks.map((link) => (
@@ -31,7 +36,7 @@ export function Footer() {
                     href={link.href}
                     className="text-cream underline-offset-4 transition-colors hover:underline"
                   >
-                    {link.label}
+                    {t(link.label)}
                   </a>
                 </li>
               ))}
@@ -40,12 +45,12 @@ export function Footer() {
 
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-cream">
-              Contato
+              {t(ui.footerContact)}
             </h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a
-                  href={buildWhatsAppUrl(defaultWhatsAppMessage)}
+                  href={buildWhatsAppUrl(t(defaultWhatsAppMessage))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-cream underline-offset-4 transition-colors hover:underline"
@@ -84,26 +89,27 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-cream/25 pt-6 text-xs text-cream sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {year} {siteConfig.name}. Todos os direitos reservados.
+            &copy; {year} {siteConfig.name}. {t(ui.allRightsReserved)}
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link
               href={siteConfig.privacyPolicyUrl}
               className="text-cream underline-offset-4 transition-colors hover:underline"
             >
-              Política de privacidade
+              {t(ui.privacyPolicy)}
             </Link>
             <Link
               href={siteConfig.termsUrl}
               className="text-cream underline-offset-4 transition-colors hover:underline"
             >
-              Termos de uso
+              {t(ui.termsOfUse)}
             </Link>
+            <LanguageSwitcher tone="dark" />
           </div>
         </div>
 
         <p className="mt-6 max-w-3xl text-[11px] leading-relaxed text-cream">
-          {siteConfig.contentDisclaimer}
+          {t(siteConfig.contentDisclaimer)}
         </p>
       </Container>
     </footer>

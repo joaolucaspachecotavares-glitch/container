@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppUrl, studioWhatsAppMessage } from "./whatsapp";
+import { LOCALES } from "@/i18n/locales";
+import { buildWhatsAppUrl, defaultWhatsAppMessage, studioWhatsAppMessage } from "./whatsapp";
 
 describe("buildWhatsAppUrl", () => {
   it("usa o numero do siteConfig e codifica a mensagem", () => {
@@ -15,8 +16,19 @@ describe("buildWhatsAppUrl", () => {
   });
 });
 
+describe("defaultWhatsAppMessage", () => {
+  it("tem mensagem nao vazia em todos os idiomas", () => {
+    for (const locale of LOCALES) {
+      expect(defaultWhatsAppMessage[locale].trim()).not.toBe("");
+    }
+  });
+});
+
 describe("studioWhatsAppMessage", () => {
-  it("cita o nome do studio", () => {
-    expect(studioWhatsAppMessage("Studio Duo")).toContain('"Studio Duo"');
+  it("cita o nome do studio em todos os idiomas", () => {
+    const message = studioWhatsAppMessage("Studio Duo");
+    for (const locale of LOCALES) {
+      expect(message[locale]).toContain('"Studio Duo"');
+    }
   });
 });

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Users, Maximize, Check } from "lucide-react";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -8,20 +10,64 @@ import { StudioStatusBadge } from "@/components/studio/StudioStatusBadge";
 import { StudioPrice } from "@/components/studio/StudioPrice";
 import { studios } from "@/data/studios";
 import { buildWhatsAppUrl, studioWhatsAppMessage } from "@/lib/whatsapp";
+import { useLocale } from "@/i18n/LocaleProvider";
+import type { L10n } from "@/i18n/locales";
+
+const COPY = {
+  eyebrow: {
+    pt: "Studios disponíveis",
+    es: "Studios disponibles",
+    en: "Available studios",
+  },
+  title: {
+    pt: "Escolha o studio que combina com o seu momento",
+    es: "Elige el studio que combina con tu momento",
+    en: "Choose the studio that fits your moment",
+  },
+  description: {
+    pt: "Unidades pensadas para diferentes rotinas. Metragens, valores e disponibilidade são confirmados pela equipe.",
+    es: "Unidades pensadas para distintas rutinas. Las metrajes, los valores y la disponibilidad los confirma el equipo.",
+    en: "Units designed for different routines. Sizes, prices and availability are confirmed by our team.",
+  },
+  // Seguido do nome do studio.
+  viewDetailsFor: {
+    pt: "Ver detalhes do",
+    es: "Ver detalles de",
+    en: "View details for",
+  },
+  viewDetails: {
+    pt: "Ver detalhes",
+    es: "Ver detalles",
+    en: "View details",
+  },
+  waitlist: {
+    pt: "Entrar na lista de espera",
+    es: "Entrar en la lista de espera",
+    en: "Join the waitlist",
+  },
+  interested: {
+    pt: "Tenho interesse",
+    es: "Me interesa",
+    en: "I'm interested",
+  },
+} satisfies Record<string, L10n>;
 
 export function Studios() {
+  const { t } = useLocale();
+
   return (
     <Section id="studios" tone="white">
       <SectionHeader
-        eyebrow="Studios disponíveis"
-        title="Escolha o studio que combina com o seu momento"
-        description="Unidades pensadas para diferentes rotinas. Metragens, valores e disponibilidade são confirmados pela equipe."
+        eyebrow={t(COPY.eyebrow)}
+        title={t(COPY.title)}
+        description={t(COPY.description)}
       />
 
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {studios.map((studio, index) => {
           const isUnavailable = studio.status === "indisponivel";
           const detailsHref = `/studios/${studio.id}`;
+          const studioName = t(studio.name);
           return (
             <Reveal
               key={studio.id}
@@ -31,12 +77,12 @@ export function Studios() {
               <div className="relative">
                 <Link
                   href={detailsHref}
-                  aria-label={`Ver detalhes do ${studio.name}`}
+                  aria-label={`${t(COPY.viewDetailsFor)} ${studioName}`}
                   className="group block"
                 >
                   <SmartImage
                     src={studio.image}
-                    alt={studio.imageAlt}
+                    alt={t(studio.imageAlt)}
                     ratio="4/3"
                     sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
                     imageClassName="transition-transform duration-300 group-hover:scale-[1.03]"
@@ -50,29 +96,29 @@ export function Studios() {
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-semibold text-ink">
                   <Link href={detailsHref} className="transition-colors hover:text-olive">
-                    {studio.name}
+                    {studioName}
                   </Link>
                 </h3>
 
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
                   <span className="inline-flex items-center gap-1.5">
                     <Maximize className="h-4 w-4 text-olive" aria-hidden="true" />
-                    {studio.area}
+                    {t(studio.area)}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Users className="h-4 w-4 text-olive" aria-hidden="true" />
-                    {studio.capacity}
+                    {t(studio.capacity)}
                   </span>
                 </div>
 
                 <ul className="mt-4 space-y-2 text-sm text-ink-soft">
                   {studio.includes.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
+                    <li key={item.pt} className="flex items-start gap-2">
                       <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-terracotta"
                         aria-hidden="true"
                       />
-                      {item}
+                      {t(item)}
                     </li>
                   ))}
                 </ul>
@@ -83,20 +129,20 @@ export function Studios() {
                     href={detailsHref}
                     className="inline-flex items-center gap-1 text-sm font-semibold text-olive underline-offset-4 hover:underline"
                   >
-                    Ver detalhes
+                    {t(COPY.viewDetails)}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
 
                 <Button
                   as="a"
-                  href={buildWhatsAppUrl(studioWhatsAppMessage(studio.name))}
+                  href={buildWhatsAppUrl(t(studioWhatsAppMessage(studioName)))}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant={isUnavailable ? "secondary" : "primary"}
                   className="mt-4 w-full"
                 >
-                  {isUnavailable ? "Entrar na lista de espera" : "Tenho interesse"}
+                  {t(isUnavailable ? COPY.waitlist : COPY.interested)}
                 </Button>
               </div>
             </Reveal>

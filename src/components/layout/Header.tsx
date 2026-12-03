@@ -6,13 +6,17 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { navLinks } from "@/config/site";
 import { buildWhatsAppUrl, defaultWhatsAppMessage } from "@/lib/whatsapp";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { ui } from "@/i18n/ui";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { t } = useLocale();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -28,7 +32,7 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  const whatsappUrl = buildWhatsAppUrl(defaultWhatsAppMessage);
+  const whatsappUrl = buildWhatsAppUrl(t(defaultWhatsAppMessage));
 
   return (
     <header
@@ -40,11 +44,11 @@ export function Header() {
       )}
     >
       <Container className="flex h-20 items-center justify-between">
-        <Link href="/#top" className="flex items-center" aria-label="Box Living Studios, página inicial">
+        <Link href="/#top" className="flex items-center" aria-label={t(ui.homeLinkLabel)}>
           <Logo width={76} />
         </Link>
 
-        <nav aria-label="Navegação principal" className="hidden lg:block">
+        <nav aria-label={t(ui.mainNav)} className="hidden lg:block">
           <ul className="flex items-center gap-8 text-sm font-medium text-ink">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -52,23 +56,24 @@ export function Header() {
                   href={link.href}
                   className="transition-colors hover:text-olive"
                 >
-                  {link.label}
+                  {t(link.label)}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-4 lg:flex">
+          <LanguageSwitcher />
           <Button as="a" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-            Consultar disponibilidade
+            {t(ui.consultAvailability)}
           </Button>
         </div>
 
         <button
           type="button"
           className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink lg:hidden"
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-label={menuOpen ? t(ui.closeMenu) : t(ui.openMenu)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           onClick={() => setMenuOpen((v) => !v)}
@@ -92,11 +97,14 @@ export function Header() {
                   className="block rounded-lg px-2 py-3 transition-colors hover:bg-olive/5 hover:text-olive"
                   onClick={() => setMenuOpen(false)}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </a>
               </li>
             ))}
           </ul>
+          <div className="mt-3 flex justify-center">
+            <LanguageSwitcher />
+          </div>
           <Button
             as="a"
             href={whatsappUrl}
@@ -106,7 +114,7 @@ export function Header() {
             size="lg"
             onClick={() => setMenuOpen(false)}
           >
-            Consultar disponibilidade
+            {t(ui.consultAvailability)}
           </Button>
         </Container>
       </div>

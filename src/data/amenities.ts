@@ -1,18 +1,59 @@
 import type { LucideIcon } from "lucide-react";
 import { Wifi, Trees, Bike, ShieldCheck, Sun } from "lucide-react";
+import type { L10n } from "@/i18n/locales";
 
 export interface Amenity {
   icon: LucideIcon;
-  label: string;
+  label: L10n;
   /** Detalhe curto e opcional. */
-  detail?: string;
+  detail?: L10n;
 }
 
 /** Comodidades confirmadas pela Box Living. */
 export const amenities: Amenity[] = [
-  { icon: Wifi, label: "Internet de alta velocidade", detail: "Inclusa no aluguel" },
-  { icon: Trees, label: "Áreas verdes e paisagismo" },
-  { icon: Bike, label: "Bicicletário" },
-  { icon: ShieldCheck, label: "Portaria e acesso controlado" },
-  { icon: Sun, label: "Espaços de convívio ao ar livre" },
+  {
+    icon: Wifi,
+    label: {
+      pt: "Internet de alta velocidade",
+      es: "Internet de alta velocidad",
+      en: "High-speed internet",
+    },
+    detail: {
+      pt: "Inclusa no aluguel",
+      es: "Incluida en el alquiler",
+      en: "Included in the rent",
+    },
+  },
+  {
+    icon: Trees,
+    label: {
+      pt: "Áreas verdes e paisagismo",
+      es: "Áreas verdes y paisajismo",
+      en: "Green areas and landscaping",
+    },
+  },
+  {
+    icon: Bike,
+    label: {
+      pt: "Bicicletário",
+      es: "Estacionamiento para bicicletas",
+      en: "Bike parking",
+    },
+  },
+  {
+    icon: ShieldCheck,
+    label: {
+      pt: "Portaria e acesso controlado",
+      es: "Portería y acceso controlado",
+      en: "Concierge and controlled access",
+    },
+  },
+  {
+    icon: Sun,
+    label: {
+      pt: "Espaços de convívio ao ar livre",
+      es: "Espacios de convivencia al aire libre",
+      en: "Outdoor gathering spaces",
+    },
+  },
 ];

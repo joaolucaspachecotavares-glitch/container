@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { LOCALES, type L10n } from "@/i18n/locales";
 import {
   STUDIO_STATUS_LABEL,
   formatRentIncludes,
@@ -11,6 +12,11 @@ import {
 
 const publicFile = (src: string) => join(process.cwd(), "public", src);
 
+/** Todo texto traduzivel precisa estar preenchido nos tres idiomas. */
+const expectFilled = (text: L10n, label: string) => {
+  LOCALES.forEach((locale) => expect(text[locale].trim(), `${label} (${locale})`).not.toBe(""));
+};
+
 describe("dados dos studios", () => {
   it("tem ids unicos em formato de URL (slug)", () => {
     const ids = studios.map((s) => s.id);
@@ -18,17 +24,17 @@ describe("dados dos studios", () => {
     ids.forEach((id) => expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/));
   });
 
-  it.each(studios.map((s) => [s.name, s] as const))("%s tem todos os campos da pagina", (_, studio) => {
-    expect(studio.name.trim()).not.toBe("");
-    expect(studio.imageAlt.trim()).not.toBe("");
+  it.each(studios.map((s) => [s.name.pt, s] as const))("%s tem todos os campos da pagina", (_, studio) => {
+    expectFilled(studio.name, "name");
+    expectFilled(studio.imageAlt, "imageAlt");
     expect(STUDIO_STATUS_LABEL[studio.status]).toBeDefined();
     expect(studio.description.length).toBeGreaterThan(0);
     expect(studio.gallery.length).toBeGreaterThan(0);
     expect(studio.specs.length).toBeGreaterThan(0);
-    studio.gallery.forEach((photo) => expect(photo.alt.trim()).not.toBe(""));
+    studio.gallery.forEach((photo) => expectFilled(photo.alt, "gallery alt"));
   });
 
-  it.each(studios.map((s) => [s.name, s] as const))(
+  it.each(studios.map((s) => [s.name.pt, s] as const))(
     "%s: capa, galeria e planta existem em /public",
     (_, studio) => {
       const images = [studio.image, studio.floorPlan.src, ...studio.gallery.map((p) => p.src)];
@@ -46,20 +52,23 @@ describe("getStudio / formatStudioPrice", () => {
   it("formata o valor em reais e trata preco nulo", () => {
     expect(formatStudioPrice(1500).replace(/\s/g, " ")).toBe("R$ 1.500");
     expect(formatStudioPrice(null)).toBe("Consulte valores");
+    expect(formatStudioPrice(null, "en")).toBe("Price on request");
   });
 });
 
 describe("aluguel e condominio", () => {
   it("descreve as contas inclusas", () => {
     expect(formatRentIncludes()).toBe("Água, luz e internet inclusas");
+    expect(formatRentIncludes("es")).toBe("Agua, luz e internet incluidos");
+    expect(formatRentIncludes("en")).toBe("Water, electricity and internet included");
   });
 
-  it.each(studios.map((s) => [s.name, s] as const))(
+  it.each(studios.map((s) => [s.name.pt, s] as const))(
     "%s: condominio na ficha tecnica bate com condoFee",
     (_, studio) => {
-      const extra = studio.specs.find((group) => group.title === "Cobrado à parte");
+      const extra = studio.specs.find((group) => group.title.pt === "Cobrado à parte");
       if (studio.condoFee === null) return expect(extra).toBeUndefined();
-      expect(extra?.items.join(" ").replace(/\s/g, " ")).toContain(
+      expect(extra?.items.map((item) => item.pt).join(" ").replace(/\s/g, " ")).toContain(
         formatStudioPrice(studio.condoFee).replace(/\s/g, " "),
       );
     },

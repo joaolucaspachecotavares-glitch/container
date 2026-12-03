@@ -4,11 +4,21 @@ import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { trapFocus } from "@/lib/focus-trap";
+import { useLocale } from "@/i18n/LocaleProvider";
+import type { L10n } from "@/i18n/locales";
+
+const COPY = {
+  photo: { pt: "Foto", es: "Foto", en: "Photo" },
+  of: { pt: "de", es: "de", en: "of" },
+  close: { pt: "Fechar galeria", es: "Cerrar galería", en: "Close gallery" },
+  previous: { pt: "Foto anterior", es: "Foto anterior", en: "Previous photo" },
+  next: { pt: "Próxima foto", es: "Foto siguiente", en: "Next photo" },
+} satisfies Record<string, L10n>;
 
 export interface LightboxImage {
   src: string;
-  alt: string;
-  caption?: string;
+  alt: L10n;
+  caption?: L10n;
 }
 
 interface GalleryLightboxProps {
@@ -24,6 +34,7 @@ export function GalleryLightbox({
   onClose,
   onNavigate,
 }: GalleryLightboxProps) {
+  const { t } = useLocale();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
@@ -74,6 +85,8 @@ export function GalleryLightbox({
 
   if (!current) return null;
 
+  const altText = t(current.alt);
+
   return (
     <div
       className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/85 p-4 backdrop-blur-sm animate-fade-in sm:p-8"
@@ -85,14 +98,14 @@ export function GalleryLightbox({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={`Foto ${index + 1} de ${count}: ${current.alt}`}
+        aria-label={`${t(COPY.photo)} ${index + 1} ${t(COPY.of)} ${count}: ${altText}`}
         className="relative flex w-full max-w-5xl flex-col"
       >
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          aria-label="Fechar galeria"
+          aria-label={t(COPY.close)}
           className="absolute -top-2 right-0 z-10 inline-flex h-11 w-11 -translate-y-full items-center justify-center rounded-full bg-cream text-ink shadow-soft transition-colors hover:bg-white sm:-right-2"
         >
           <X className="h-5 w-5" />
@@ -102,7 +115,7 @@ export function GalleryLightbox({
           <div className="relative aspect-[16/10]">
             <Image
               src={current.src}
-              alt={current.alt}
+              alt={altText}
               fill
               sizes="(min-width: 1024px) 60vw, 100vw"
               className="object-contain"
@@ -113,7 +126,7 @@ export function GalleryLightbox({
           <button
             type="button"
             onClick={goPrev}
-            aria-label="Foto anterior"
+            aria-label={t(COPY.previous)}
             className="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream/90 text-ink shadow-soft transition-colors hover:bg-cream"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -121,7 +134,7 @@ export function GalleryLightbox({
           <button
             type="button"
             onClick={goNext}
-            aria-label="Próxima foto"
+            aria-label={t(COPY.next)}
             className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream/90 text-ink shadow-soft transition-colors hover:bg-cream"
           >
             <ChevronRight className="h-5 w-5" />
@@ -130,7 +143,7 @@ export function GalleryLightbox({
 
         <div className="mt-3 flex items-center justify-between gap-4 text-cream">
           <p className="text-sm">
-            {current.caption ?? current.alt}
+            {t(current.caption ?? current.alt)}
           </p>
           <p className="shrink-0 text-xs text-cream/70" aria-hidden="true">
             {index + 1} / {count}
