@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FREE_STATE, adminFeePerOwner, unitOffer, validateSaleState, type SaleState } from "./offer";
+import { FREE_STATE, adminFeePerOwner, unitOffer, validateSaleState, validateTransition, type SaleState } from "./offer";
 
 const state = (patch: Partial<SaleState>): SaleState => ({ ...FREE_STATE(), ...patch });
 
@@ -87,5 +87,20 @@ describe("adminFeePerOwner", () => {
     expect(adminFeePerOwner(400, 4)).toBe(100);
     expect(adminFeePerOwner(400, 1)).toBe(400);
     expect(adminFeePerOwner(400, 0)).toBe(400);
+  });
+});
+
+describe("validateTransition", () => {
+  it("refuses a whole sale or reservation over shares already sold or reserved", () => {
+    const withShares = state({ sharesSold: 2 });
+    expect(validateTransition(withShares, state({ soldWhole: true }))).not.toEqual([]);
+    expect(validateTransition(state({ sharesReserved: 1 }), state({ reservedWhole: true }))).not.toEqual([]);
+  });
+
+  it("allows whole changes when no share is taken, and share changes always", () => {
+    expect(validateTransition(FREE_STATE(), state({ soldWhole: true }))).toEqual([]);
+    expect(validateTransition(state({ reservedWhole: true }), state({ soldWhole: true }))).toEqual([]);
+    expect(validateTransition(state({ sharesSold: 2 }), state({ sharesSold: 3 }))).toEqual([]);
+    expect(validateTransition(state({ sharesSold: 2 }), FREE_STATE())).toEqual([]);
   });
 });

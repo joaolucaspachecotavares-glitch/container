@@ -1,7 +1,7 @@
 import type { CondoBlock } from "@/data/aerial-map";
 import type { InventoryUnit } from "@/data/inventory";
-import { validateSaleState, type SaleState } from "@/lib/sales/offer";
-import { ensureSchema, type Sql } from "./db";
+import { validateSaleState, validateTransition, type SaleState } from "@/lib/sales/offer";
+import { canWrite, ensureSchema, type Sql } from "./db";
 
 interface UnitRow {
   id: string;
@@ -64,6 +64,7 @@ export async function updateUnitSale(
   code: string,
   next: SaleState,
 ): Promise<{ before: SaleState; after: SaleState }> {
+  if (!canWrite(sql)) throw new Error("Banco remoto fora da producao: so leitura.");
   await ensureSchema(sql);
   const result = await sql.begin(async (tx) => {
     const [row] = await tx<UnitRow[]>`
@@ -81,7 +82,7 @@ export async function updateUnitSale(
     const before = saleOf(row);
     // O total de cotas vem do banco, nunca do formulario.
     const after: SaleState = { ...next, sharesTotal: row.shares_total };
-    const errors = validateSaleState(after);
+    const errors = [...validateSaleState(after), ...validateTransition(before, after)];
     if (errors.length > 0) throw new Error(errors.join(" "));
 
     await tx`

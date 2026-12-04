@@ -98,6 +98,20 @@ export function validateSaleState(state: SaleState): string[] {
 }
 
 /** Parte da taxa mensal de cada dono. Sem cotistas, o dono unico paga tudo. */
+/**
+ * Regras da mudanca de estado: a unidade inteira so pode ser vendida ou reservada
+ * se nenhuma cota ja foi vendida ou reservada (as cotas tem dono). Para corrigir um
+ * erro, zere as cotas primeiro e grave; depois marque a unidade inteira.
+ */
+export function validateTransition(before: SaleState, after: SaleState): string[] {
+  const takingWhole = after.soldWhole || after.reservedWhole;
+  const hadShares = before.sharesSold > 0 || before.sharesReserved > 0;
+  if (takingWhole && hadShares) {
+    return ["Esta unidade já tem cotas vendidas ou reservadas. Zere as cotas e salve antes de marcar a unidade inteira."];
+  }
+  return [];
+}
+
 export function adminFeePerOwner(feeMonth: number, owners: number): number {
   return owners > 1 ? feeMonth / owners : feeMonth;
 }

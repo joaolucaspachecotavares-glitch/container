@@ -48,9 +48,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, errors }, { status: 400 });
   }
 
-  // Previa: o banco pode ser o da producao. Responde como gravado, sem gravar.
+  // So leitura (previa, ou banco remoto fora da producao): responde como gravado, sem gravar.
   if (isReadOnlyDeployment()) {
-    log.info("lead.preview_skipped");
+    log.warn("lead.read_only_skipped");
     return NextResponse.json({ ok: true }, { status: 201 });
   }
 

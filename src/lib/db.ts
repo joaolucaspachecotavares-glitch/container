@@ -1,5 +1,5 @@
 import postgres from "postgres";
-import { isReadOnlyDeployment } from "./deployment";
+import { databaseUrl, writesAllowed } from "./deployment";
 import { log } from "./log";
 import { MIGRATIONS } from "./migrations";
 
@@ -20,29 +20,9 @@ export type Sql = ReturnType<typeof postgres>;
 
 let client: Sql | null = null;
 
-function connectionString(): string | null {
-  // Nomes padrao.
-  const direct =
-    process.env.POSTGRES_URL ||
-    process.env.DATABASE_URL ||
-    process.env.POSTGRES_PRISMA_URL;
-  if (direct) return direct;
-
-  // Fallback: integracoes (ex.: Neon na Vercel) prefixam as variaveis com o
-  // nome do banco, ex. "boxliving_POSTGRES_URL". Pega a versao pooled.
-  const keys = Object.keys(process.env);
-  const pooled = keys.find(
-    (k) => /_POSTGRES_URL$/.test(k) && !/NON_POOLING|NO_SSL/.test(k),
-  );
-  if (pooled && process.env[pooled]) return process.env[pooled] as string;
-
-  const anyUrl = keys.find((k) => /_(POSTGRES_URL|DATABASE_URL)$/.test(k));
-  return anyUrl ? (process.env[anyUrl] as string) ?? null : null;
-}
-
 /** Retorna o cliente Postgres (singleton) ou null se nao houver banco configurado. */
 export function getDb(): Sql | null {
-  const url = connectionString();
+  const url = databaseUrl();
   if (!url) return null;
 
   if (!client) {
@@ -60,12 +40,17 @@ export function getDb(): Sql | null {
 
 let schemaReady: Promise<void> | null = null;
 
+/** Pode gravar neste banco? Decide pelo host da conexao em uso (ver deployment.ts). */
+export function canWrite(sql: Sql): boolean {
+  return writesAllowed(process.env, sql.options.host);
+}
+
 /**
  * Aplica as migrations pendentes (uma vez por processo; tenta de novo se falhar).
- * Em previa da Vercel nao faz nada: o banco pode ser o da producao.
+ * Fora da producao, num banco remoto, nao faz nada: ele pode ser o da producao.
  */
 export function ensureSchema(sql: Sql): Promise<void> {
-  if (isReadOnlyDeployment()) return Promise.resolve();
+  if (!canWrite(sql)) return Promise.resolve();
   if (!schemaReady) {
     schemaReady = runMigrations(sql).catch((error) => {
       schemaReady = null;
@@ -112,6 +97,7 @@ export async function insertLead(
     ipHash: string | null;
   },
 ): Promise<void> {
+  if (!canWrite(sql)) throw new Error("Banco remoto fora da producao: so leitura.");
   await ensureSchema(sql);
   await sql`
     INSERT INTO leads (name, phone, email, consent, source, user_agent, ip_hash)

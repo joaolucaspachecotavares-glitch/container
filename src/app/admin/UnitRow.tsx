@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useState, type FormEvent } from "react";
 import type { InventoryUnit } from "@/data/inventory";
 import { cn } from "@/lib/cn";
-import { unitOffer, validateSaleState, type OfferStatus, type SaleState, type ShareSlot } from "@/lib/sales/offer";
+import { unitOffer, validateSaleState, validateTransition, type OfferStatus, type SaleState, type ShareSlot } from "@/lib/sales/offer";
 import type { WholeChoice } from "@/lib/sale-form";
 import { saveUnitSale, type SaveResult } from "./actions";
 
@@ -50,7 +50,7 @@ export function UnitRow({ unit, disabled }: { unit: InventoryUnit; disabled: boo
     sharesTotal: total,
   };
   const offer = unitOffer(preview);
-  const errors = validateSaleState(preview);
+  const errors = [...validateSaleState(preview), ...validateTransition(unit.sale, preview)];
   const floor = unit.floor === 0 ? "Térreo" : "Superior";
   const options = Array.from({ length: total + 1 }, (_, n) => n);
   const fieldClass = "rounded-lg border border-line bg-cream px-2 py-1.5 text-sm disabled:opacity-50";

@@ -1,22 +1,25 @@
 /**
  * Teste de integracao com um Postgres de verdade. So roda com TEST_DATABASE_URL
- * (ex.: o Postgres do Docker descrito em docs/OPERACAO.md). Nunca aponte para o Neon:
- * o teste apaga e recria as tabelas.
+ * apontando para um banco local (ex.: o Postgres do Docker descrito em docs/OPERACAO.md):
+ * o teste apaga e recria as tabelas de venda. Uma URL remota e ignorada.
  */
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { FREE_STATE } from "@/lib/sales/offer";
 import { ensureSchema, resetSchemaCache } from "./db";
+import { isLocalDatabaseHost } from "./deployment";
 import { listInventory, updateUnitSale } from "./inventory-db";
 
-const url = process.env.TEST_DATABASE_URL;
+const rawUrl = process.env.TEST_DATABASE_URL;
+const url = rawUrl && isLocalDatabaseHost(new URL(rawUrl).hostname) ? rawUrl : undefined;
+if (rawUrl && !url) console.warn("TEST_DATABASE_URL ignorada: o teste de integracao so roda em banco local.");
 
 describe.skipIf(!url)("inventory-db (Postgres)", () => {
   const sql = postgres(url ?? "", { max: 1, prepare: false, onnotice: () => {} });
 
   beforeAll(async () => {
     await sql.unsafe(
-      "DROP TABLE IF EXISTS unit_status_history, units, blocks, condominiums, leads, schema_migrations CASCADE",
+      "DROP TABLE IF EXISTS unit_status_history, units, blocks, condominiums, schema_migrations CASCADE",
     );
     resetSchemaCache();
     await ensureSchema(sql);
@@ -56,6 +59,14 @@ describe.skipIf(!url)("inventory-db (Postgres)", () => {
     ).rejects.toThrow();
     const unit = (await listInventory(sql, "ingleses")).find((u) => u.code === "205");
     expect(unit?.sale.sharesSold).toBe(2);
+  });
+
+  it("refuses a whole sale over shares already sold, and writes nothing", async () => {
+    await expect(
+      updateUnitSale(sql, "ingleses", "205", { ...FREE_STATE(), soldWhole: true }),
+    ).rejects.toThrow(/cotas/);
+    const unit = (await listInventory(sql, "ingleses")).find((u) => u.code === "205");
+    expect(unit?.sale).toMatchObject({ soldWhole: false, sharesSold: 2 });
   });
 
   it("refuses an impossible state written straight to the table", async () => {

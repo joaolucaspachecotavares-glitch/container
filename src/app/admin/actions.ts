@@ -17,7 +17,7 @@ export type SaveResult = { ok: true; code: string } | { ok: false; code?: string
 /** Grava o estado de venda de uma unidade (formulario da aba Unidades). */
 export async function saveUnitSale(_prev: SaveResult | null, form: FormData): Promise<SaveResult> {
   if (isReadOnlyDeployment()) {
-    return { ok: false, error: "Prévia: só leitura. Mude o status no site oficial." };
+    return { ok: false, error: "Modo só leitura (prévia ou banco remoto fora da produção). Mude o status no site oficial." };
   }
 
   const h = await headers();

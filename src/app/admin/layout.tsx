@@ -16,8 +16,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </header>
       {isReadOnlyDeployment() && (
         <p role="status" className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Esta é uma prévia: o painel só mostra os dados e não grava nada. Para mudar o status das
-          unidades, use o painel do site oficial.
+          Modo só leitura (prévia, ou banco remoto fora da produção): o painel só mostra os dados
+          e não grava nada. Para mudar o status das unidades, use o painel do site oficial.
         </p>
       )}
       {children}
