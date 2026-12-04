@@ -63,16 +63,16 @@ export function Hero() {
   const { t } = useLocale();
 
   return (
-    <section className="relative overflow-hidden bg-cream pt-28 pb-16 sm:pt-32 lg:pt-40 lg:pb-24">
+    <section className="relative overflow-hidden bg-cream py-16 lg:py-24">
       <Container className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <Reveal>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
               {t(COPY.eyebrow)}
             </p>
-            <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            <h2 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               {t(COPY.title)}
-            </h1>
+            </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
               {t(COPY.body)}
             </p>

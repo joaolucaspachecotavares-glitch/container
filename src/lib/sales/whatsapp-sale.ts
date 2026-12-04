@@ -1,5 +1,5 @@
 import type { InventoryUnit } from "@/data/inventory";
-import type { Locale } from "@/i18n/locales";
+import type { L10n, Locale } from "@/i18n/locales";
 import { unitOffer } from "./offer";
 import { formatBRL, type SaleOption } from "./present";
 
@@ -49,3 +49,10 @@ export function unitWhatsAppMessage(unit: InventoryUnit, option: SaleOption, loc
     en: `Hi! Unit ${where} at Box Living is reserved. I'd like to join the waiting list.`,
   }[locale];
 }
+
+/** Mensagem do botão da primeira tela (sem unidade escolhida). */
+export const generalSaleMessage: L10n = {
+  pt: "Olá! Vi no site os studios à venda da Box Living em Ingleses e quero saber das unidades e cotas disponíveis.",
+  es: "¡Hola! Vi en el sitio los studios en venta de Box Living en Ingleses y quiero saber qué unidades y fracciones hay disponibles.",
+  en: "Hi! I saw the Box Living studios for sale in Ingleses on the website and would like to know which units and shares are available.",
+};

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { staticInventory, type InventoryUnit } from "@/data/inventory";
 import type { SaleState } from "./offer";
-import { unitWhatsAppMessage } from "./whatsapp-sale";
+import { generalSaleMessage, unitWhatsAppMessage } from "./whatsapp-sale";
 
 const units = staticInventory("ingleses").units;
 const pick = (code: string, sale: Partial<SaleState> = {}): InventoryUnit => {
@@ -48,5 +48,16 @@ describe("unitWhatsAppMessage", () => {
     expect(unitWhatsAppMessage(pick("104", { reservedWhole: true }), "waitlist", "pt")).toBe(
       "Olá! A unidade 104 (bloco da frente, térreo) da Box Living está reservada. Quero entrar na lista de espera.",
     );
+  });
+});
+
+describe("generalSaleMessage", () => {
+  it("asks about buying, in every language, and never about renting", () => {
+    expect(generalSaleMessage.pt).toMatch(/à venda/);
+    expect(generalSaleMessage.es).toMatch(/en venta/);
+    expect(generalSaleMessage.en).toMatch(/for sale/);
+    for (const text of Object.values(generalSaleMessage)) {
+      expect(text).not.toMatch(/alug|loca[cç]|alquil|rent/i);
+    }
   });
 });

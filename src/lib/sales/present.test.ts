@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { staticInventory, type InventoryUnit } from "@/data/inventory";
 import { unitOffer, type SaleState } from "./offer";
-import { feeLine, formatBRL, legendCounts, priceLine, purchaseOptions } from "./present";
+import { feeLine, formatBRL, legendCounts, priceLine, purchaseOptions, salesSummary } from "./present";
 
 const base = staticInventory("ingleses").units.find((u) => u.code === "205") as InventoryUnit;
 const unit = (sale: Partial<SaleState>): InventoryUnit => ({ ...base, sale: { ...base.sale, ...sale } });
@@ -71,5 +71,20 @@ describe("legendCounts", () => {
 
   it("does not count a map unit that has no inventory row", () => {
     expect(legendCounts(["101", "777"], staticInventory("ingleses").units)).toEqual({ available: 1, partial: 0, reserved: 0, sold: 0 });
+  });
+});
+
+describe("salesSummary", () => {
+  it("gives the first-screen prices from SALE_PRICES", () => {
+    expect(salesSummary("pt")).toEqual({
+      from: "A partir de R$ 40.000 a cota",
+      whole: "Unidade inteira por R$ 120.000, em até 3x",
+      fee: "Taxa de administração de R$ 400/mês por container, dividida entre os cotistas",
+    });
+  });
+
+  it("uses a comma for thousands in English and 'fracción' in Spanish", () => {
+    expect(salesSummary("en").from).toBe("From R$ 40,000 a share");
+    expect(salesSummary("es").from).toBe("Desde R$ 40.000 la fracción");
   });
 });

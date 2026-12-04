@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Hand, Maximize2, ZoomIn, ZoomOut } from "lucide-react";
+import { Hand, Maximize2, MessageCircle, ZoomIn, ZoomOut } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { condoUnits, type CondoUnit } from "@/data/aerial-map";
@@ -12,7 +13,9 @@ import type { L10n } from "@/i18n/locales";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { unitOffer, type OfferStatus } from "@/lib/sales/offer";
-import { OFFER_STATUS_LABEL, legendCounts, priceLine } from "@/lib/sales/present";
+import { OFFER_STATUS_LABEL, legendCounts, priceLine, salesSummary } from "@/lib/sales/present";
+import { generalSaleMessage } from "@/lib/sales/whatsapp-sale";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { BarbecueIllustration } from "./BarbecueIllustration";
 import { CondoScene, STATUS_COLOR, type SceneUnit } from "./CondoScene";
 import { UnitPanel } from "./UnitPanel";
@@ -47,12 +50,13 @@ function focusView([cx, cy]: Pt): View {
 }
 
 const COPY = {
-  eyebrow: { pt: "Visão aérea", es: "Vista aérea", en: "Aerial view" },
+  eyebrow: { pt: "Box Living Studios · Studio 20 m²", es: "Box Living Studios · Studio 20 m²", en: "Box Living Studios · 20 m² Studio" },
   title: {
-    pt: "Escolha um studio no condomínio",
-    es: "Elige un studio en el condominio",
-    en: "Pick a studio in the condominium",
+    pt: "Studios container à venda em Ingleses, Florianópolis",
+    es: "Studios container en venta en Ingleses, Florianópolis",
+    en: "Container studios for sale in Ingleses, Florianópolis",
   },
+  talkWhatsApp: { pt: "Falar no WhatsApp", es: "Hablar por WhatsApp", en: "Chat on WhatsApp" },
   mapLabel: {
     pt: "Vista aérea do condomínio Box Living. Use os botões para aproximar.",
     es: "Vista aérea del condominio Box Living. Usa los botones para acercar.",
@@ -164,6 +168,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
   const hoveredSale = hovered ? saleOf(hovered.id) : undefined;
 
   const counts = legendCounts(MAP_CODES, inventory.units);
+  const summary = salesSummary(locale);
 
   const sceneUnits: SceneUnit[] = UNITS.map((unit) => {
     const sale = saleOf(unit.id);
@@ -348,14 +353,23 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
   return (
     <section id="visao-aerea" className="bg-cream pt-28 pb-12 sm:pt-32 lg:pt-36">
       <Container>
-        <Reveal>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
-            {t(COPY.eyebrow)}
-          </p>
-          <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            {t(COPY.title)}
-          </h2>
-        </Reveal>
+        {/* Primeira tela. Fora do Reveal: o H1 e o maior elemento visivel e precisa vir pronto do servidor. */}
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">{t(COPY.eyebrow)}</p>
+        <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">{t(COPY.title)}</h1>
+        <p className="mt-5 text-xl font-semibold text-ink sm:text-2xl">{summary.from}</p>
+        <p className="mt-1 max-w-2xl text-ink-soft">{`${summary.whole} · ${summary.fee}`}</p>
+        <Button
+          as="a"
+          href={buildWhatsAppUrl(t(generalSaleMessage))}
+          target="_blank"
+          rel="noopener noreferrer"
+          size="lg"
+          className="mt-6"
+          onClick={() => track("whatsapp_click", { option: "general" })}
+        >
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          {t(COPY.talkWhatsApp)}
+        </Button>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,32rem)_1fr] lg:items-start">
           <Reveal>

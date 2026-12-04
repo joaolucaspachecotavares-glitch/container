@@ -1,4 +1,4 @@
-import type { InventoryUnit } from "@/data/inventory";
+import { SALE_PRICES, type InventoryUnit } from "@/data/inventory";
 import type { L10n, Locale } from "@/i18n/locales";
 import { adminFeePerOwner, unitOffer, type Offer, type OfferStatus } from "./offer";
 
@@ -68,4 +68,31 @@ export function feeLine(unit: InventoryUnit, locale: Locale): string {
     es: `${perUnit} · ${part}/mes por copropietario, con ${total} copropietarios`,
     en: `${perUnit} · ${part}/month per shareholder, with ${total} shareholders`,
   }[locale];
+}
+
+/** Preços da primeira tela, de `SALE_PRICES`. */
+export function salesSummary(locale: Locale): { from: string; whole: string; fee: string } {
+  const share = formatBRL(SALE_PRICES.share, locale);
+  const whole = formatBRL(SALE_PRICES.whole, locale);
+  const fee = formatBRL(SALE_PRICES.adminFeeMonth, locale);
+  switch (locale) {
+    case "es":
+      return {
+        from: `Desde ${share} la fracción`,
+        whole: `Unidad entera por ${whole}, hasta en 3 pagos`,
+        fee: `Tasa de administración de ${fee}/mes por contenedor, dividida entre los copropietarios`,
+      };
+    case "en":
+      return {
+        from: `From ${share} a share`,
+        whole: `Whole unit for ${whole}, in up to 3 instalments`,
+        fee: `Management fee of ${fee}/month per container, split between the co-owners`,
+      };
+    default:
+      return {
+        from: `A partir de ${share} a cota`,
+        whole: `Unidade inteira por ${whole}, em até 3x`,
+        fee: `Taxa de administração de ${fee}/mês por container, dividida entre os cotistas`,
+      };
+  }
 }
