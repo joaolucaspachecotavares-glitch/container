@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Maximize2, ZoomIn, ZoomOut } from "lucide-react";
+import { Hand, Maximize2, ZoomIn, ZoomOut } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { condoUnits, type CondoUnit } from "@/data/aerial-map";
@@ -17,6 +17,15 @@ import { BarbecueIllustration } from "./BarbecueIllustration";
 import { CondoScene, STATUS_COLOR, type SceneUnit } from "./CondoScene";
 import { UnitPanel } from "./UnitPanel";
 import {
+  FOCUS_K,
+  INITIAL_VIEW,
+  clampView,
+  twoFingerView,
+  wheelIntent,
+  zoomAt,
+  type View,
+} from "./mapView";
+import {
   BBQ_FOCUS,
   BBQ_ID,
   VIEW_H,
@@ -27,38 +36,6 @@ import {
   type P3,
   type Pt,
 } from "./condoGeometry";
-
-/* ---------- Zoom e arrastar ---------- */
-const MIN_K = 1;
-const MAX_K = 4;
-const FOCUS_K = 2.4;
-
-interface View {
-  k: number;
-  x: number;
-  y: number;
-}
-
-const INITIAL_VIEW: View = { k: 1, x: 0, y: 0 };
-
-/** Impede o mapa de sair da tela. */
-function clampView(v: View): View {
-  const k = Math.min(MAX_K, Math.max(MIN_K, v.k));
-  const minX = VIEW_W - VIEW_W * k;
-  const minY = VIEW_H - VIEW_H * k;
-  return {
-    k,
-    x: Math.min(0, Math.max(minX, v.x)),
-    y: Math.min(0, Math.max(minY, v.y)),
-  };
-}
-
-/** Aproxima ou afasta mantendo fixo o ponto (px, py) do mapa. */
-function zoomAt(v: View, factor: number, px: number, py: number): View {
-  const k = Math.min(MAX_K, Math.max(MIN_K, v.k * factor));
-  const ratio = k / v.k;
-  return clampView({ k, x: px - (px - v.x) * ratio, y: py - (py - v.y) * ratio });
-}
 
 /** Vista que centraliza um ponto do mapa, com zoom. */
 function focusView([cx, cy]: Pt): View {
@@ -77,15 +54,23 @@ const COPY = {
     en: "Pick a studio in the condominium",
   },
   mapLabel: {
-    pt: "Vista aérea do condomínio Box Living. Arraste para mover e use a roda do mouse para aproximar.",
-    es: "Vista aérea del condominio Box Living. Arrastra para mover y usa la rueda del mouse para acercar.",
-    en: "Aerial view of the Box Living condominium. Drag to move and use the mouse wheel to zoom.",
+    pt: "Vista aérea do condomínio Box Living. Use os botões para aproximar.",
+    es: "Vista aérea del condominio Box Living. Usa los botones para acercar.",
+    en: "Aerial view of the Box Living condominium. Use the buttons to zoom.",
   },
   hint: {
-    pt: "Arraste para mover, use a roda do mouse ou os botões para aproximar. Clique na fachada de um studio para ver a planta, ou no ponto da churrasqueira para ver a área de lazer.",
-    es: "Arrastra para mover, usa la rueda del mouse o los botones para acercar. Haz clic en la fachada de un studio para ver la planta, o en el punto de la parrilla para ver el área de ocio.",
-    en: "Drag to move, use the mouse wheel or the buttons to zoom. Click a studio's facade to see its floor plan, or the barbecue dot to see the leisure area.",
+    pt: "Toque ou clique na fachada de um studio para ver a planta e os valores, ou no ponto da churrasqueira para ver a área de lazer. Para aproximar, use os botões, Ctrl + roda do mouse ou dois dedos.",
+    es: "Toca o haz clic en la fachada de un studio para ver la planta y los valores, o en el punto de la parrilla para ver el área de ocio. Para acercar, usa los botones, Ctrl + rueda del mouse o dos dedos.",
+    en: "Tap or click a studio's facade to see its floor plan and prices, or the barbecue dot to see the leisure area. To zoom, use the buttons, Ctrl + mouse wheel or two fingers.",
   },
+  // {key} vira "Ctrl" ou "⌘".
+  wheelHint: {
+    pt: "Use {key} + roda do mouse para aproximar",
+    es: "Usa {key} + rueda del mouse para acercar",
+    en: "Use {key} + mouse wheel to zoom",
+  },
+  explore: { pt: "Toque para explorar", es: "Toca para explorar", en: "Tap to explore" },
+  exploreDone: { pt: "Concluir", es: "Listo", en: "Done" },
   panelHint: {
     pt: "São 16 studios em dois blocos: 8 de frente para a rua e 8 de lado, com varandas para o jardim. Clique em um deles no mapa para ver a planta e o vídeo da unidade.",
     es: "Son 16 studios en dos bloques: 8 frente a la calle y 8 laterales, con balcones hacia el jardín. Haz clic en uno del mapa para ver la planta y el video de la unidad.",
@@ -153,7 +138,13 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
   const movedRef = useRef(false);
 
   const [view, setView] = useState<View>(INITIAL_VIEW);
+  const viewRef = useRef(view);
+  const pinchRef = useRef<{ view: View; a: Pt; b: Pt } | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [pinching, setPinching] = useState(false);
+  const [exploring, setExploring] = useState(false);
+  const [wheelHint, setWheelHint] = useState(false);
+  const [isMac, setIsMac] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
@@ -201,13 +192,29 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [selectedId]);
 
-  // A roda do mouse aproxima no ponto do cursor. Precisa de listener nativo
-  // para poder cancelar a rolagem da pagina.
+  useEffect(() => {
+    viewRef.current = view;
+  }, [view]);
+
+  useEffect(() => {
+    setIsMac(/Mac|iPhone|iPad/.test(navigator.userAgent));
+  }, []);
+
+  // A roda rola a pagina; so aproxima com Ctrl/⌘ (ou pinca do trackpad, que
+  // chega com ctrlKey). Listener nativo para poder cancelar a rolagem nesse caso.
   useEffect(() => {
     const el = mapRef.current;
     if (!el) return;
+    let hintTimer: number | undefined;
     const onWheel = (event: WheelEvent) => {
+      if (wheelIntent(event) === "scroll") {
+        setWheelHint(true);
+        window.clearTimeout(hintTimer);
+        hintTimer = window.setTimeout(() => setWheelHint(false), 1800);
+        return;
+      }
       event.preventDefault();
+      setWheelHint(false);
       const rect = el.getBoundingClientRect();
       const px = ((event.clientX - rect.left) / rect.width) * VIEW_W;
       const py = ((event.clientY - rect.top) / rect.height) * VIEW_H;
@@ -215,17 +222,61 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
       setView((v) => zoomAt(v, factor, px, py));
     };
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      window.clearTimeout(hintTimer);
+    };
+  }, []);
+
+  // Dois dedos movem e aproximam o mapa (com ou sem o modo explorar). So nesse
+  // caso a rolagem da pagina e cancelada; um dedo continua rolando a pagina.
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el) return;
+    const toMap = (touch: Touch): Pt => {
+      const rect = el.getBoundingClientRect();
+      return [((touch.clientX - rect.left) / rect.width) * VIEW_W, ((touch.clientY - rect.top) / rect.height) * VIEW_H];
+    };
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 2) return;
+      dragRef.current = null;
+      movedRef.current = true; // soltar os dedos nao abre a unidade
+      pinchRef.current = { view: viewRef.current, a: toMap(event.touches[0]), b: toMap(event.touches[1]) };
+      setPinching(true);
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      const pinch = pinchRef.current;
+      if (!pinch || event.touches.length !== 2) return;
+      if (event.cancelable) event.preventDefault();
+      setView(twoFingerView(pinch.view, pinch.a, pinch.b, toMap(event.touches[0]), toMap(event.touches[1])));
+    };
+    const onTouchEnd = (event: TouchEvent) => {
+      if (event.touches.length >= 2 || !pinchRef.current) return;
+      pinchRef.current = null;
+      setPinching(false);
+    };
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    el.addEventListener("touchend", onTouchEnd);
+    el.addEventListener("touchcancel", onTouchEnd);
+    return () => {
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("touchcancel", onTouchEnd);
+    };
   }, []);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    dragRef.current = { x: event.clientX, y: event.clientY, view };
     movedRef.current = false;
+    // No toque, um dedo so arrasta o mapa no modo explorar; fora dele, rola a pagina.
+    if (event.pointerType === "touch" && !exploring) return;
+    dragRef.current = { x: event.clientX, y: event.clientY, view };
   };
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const start = dragRef.current;
-    if (!start) return;
+    if (!start || pinchRef.current) return;
     const dxPx = event.clientX - start.x;
     const dyPx = event.clientY - start.y;
     if (!movedRef.current) {
@@ -311,7 +362,10 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
             <div className="relative overflow-hidden rounded-card bg-[#1a231b] shadow-soft-lg">
               <div
                 ref={mapRef}
-                className="relative aspect-[2/3] touch-none select-none overflow-hidden"
+                className={cn(
+                  "relative aspect-[2/3] select-none overflow-hidden",
+                  exploring ? "touch-none" : "touch-pan-y",
+                )}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
                 onPointerUp={endDrag}
@@ -334,7 +388,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
                     style={{
                       transform: `translate(${view.x}px, ${view.y}px) scale(${view.k})`,
                       transformOrigin: "0 0",
-                      transition: dragging ? "none" : "transform 600ms ease-out",
+                      transition: dragging || pinching ? "none" : "transform 600ms ease-out",
                     }}
                   >
                     <CondoScene
@@ -365,6 +419,28 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
                   price={priceLine(hoveredSale, locale)}
                 />
               )}
+
+              {wheelHint && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/45 px-6 text-center text-sm font-semibold text-cream animate-fade-in"
+                >
+                  {t(COPY.wheelHint).replace("{key}", isMac ? "⌘" : "Ctrl")}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setExploring((on) => !on)}
+                aria-pressed={exploring}
+                className={cn(
+                  "absolute left-3 top-3 hidden items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold shadow-soft [@media(pointer:coarse)]:inline-flex",
+                  exploring ? "bg-[#e9a46f] text-[#1a231b]" : "bg-surface text-ink",
+                )}
+              >
+                <Hand className="h-4 w-4" aria-hidden="true" />
+                {t(exploring ? COPY.exploreDone : COPY.explore)}
+              </button>
 
               <div className="absolute right-3 bottom-3 flex flex-col gap-2">
                 <button type="button" className={buttonClass} aria-label={t(COPY.zoomIn)} title={t(COPY.zoomIn)} onClick={() => zoomBy(1.25)}>
