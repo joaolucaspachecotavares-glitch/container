@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { countRecentLeads, getDb, insertLead } from "@/lib/db";
+import { isReadOnlyDeployment } from "@/lib/deployment";
 import { validateLead, hasErrors, normalizeLead } from "@/lib/lead";
 import { log } from "@/lib/log";
 import { LEAD_RATE_LIMIT, clientIp, hashIp, isOverLeadLimit } from "@/lib/rate-limit";
@@ -45,6 +46,12 @@ export async function POST(request: Request) {
   const errors = validateLead(input);
   if (hasErrors(errors)) {
     return NextResponse.json({ ok: false, errors }, { status: 400 });
+  }
+
+  // Previa: o banco pode ser o da producao. Responde como gravado, sem gravar.
+  if (isReadOnlyDeployment()) {
+    log.info("lead.preview_skipped");
+    return NextResponse.json({ ok: true }, { status: 201 });
   }
 
   const sql = getDb();
