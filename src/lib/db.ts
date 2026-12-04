@@ -1,4 +1,5 @@
 import postgres from "postgres";
+import { isReadOnlyDeployment } from "./deployment";
 import { log } from "./log";
 import { MIGRATIONS } from "./migrations";
 
@@ -15,7 +16,7 @@ import { MIGRATIONS } from "./migrations";
  * ============================================================================
  */
 
-type Sql = ReturnType<typeof postgres>;
+export type Sql = ReturnType<typeof postgres>;
 
 let client: Sql | null = null;
 
@@ -59,8 +60,12 @@ export function getDb(): Sql | null {
 
 let schemaReady: Promise<void> | null = null;
 
-/** Aplica as migrations pendentes (uma vez por processo; tenta de novo se falhar). */
-function ensureSchema(sql: Sql): Promise<void> {
+/**
+ * Aplica as migrations pendentes (uma vez por processo; tenta de novo se falhar).
+ * Em previa da Vercel nao faz nada: o banco pode ser o da producao.
+ */
+export function ensureSchema(sql: Sql): Promise<void> {
+  if (isReadOnlyDeployment()) return Promise.resolve();
   if (!schemaReady) {
     schemaReady = runMigrations(sql).catch((error) => {
       schemaReady = null;
@@ -68,6 +73,11 @@ function ensureSchema(sql: Sql): Promise<void> {
     });
   }
   return schemaReady;
+}
+
+/** So para testes: esquece que as migrations ja rodaram neste processo. */
+export function resetSchemaCache(): void {
+  schemaReady = null;
 }
 
 async function runMigrations(sql: Sql): Promise<void> {

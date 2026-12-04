@@ -116,8 +116,34 @@ automaticamente, em ordem, na primeira requisição após o deploy. Cada uma rod
 uma única vez (registro na tabela `schema_migrations`).
 
 Para mudar o banco: adicione uma nova migration **no fim** da lista
-(ex.: `003_...`), usando comandos idempotentes (`IF NOT EXISTS`). Nunca edite
-uma migration já publicada. O teste `migrations.test.ts` valida essas regras.
+(ex.: `005_...`), usando comandos idempotentes (`IF NOT EXISTS`, ou `INSERT ...
+ON CONFLICT ... DO NOTHING`). Nunca edite uma migration já publicada. O teste
+`migrations.test.ts` valida essas regras.
+
+Nas prévias da Vercel (branches) as migrations **não rodam** e o `/admin` não
+grava: a prévia pode estar ligada ao mesmo banco da produção.
+
+### Banco local para testes
+
+Nunca teste gravações no Neon. Suba um Postgres no Docker:
+
+```powershell
+docker run -d --name boxliving-pg -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=boxliving -p 54329:5432 postgres:16-alpine
+docker exec boxliving-pg psql -U postgres -c "CREATE DATABASE boxliving_test"
+```
+
+Rode o site local apontando para ele (a variável do processo vence o `.env.local`):
+
+```powershell
+$env:POSTGRES_URL='postgres://postgres:dev@localhost:54329/boxliving'; $env:ADMIN_PASSWORD='dev-local'; npm run dev
+```
+
+O teste de integração do banco só roda com `TEST_DATABASE_URL` (ele apaga e
+recria as tabelas, então use o banco `boxliving_test`):
+
+```powershell
+$env:TEST_DATABASE_URL='postgres://postgres:dev@localhost:54329/boxliving_test'; npx vitest run src/lib/inventory-db.test.ts
+```
 
 ---
 
