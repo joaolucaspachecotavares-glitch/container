@@ -99,6 +99,8 @@ function Shell({ count, children }: { count: number | null; children: React.Reac
           Leads {count !== null && <span className="font-medium text-ink-soft">({count})</span>}
         </h1>
         {count !== null && count > 0 && (
+          // /admin/export é uma rota (route.ts) que baixa o CSV, não uma página: <Link> tentaria pré-carregá-la.
+          // eslint-disable-next-line @next/next/no-html-link-for-pages
           <a
             href="/admin/export"
             className="rounded-full border border-olive px-4 py-1.5 text-sm font-semibold text-olive-dark"
