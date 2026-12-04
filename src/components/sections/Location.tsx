@@ -17,7 +17,7 @@ const COPY = {
   },
   description: {
     pt: "Farmácia e ponto de ônibus a 100 m, mercado a 500 m e a Praia dos Ingleses a 700 m.",
-    es: "Farmacia y parada de autobús a 100 m, supermercado a 500 m y la Playa dos Ingleses a 700 m.",
+    es: "Farmacia y parada de autobús a 100 m, supermercado a 500 m y la Praia dos Ingleses a 700 m.",
     en: "A pharmacy and a bus stop 100 m away, a supermarket 500 m away and Praia dos Ingleses 700 m away.",
   },
   pendingTitle: {

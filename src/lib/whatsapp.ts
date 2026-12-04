@@ -22,7 +22,7 @@ export const defaultWhatsAppMessage: L10n = {
 export function studioWhatsAppMessage(studioName: string): L10n {
   return {
     pt: `Olá! Tenho interesse em comprar o "${studioName}" da Box Living Studios. Quais unidades estão livres?`,
-    es: `¡Hola! Me interesa comprar el "${studioName}" de Box Living Studios. ¿Qué unidades están libres?`,
+    es: `¡Hola! Me interesa comprar el "${studioName}" de Box Living Studios. ¿Qué unidades están disponibles?`,
     en: `Hi! I'm interested in buying the "${studioName}" at Box Living Studios. Which units are free?`,
   };
 }
