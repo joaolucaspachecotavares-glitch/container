@@ -96,7 +96,7 @@ interface LeadFormProps {
 
 /** Formulário de lead dentro do painel da unidade (fundo escuro). */
 export function LeadForm({ unitCode, options }: LeadFormProps) {
-  const { locale, t } = useLocale();
+  const { locale, t, href } = useLocale();
   const id = useId();
   const [status, setStatus] = useState<"form" | "loading" | "done">("form");
   const [errors, setErrors] = useState<LeadErrors>({});
@@ -250,7 +250,7 @@ export function LeadForm({ unitCode, options }: LeadFormProps) {
         <span>
           {t(COPY.consentBefore)}{" "}
           <a
-            href={siteConfig.privacyPolicyUrl}
+            href={href(siteConfig.privacyPolicyUrl)}
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-[#e9a46f] underline underline-offset-2"

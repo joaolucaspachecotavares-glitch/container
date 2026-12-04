@@ -1,14 +1,20 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
+import { track } from "@/lib/analytics";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { LOCALES, LOCALE_HTML_LANG, LOCALE_LABELS, type Locale } from "@/i18n/locales";
+import { switchLocalePath } from "@/i18n/paths";
 import { ui } from "@/i18n/ui";
 
 /** Siglas curtas exibidas no seletor. O nome completo vai no title e no aria-label. */
 const SHORT_LABEL: Record<Locale, string> = { pt: "PT", es: "ES", en: "EN" };
 
-/** `light`: sobre fundo claro (cabecalho). `dark`: sobre fundo escuro (rodape). */
+/**
+ * Troca de idioma = troca de URL (a mesma pagina em /, /es ou /en).
+ * `light`: sobre fundo claro (cabecalho). `dark`: sobre fundo escuro (rodape).
+ */
 export function LanguageSwitcher({
   className,
   tone = "light",
@@ -16,12 +22,12 @@ export function LanguageSwitcher({
   className?: string;
   tone?: "light" | "dark";
 }) {
-  const { locale, setLocale, t } = useLocale();
+  const { locale, t } = useLocale();
+  const pathname = usePathname() ?? "/";
   const dark = tone === "dark";
 
   return (
-    <div
-      role="group"
+    <nav
       aria-label={t(ui.languageLabel)}
       className={cn(
         "inline-flex items-center rounded-full p-0.5 text-xs font-semibold",
@@ -32,14 +38,17 @@ export function LanguageSwitcher({
       {LOCALES.map((code) => {
         const active = code === locale;
         return (
-          <button
+          <a
             key={code}
-            type="button"
+            href={switchLocalePath(pathname, code)}
+            hrefLang={LOCALE_HTML_LANG[code]}
             lang={LOCALE_HTML_LANG[code]}
             title={LOCALE_LABELS[code]}
             aria-label={LOCALE_LABELS[code]}
-            aria-pressed={active}
-            onClick={() => setLocale(code)}
+            aria-current={active ? "true" : undefined}
+            onClick={() => {
+              if (!active) track("language_change", { from: locale, to: code });
+            }}
             className={cn(
               "rounded-full px-2.5 py-1.5 tracking-wide transition-colors",
               active && dark && "bg-cream text-olive-dark",
@@ -49,9 +58,9 @@ export function LanguageSwitcher({
             )}
           >
             {SHORT_LABEL[code]}
-          </button>
+          </a>
         );
       })}
-    </div>
+    </nav>
   );
 }

@@ -75,7 +75,7 @@ const COPY = {
 } satisfies Record<string, L10n>;
 
 export function StudioDetail({ studio }: { studio: Studio }) {
-  const { t } = useLocale();
+  const { t, href } = useLocale();
   const studioName = t(studio.name);
   const whatsAppMessage = studioWhatsAppMessage(studioName);
   const isUnavailable = studio.status === "indisponivel";
@@ -85,7 +85,7 @@ export function StudioDetail({ studio }: { studio: Studio }) {
       <section className="bg-cream pt-28 pb-16 sm:pt-32 lg:pb-24">
         <Container>
           <Link
-            href="/#studios"
+            href={href("/#studios")}
             className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-olive"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

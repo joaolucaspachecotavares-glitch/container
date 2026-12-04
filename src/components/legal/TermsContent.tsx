@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { localePath } from "@/i18n/paths";
 import type { ReactNode } from "react";
 import { ContactChannel } from "@/components/legal/ContactChannel";
 import { LegalDocument, LegalSection } from "@/components/legal/LegalDocument";
@@ -75,7 +76,7 @@ const BODY: Record<Locale, ReactNode> = {
       <LegalSection title="6. Privacidade">
         <p>
           O tratamento dos seus dados pessoais está descrito na nossa{" "}
-          <Link className="font-medium text-olive underline" href={siteConfig.privacyPolicyUrl}>
+          <Link className="font-medium text-olive underline" href={localePath("pt", siteConfig.privacyPolicyUrl)}>
             política de privacidade
           </Link>
           .
@@ -174,7 +175,7 @@ const BODY: Record<Locale, ReactNode> = {
       <LegalSection title="6. Privacidad">
         <p>
           El tratamiento de tus datos personales está descrito en nuestra{" "}
-          <Link className="font-medium text-olive underline" href={siteConfig.privacyPolicyUrl}>
+          <Link className="font-medium text-olive underline" href={localePath("es", siteConfig.privacyPolicyUrl)}>
             política de privacidad
           </Link>
           .
@@ -272,7 +273,7 @@ const BODY: Record<Locale, ReactNode> = {
       <LegalSection title="6. Privacy">
         <p>
           The processing of your personal data is described in our{" "}
-          <Link className="font-medium text-olive underline" href={siteConfig.privacyPolicyUrl}>
+          <Link className="font-medium text-olive underline" href={localePath("en", siteConfig.privacyPolicyUrl)}>
             privacy policy
           </Link>
           .

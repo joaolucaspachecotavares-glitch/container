@@ -75,7 +75,7 @@ interface UnitPanelProps {
 }
 
 export function UnitPanel({ unit, studio, video, onClose }: UnitPanelProps) {
-  const { t, locale } = useLocale();
+  const { t, locale, href } = useLocale();
   const [tab, setTab] = useState<"plan" | "video">("plan");
   const [leadOpen, setLeadOpen] = useState(false);
   const offer = unitOffer(unit.sale);
@@ -234,7 +234,7 @@ export function UnitPanel({ unit, studio, video, onClose }: UnitPanelProps) {
       </div>
 
       <Link
-        href={`/studios/${studio.id}`}
+        href={href(`/studios/${studio.id}`)}
         className="mt-5 inline-flex text-sm font-semibold text-[#e9a46f] underline-offset-4 hover:underline"
       >
         {t(COPY.details)}

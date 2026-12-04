@@ -1,15 +1,12 @@
 /**
- * Idiomas do site. Portugues e o padrao (e o idioma do HTML renderizado no servidor).
- * Espanhol e ingles sao trocados no cliente, pela escolha do visitante.
+ * Idiomas do site. Portugues e o padrao, sem prefixo na URL; espanhol e ingles ficam
+ * em /es e /en (veja src/i18n/paths.ts). Cada um e renderizado no servidor.
  */
 export const LOCALES = ["pt", "es", "en"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "pt";
-
-/** Chave do localStorage que guarda a escolha do visitante. */
-export const LOCALE_STORAGE_KEY = "bls_locale";
 
 /** Nome de cada idioma, exibido no seletor (sempre na propria lingua). */
 export const LOCALE_LABELS: Record<Locale, string> = {

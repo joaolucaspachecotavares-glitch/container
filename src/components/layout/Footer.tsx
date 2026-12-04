@@ -12,7 +12,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const { t } = useLocale();
+  const { t, href } = useLocale();
 
   return (
     <footer className="bg-olive-dark text-cream">
@@ -33,7 +33,7 @@ export function Footer() {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={href(link.href)}
                     className="text-cream underline-offset-4 transition-colors hover:underline"
                   >
                     {t(link.label)}
@@ -93,13 +93,13 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link
-              href={siteConfig.privacyPolicyUrl}
+              href={href(siteConfig.privacyPolicyUrl)}
               className="text-cream underline-offset-4 transition-colors hover:underline"
             >
               {t(ui.privacyPolicy)}
             </Link>
             <Link
-              href={siteConfig.termsUrl}
+              href={href(siteConfig.termsUrl)}
               className="text-cream underline-offset-4 transition-colors hover:underline"
             >
               {t(ui.termsOfUse)}

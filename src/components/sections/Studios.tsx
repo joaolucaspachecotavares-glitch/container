@@ -53,7 +53,7 @@ const COPY = {
 } satisfies Record<string, L10n>;
 
 export function Studios() {
-  const { t } = useLocale();
+  const { t, href } = useLocale();
 
   return (
     <Section id="studios" tone="white">
@@ -66,7 +66,7 @@ export function Studios() {
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {studios.map((studio, index) => {
           const isUnavailable = studio.status === "indisponivel";
-          const detailsHref = `/studios/${studio.id}`;
+          const detailsHref = href(`/studios/${studio.id}`);
           const studioName = t(studio.name);
           return (
             <Reveal
