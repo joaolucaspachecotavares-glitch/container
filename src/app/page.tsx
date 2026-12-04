@@ -17,8 +17,14 @@ import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { LeadGateModal } from "@/components/lead/LeadGateModal";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { getInventory } from "@/lib/inventory";
 
-export default function HomePage() {
+// O estado das unidades vem do banco (cache de 5 min, renovado na hora pelo /admin).
+// Uma pagina montada com o inventario reserva (banco fora) nao fica congelada.
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const inventory = await getInventory();
   return (
     <>
       <SkipLink />
@@ -27,7 +33,7 @@ export default function HomePage() {
 
       <main id="conteudo">
         <span id="top" aria-hidden="true" />
-        <CondoAerialSection />
+        <CondoAerialSection inventory={inventory} />
         <Hero />
         <Concept />
         <Benefits />

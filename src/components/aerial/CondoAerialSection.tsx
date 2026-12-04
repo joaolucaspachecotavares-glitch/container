@@ -1,23 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import Link from "next/link";
 import { Maximize2, ZoomIn, ZoomOut } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { SmartImage } from "@/components/ui/SmartImage";
 import { condoUnits, type CondoUnit } from "@/data/aerial-map";
-import {
-  STUDIO_STATUS_LABEL,
-  formatStudioPrice,
-  getStudio,
-  type Studio,
-} from "@/data/studios";
+import type { Inventory, InventoryUnit } from "@/data/inventory";
+import { getStudio, type Studio } from "@/data/studios";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { L10n } from "@/i18n/locales";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
+import { unitOffer, type OfferStatus } from "@/lib/sales/offer";
+import { OFFER_STATUS_LABEL, priceLine } from "@/lib/sales/present";
 import { BarbecueIllustration } from "./BarbecueIllustration";
-import { CondoScene, type SceneUnit } from "./CondoScene";
+import { CondoScene, STATUS_COLOR, type SceneUnit } from "./CondoScene";
+import { UnitPanel } from "./UnitPanel";
 import {
   BBQ_FOCUS,
   BBQ_ID,
@@ -122,9 +120,12 @@ const COPY = {
     en: "A covered space shared by the residents, with a barbecue grill, counter, fridge and a table to host friends.",
   },
   illustrative: { pt: "Imagem ilustrativa.", es: "Imagen ilustrativa.", en: "Illustrative image." },
+  product: { pt: "Studio 20 m²", es: "Studio 20 m²", en: "20 m² Studio" },
+  legend: { pt: "Legenda do mapa", es: "Leyenda del mapa", en: "Map legend" },
+  onlyAvailable: { pt: "Mostrar só disponíveis", es: "Mostrar solo disponibles", en: "Show available only" },
 } satisfies Record<string, L10n>;
 
-type PanelTab = "plan" | "video";
+const LEGEND_ORDER: OfferStatus[] = ["available", "partial", "reserved", "sold"];
 
 interface ResolvedUnit extends CondoUnit {
   studio?: Studio;
@@ -138,8 +139,19 @@ const UNITS: ResolvedUnit[] = condoUnits.map((unit) => ({
   face: unitFace(unit),
 }));
 
-export function CondoAerialSection() {
+/** Posicao de um ponto do mapa na tela, em % da area do mapa (para o cartao do hover). */
+function screenPercent([cx, cy]: Pt, view: View): { left: number; top: number } {
+  return {
+    left: ((cx * view.k + view.x) / VIEW_W) * 100,
+    top: ((cy * view.k + view.y) / VIEW_H) * 100,
+  };
+}
+
+export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
   const { t, locale } = useLocale();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const saleOf = (id: string): InventoryUnit | undefined => inventory.units.find((u) => u.code === id);
   const mapRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ x: number; y: number; view: View } | null>(null);
   const movedRef = useRef(false);
@@ -148,7 +160,6 @@ export function CondoAerialSection() {
   const [dragging, setDragging] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [tab, setTab] = useState<PanelTab>("plan");
 
   const selected = UNITS.find((unit) => unit.id === selectedId);
   const hovered = UNITS.find((unit) => unit.id === hoveredId);
@@ -157,18 +168,43 @@ export function CondoAerialSection() {
   const describe = (unit: ResolvedUnit) =>
     [
       `${t(COPY.unit)} ${unit.id}`,
+      t(unit.block === "frente" ? COPY.frontBlock : COPY.sideBlock),
       t(unit.floor === 0 ? COPY.ground : COPY.upper),
-      unit.studio ? t(unit.studio.name) : t(COPY.soon),
+      unit.studio ? t(COPY.product) : t(COPY.soon),
     ].join(" · ");
 
-  const sceneUnits: SceneUnit[] = UNITS.map((unit) => ({
-    id: unit.id,
-    face: unit.face,
-    clickable: unit.studio !== undefined,
-    label: unit.studio
-      ? `${describe(unit)}, ${t(STUDIO_STATUS_LABEL[unit.studio.status])}`
-      : describe(unit),
-  }));
+  const selectedSale = selected ? saleOf(selected.id) : undefined;
+  const hoveredSale = hovered ? saleOf(hovered.id) : undefined;
+
+  const statusCount = (status: OfferStatus) =>
+    inventory.units.filter((u) => unitOffer(u.sale).status === status).length;
+
+  const sceneUnits: SceneUnit[] = UNITS.map((unit) => {
+    const sale = saleOf(unit.id);
+    const status = sale ? unitOffer(sale.sale).status : undefined;
+    const open = status === "available" || status === "partial";
+    return {
+      id: unit.id,
+      face: unit.face,
+      clickable: unit.studio !== undefined && sale !== undefined,
+      status,
+      dimmed: onlyAvailable && !open,
+      label: sale ? `${describe(unit)}, ${priceLine(sale, locale)}` : describe(unit),
+    };
+  });
+
+  // Esc fecha o painel e volta o mapa.
+  useEffect(() => {
+    if (!selectedId) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedId(null);
+        setView(INITIAL_VIEW);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedId]);
 
   // A roda do mouse aproxima no ponto do cursor. Precisa de listener nativo
   // para poder cancelar a rolagem da pagina.
@@ -227,15 +263,31 @@ export function CondoAerialSection() {
       return;
     }
     const unit = UNITS.find((u) => u.id === id);
-    if (!unit?.studio) return;
+    const sale = saleOf(id);
+    if (!unit?.studio || !sale) return;
     setSelectedId(id);
-    setTab("plan");
     setView(focusView(centroid(unit.face)));
+    track("unit_click", { unit: id, status: unitOffer(sale.sale).status });
+    // No celular o painel fica embaixo do mapa: leva a pessoa ate ele.
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      window.setTimeout(() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    }
+  };
+
+  const toggleAvailable = () => {
+    const next = !onlyAvailable;
+    setOnlyAvailable(next);
+    track("available_filter", { on: next });
   };
 
   const closePanel = () => {
+    const wasOpen = selectedId !== null;
     setSelectedId(null);
     setView(INITIAL_VIEW);
+    // No celular, volta para o mapa depois de fechar o painel.
+    if (wasOpen && window.matchMedia("(max-width: 1023px)").matches) {
+      mapRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   };
 
   const zoomBy = (factor: number) => {
@@ -306,6 +358,17 @@ export function CondoAerialSection() {
                 </svg>
               </div>
 
+              {hovered && hoveredSale && hovered.id !== selectedId && (
+                <HoverCard
+                  at={screenPercent(centroid(hovered.face), view)}
+                  title={`${t(COPY.unit)} ${hovered.id}`}
+                  subtitle={`${t(hovered.block === "frente" ? COPY.frontBlock : COPY.sideBlock)} · ${t(hovered.floor === 0 ? COPY.ground : COPY.upper)}`}
+                  status={unitOffer(hoveredSale.sale).status}
+                  statusLabel={t(OFFER_STATUS_LABEL[unitOffer(hoveredSale.sale).status])}
+                  price={priceLine(hoveredSale, locale)}
+                />
+              )}
+
               <div className="absolute right-3 bottom-3 flex flex-col gap-2">
                 <button type="button" className={buttonClass} aria-label={t(COPY.zoomIn)} title={t(COPY.zoomIn)} onClick={() => zoomBy(1.25)}>
                   <ZoomIn className="h-4 w-4" aria-hidden="true" />
@@ -319,18 +382,34 @@ export function CondoAerialSection() {
               </div>
             </div>
 
-            <p className="mt-4 min-h-[1.5rem] text-sm text-ink-soft">
-              {hoveredId === BBQ_ID
-                ? `${t(COPY.leisure)} · ${t(COPY.bbq)}`
-                : hovered
-                ? hovered.studio
-                  ? `${describe(hovered)} · ${t(STUDIO_STATUS_LABEL[hovered.studio.status])} · ${formatStudioPrice(hovered.studio.price, locale)}`
-                  : describe(hovered)
-                : t(COPY.hint)}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+              <ul aria-label={t(COPY.legend)} className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-ink-soft">
+                {LEGEND_ORDER.map((status) => (
+                  <li key={status} className="flex items-center gap-1.5">
+                    <span className="h-3 w-3 rounded-sm" style={{ background: STATUS_COLOR[status].swatch }} aria-hidden="true" />
+                    {`${t(OFFER_STATUS_LABEL[status])} (${statusCount(status)})`}
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={toggleAvailable}
+                aria-pressed={onlyAvailable}
+                className={cn(
+                  "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                  onlyAvailable ? "border-olive bg-olive text-cream" : "border-line text-ink hover:bg-surface",
+                )}
+              >
+                {t(COPY.onlyAvailable)}
+              </button>
+            </div>
+            <p className="mt-3 text-sm text-ink-soft">
+              {hoveredId === BBQ_ID ? `${t(COPY.leisure)} · ${t(COPY.bbq)}` : t(COPY.hint)}
             </p>
           </Reveal>
 
           <Reveal delay={120}>
+            <div ref={panelRef} className="scroll-mt-24">
             {bbqOpen ? (
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
@@ -350,91 +429,55 @@ export function CondoAerialSection() {
                   {t(COPY.close)}
                 </button>
               </div>
-            ) : selected?.studio ? (
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
-                  {`${t(COPY.unit)} ${selected.id} · ${t(selected.floor === 0 ? COPY.ground : COPY.upper)} · ${t(selected.block === "frente" ? COPY.frontBlock : COPY.sideBlock)}`}
-                </p>
-
-                <div className="mt-4 inline-flex rounded-full border border-line bg-surface p-1 text-sm font-semibold">
-                  {(["plan", "video"] as const).map((key) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => setTab(key)}
-                      aria-pressed={tab === key}
-                      className={cn(
-                        "rounded-full px-4 py-1.5 transition-colors",
-                        tab === key ? "bg-olive text-cream" : "text-ink-soft hover:text-ink",
-                      )}
-                    >
-                      {t(key === "plan" ? COPY.plan : COPY.video)}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="mt-4">
-                  {tab === "plan" ? (
-                    <SmartImage
-                      src={selected.studio.floorPlan.src}
-                      alt={t(selected.studio.floorPlan.alt)}
-                      ratio="4/3"
-                      fit="contain"
-                      sizes="(min-width: 1024px) 40vw, 100vw"
-                      className="bg-surface"
-                    />
-                  ) : selected.video ? (
-                    <video
-                      key={selected.id}
-                      src={selected.video.src}
-                      poster={selected.video.poster}
-                      className="aspect-video w-full rounded-card bg-ink object-cover"
-                      controls
-                      playsInline
-                      preload="metadata"
-                    />
-                  ) : (
-                    <div className="flex aspect-video items-center justify-center rounded-card bg-ink text-sm font-medium text-cream">
-                      {t(COPY.videoSoon)}
-                    </div>
-                  )}
-                </div>
-
-                <h3 className="mt-5 text-2xl font-semibold tracking-tight">{t(selected.studio.name)}</h3>
-                <p className="mt-1 text-sm text-ink-soft">{t(STUDIO_STATUS_LABEL[selected.studio.status])}</p>
-                <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <dt className="text-ink-soft">{t(COPY.area)}</dt>
-                    <dd className="font-semibold text-ink">{t(selected.studio.area)}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-ink-soft">{t(COPY.price)}</dt>
-                    <dd className="font-semibold text-ink">{formatStudioPrice(selected.studio.price, locale)}</dd>
-                  </div>
-                </dl>
-
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <Link
-                    href={`/studios/${selected.studio.id}`}
-                    className="inline-flex items-center justify-center rounded-full bg-olive px-5 py-3 text-sm font-semibold text-cream transition-colors hover:bg-olive-dark"
-                  >
-                    {t(COPY.details)}
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={closePanel}
-                    className="inline-flex items-center justify-center rounded-full border border-line px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface"
-                  >
-                    {t(COPY.close)}
-                  </button>
-                </div>
-              </div>
+            ) : selected?.studio && selectedSale ? (
+              <UnitPanel
+                key={selected.id}
+                unit={selectedSale}
+                studio={selected.studio}
+                video={selected.video}
+                onClose={closePanel}
+              />
             ) : (
               <p className="text-lg leading-relaxed text-ink-soft">{t(COPY.panelHint)}</p>
             )}
+            </div>
           </Reveal>
         </div>
       </Container>
     </section>
+  );
+}
+
+interface HoverCardProps {
+  at: { left: number; top: number };
+  title: string;
+  subtitle: string;
+  status: OfferStatus;
+  statusLabel: string;
+  price: string;
+}
+
+/** Cartao escuro sobre a unidade apontada (so no mouse ou foco do teclado). */
+function HoverCard({ at, title, subtitle, status, statusLabel, price }: HoverCardProps) {
+  const left = Math.min(80, Math.max(20, at.left));
+  const below = at.top < 30;
+  return (
+    <div
+      role="status"
+      className="pointer-events-none absolute z-10 w-56 rounded-xl bg-[#0e130e]/95 px-3 py-2.5 text-cream shadow-soft-lg"
+      style={{
+        left: `${left}%`,
+        top: `${at.top}%`,
+        transform: below ? "translate(-50%, 18px)" : "translate(-50%, calc(-100% - 18px))",
+      }}
+    >
+      <p className="text-sm font-semibold">{title}</p>
+      <p className="text-xs text-cream/70">{subtitle}</p>
+      <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold">
+        <span className="h-2.5 w-2.5 rounded-full" style={{ background: STATUS_COLOR[status].swatch }} aria-hidden="true" />
+        {statusLabel}
+      </p>
+      {price !== statusLabel && <p className="mt-0.5 text-xs text-cream/85">{price}</p>}
+    </div>
   );
 }

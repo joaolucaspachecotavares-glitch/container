@@ -832,10 +832,24 @@ const StaticScene = memo(function StaticScene() {
 });
 
 /* ---------- Unidades clicaveis ---------- */
+export type SceneStatus = "available" | "partial" | "reserved" | "sold";
+
+/** Cor de cada estado de venda na fachada (preenchimento e contorno). */
+export const STATUS_COLOR: Record<SceneStatus, { fill: string; strong: string; swatch: string }> = {
+  available: { fill: "rgba(118,212,148,0.42)", strong: "rgba(118,212,148,0.6)", swatch: "#76d494" },
+  partial: { fill: "rgba(242,190,92,0.5)", strong: "rgba(242,190,92,0.64)", swatch: "#f2be5c" },
+  reserved: { fill: "rgba(120,180,236,0.5)", strong: "rgba(120,180,236,0.64)", swatch: "#78b4ec" },
+  sold: { fill: "rgba(12,14,12,0.62)", strong: "rgba(12,14,12,0.7)", swatch: "#6b6f6b" },
+};
+
 export interface SceneUnit {
   id: string;
   face: P3[];
   clickable: boolean;
+  /** Estado de venda; sem ele a fachada fica sem cor. */
+  status?: SceneStatus;
+  /** Filtro "só disponíveis": unidade apagada. */
+  dimmed?: boolean;
   /** Texto para leitores de tela. */
   label: string;
 }
@@ -846,6 +860,15 @@ interface UnitHotspotProps {
   selected: boolean;
   onSelect: (_id: string) => void;
   onHover: (_id: string | null) => void;
+}
+
+function faceFill(unit: SceneUnit, hovered: boolean, selected: boolean): string {
+  if (unit.dimmed && !selected) return "rgba(8,10,8,0.62)";
+  if (!unit.status) {
+    return selected ? "rgba(217,146,95,0.38)" : hovered && unit.clickable ? "rgba(255,214,150,0.26)" : "rgba(0,0,0,0)";
+  }
+  const color = STATUS_COLOR[unit.status];
+  return hovered || selected ? color.strong : color.fill;
 }
 
 function UnitHotspot({ unit, hovered, selected, onSelect, onHover }: UnitHotspotProps) {
@@ -874,10 +897,11 @@ function UnitHotspot({ unit, hovered, selected, onSelect, onHover }: UnitHotspot
     >
       <polygon
         points={poly(unit.face)}
-        fill={selected ? "rgba(217,146,95,0.38)" : hovered && unit.clickable ? "rgba(255,214,150,0.26)" : "rgba(0,0,0,0)"}
-        stroke={selected ? "#e9a46f" : hovered && unit.clickable ? "#ffd696" : "none"}
-        strokeWidth={2}
+        fill={faceFill(unit, hovered, selected)}
+        stroke={selected ? "#fffaf0" : hovered && unit.clickable ? "#ffd696" : "none"}
+        strokeWidth={selected ? 2.5 : 2}
         strokeLinejoin="round"
+        style={{ transition: "fill 200ms ease-out" }}
       />
       {active && (
         <text
