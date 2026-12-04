@@ -16,13 +16,19 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
 import { getInventory } from "@/lib/inventory";
+import { condoLd, faqLd } from "@/lib/structured-data";
 
 // O estado das unidades vem do banco (cache de 5 min, renovado na hora pelo /admin).
 // Uma pagina montada com o inventario reserva (banco fora) nao fica congelada.
 export const revalidate = 300;
 
-export default async function HomePage() {
+// Título, descrição e hreflang da home vêm do layout do idioma ([locale]/layout.tsx).
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
   const inventory = await getInventory();
   return (
     <>
@@ -50,6 +56,8 @@ export default async function HomePage() {
 
       <Footer />
       <WhatsAppFloat />
+      <JsonLd data={condoLd(locale)} />
+      <JsonLd data={faqLd(locale)} />
     </>
   );
 }

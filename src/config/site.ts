@@ -119,7 +119,17 @@ export const siteConfig = {
     showTestimonials: false, // So ativar com depoimentos reais autorizados
   },
 
-  /** Paginas legais (src/app/politica-de-privacidade e src/app/termos-de-uso). */
+  /** Endereco do condominio, usado nos dados estruturados (schema.org). */
+  condo: {
+    street: "Servidão Maria Reis Silva, 49",
+    neighborhood: "Ingleses",
+    city: "Florianópolis",
+    region: "SC",
+    postalCode: "88058-091",
+    country: "BR",
+  },
+
+  /** Paginas legais (src/app/[locale]/politica-de-privacidade e .../termos-de-uso). */
   privacyPolicyUrl: "/politica-de-privacidade",
   termsUrl: "/termos-de-uso",
 

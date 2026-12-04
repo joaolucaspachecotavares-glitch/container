@@ -4,7 +4,10 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteConfig } from "@/config/site";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
-import { LOCALES, LOCALE_HTML_LANG, isLocale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, LOCALES, LOCALE_HTML_LANG, isLocale } from "@/i18n/locales";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { HOME_SEO, pageMetadata } from "@/lib/seo";
+import { organizationLd } from "@/lib/structured-data";
 import { manrope } from "../fonts";
 import "../globals.css";
 
@@ -13,88 +16,29 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-const siteUrl = siteConfig.url;
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: `${siteConfig.name} | Studios mobiliados feitos de container para alugar`,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  keywords: [
-    "studio para alugar",
-    "container residencial",
-    "studio mobiliado",
-    "aluguel de studio",
-    "casa container",
-    "moradia sustentável",
-    "Box Living Studios",
-  ],
-  applicationName: siteConfig.name,
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    url: siteUrl,
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} | Um novo jeito de morar`,
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} - studios mobiliados feitos de container`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${siteConfig.name} | Um novo jeito de morar`,
-    description: siteConfig.description,
-    images: ["/opengraph-image"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+/** Metadata comum do site; título, descrição, hreflang e imagem social são do idioma. */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
+  return {
+    metadataBase: new URL(siteConfig.url),
+    ...pageMetadata(locale, "/", HOME_SEO[locale]),
+    applicationName: siteConfig.name,
+    authors: [{ name: siteConfig.name }],
+    creator: siteConfig.name,
+    robots: {
       index: true,
       follow: true,
-      "max-image-preview": "large",
+      googleBot: { index: true, follow: true, "max-image-preview": "large" },
     },
-  },
-  category: "real estate",
-};
+    category: "real estate",
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#f4f0e6",
   colorScheme: "light",
 };
-
-function JsonLd() {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteUrl,
-    description: siteConfig.description,
-    email: siteConfig.contact.email || undefined,
-    sameAs: [siteConfig.social.instagram].filter(Boolean),
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      // Apenas dados reais e disponiveis (nome, url, descricao, contato).
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
-}
 
 export default async function LocaleLayout({
   children,
@@ -109,7 +53,7 @@ export default async function LocaleLayout({
     <html lang={LOCALE_HTML_LANG[locale]} className={manrope.variable}>
       <body className="font-sans antialiased">
         <LocaleProvider locale={locale}>{children}</LocaleProvider>
-        <JsonLd />
+        <JsonLd data={organizationLd()} />
         {/* Metricas anonimas, sem cookies. Ative em Vercel -> Analytics / Speed Insights. */}
         <Analytics />
         <SpeedInsights />
