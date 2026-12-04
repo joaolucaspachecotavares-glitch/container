@@ -15,6 +15,10 @@ const { legal, name, contact } = siteConfig;
 /*
  * Texto completo nos tres idiomas (mesma estrutura e titulos). O portugues e o
  * texto oficial; es e en sao traducoes de leitura.
+ *
+ * REVISAR (advogado): secao 1 trocou "locacao" por "compra e venda" (site de venda,
+ * etapa 5). O restante nao mudou. Avaliar tambem se precos publicados contam como
+ * oferta (CDC, art. 30) antes da publicacao.
  */
 const BODY: Record<Locale, ReactNode> = {
   pt: (
@@ -31,9 +35,9 @@ const BODY: Record<Locale, ReactNode> = {
           contato com a equipe. Ele tem caráter informativo:{" "}
           <strong className="text-ink">
             nenhuma informação publicada aqui constitui proposta, reserva ou
-            contrato de locação
+            contrato de compra e venda
           </strong>
-          . A locação só se formaliza por contrato assinado entre as partes.
+          . A compra só se formaliza por contrato assinado entre as partes.
         </p>
       </LegalSection>
 
@@ -131,9 +135,9 @@ const BODY: Record<Locale, ReactNode> = {
           carácter informativo:{" "}
           <strong className="text-ink">
             ninguna información publicada aquí constituye propuesta, reserva ni contrato
-            de alquiler
+            de compraventa
           </strong>
-          . El alquiler solo se formaliza mediante un contrato firmado por las partes.
+          . La compra solo se formaliza mediante un contrato firmado por las partes.
         </p>
       </LegalSection>
 
@@ -229,9 +233,9 @@ const BODY: Record<Locale, ReactNode> = {
           The site presents {name}&apos;s studios and lets you get in touch with our team.
           It is for information only:{" "}
           <strong className="text-ink">
-            nothing published here constitutes an offer, a reservation or a rental agreement
+            nothing published here constitutes an offer, a reservation or a purchase agreement
           </strong>
-          . A rental is only formalized through a contract signed by the parties.
+          . A purchase is only formalized through a contract signed by the parties.
         </p>
       </LegalSection>
 

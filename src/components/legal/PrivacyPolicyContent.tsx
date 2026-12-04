@@ -14,6 +14,10 @@ const { legal, name } = siteConfig;
  * Texto completo nos tres idiomas. O conteudo juridico e longo e tem marcacao
  * inline (negrito, links, canal de contato), por isso cada idioma e um bloco de JSX.
  * O portugues e o texto oficial; es e en sao traducoes de leitura.
+ *
+ * REVISAR (advogado), etapa 5: secoes 2, 3, 4, 5 e 8 descrevem o Google Analytics 4
+ * (so com aceite no aviso de cookies), a unidade/opcao salvas com o contato e o
+ * localStorage da escolha de cookies. Descrevem o que o site faz; nao sao clausulas novas.
  */
 const BODY: Record<Locale, ReactNode> = {
   pt: (
@@ -39,7 +43,9 @@ const BODY: Record<Locale, ReactNode> = {
         <p>
           <strong className="text-ink">Dados que você nos informa</strong> no
           formulário de contato: nome, celular/WhatsApp, e-mail (opcional) e o
-          registro do seu consentimento.
+          registro do seu consentimento. Quando o formulário é enviado pelo painel
+          de uma unidade do mapa, guardamos também a unidade e a opção de interesse
+          (unidade inteira, cota ou lista de espera).
         </p>
         <p>
           <strong className="text-ink">Dados técnicos coletados automaticamente</strong>{" "}
@@ -52,14 +58,22 @@ const BODY: Record<Locale, ReactNode> = {
           métricas agregadas e anônimas (páginas visitadas, tipo de dispositivo,
           desempenho do site), sem cookies e sem identificar você.
         </p>
+        <p>
+          <strong className="text-ink">Google Analytics, só com o seu aceite</strong>: se
+          você aceitar no aviso de cookies, usamos o Google Analytics 4 para medir
+          visitas e ações no site, como cliques no WhatsApp, em unidades do mapa e na
+          troca de idioma. Ele usa cookies e identificadores do navegador. Sem o aceite,
+          o Google Analytics não é carregado.
+        </p>
       </LegalSection>
 
       <LegalSection title="3. Para que usamos os dados">
         <ul>
-          <li>Entrar em contato para informar disponibilidade, valores e agendar visitas aos studios;</li>
+          <li>Entrar em contato sobre a compra das unidades e agendar visitas aos studios;</li>
           <li>Responder às suas dúvidas e solicitações;</li>
           <li>Proteger o site contra abusos e envios automatizados (o hash do IP serve só para limitar envios repetidos);</li>
-          <li>Entender, de forma agregada, como o site é usado e melhorar o seu desempenho.</li>
+          <li>Entender, de forma agregada, como o site é usado e melhorar o seu desempenho;</li>
+          <li>Com o seu aceite, medir visitas e ações no site com o Google Analytics.</li>
         </ul>
         <p>Não vendemos nem alugamos seus dados pessoais.</p>
       </LegalSection>
@@ -68,7 +82,8 @@ const BODY: Record<Locale, ReactNode> = {
         <p>
           Tratamos os dados do formulário com base no seu{" "}
           <strong className="text-ink">consentimento</strong> (art. 7º, I, da
-          LGPD), que você pode revogar a qualquer momento. A prevenção de abusos e
+          LGPD), que você pode revogar a qualquer momento. O Google Analytics também
+          depende do seu consentimento, dado no aviso de cookies. A prevenção de abusos e
           as estatísticas anônimas se baseiam no{" "}
           <strong className="text-ink">legítimo interesse</strong> (art. 7º, IX),
           sempre com o mínimo de dados necessário.
@@ -82,7 +97,8 @@ const BODY: Record<Locale, ReactNode> = {
         </p>
         <ul>
           <li>Vercel Inc. — hospedagem do site e estatísticas anônimas de uso;</li>
-          <li>Neon Inc. — banco de dados onde os contatos são armazenados.</li>
+          <li>Neon Inc. — banco de dados onde os contatos são armazenados;</li>
+          <li>Google LLC — Google Analytics 4, só se você aceitar os cookies.</li>
         </ul>
         <p>
           Esses fornecedores podem processar dados fora do Brasil, com as garantias
@@ -120,9 +136,12 @@ const BODY: Record<Locale, ReactNode> = {
 
       <LegalSection title="8. Cookies e armazenamento no navegador">
         <p>
-          Não usamos cookies de publicidade nem de rastreamento. O site grava
-          apenas uma informação técnica no seu navegador (localStorage) para não
-          exibir o formulário de contato de novo depois que você o preenche ou fecha.
+          Não usamos cookies de publicidade. Se você aceitar no aviso de cookies, o
+          Google Analytics grava cookies de medição (como o _ga) no seu navegador; se
+          recusar, nenhum cookie de medição é gravado. O site guarda no seu navegador
+          (localStorage) apenas a sua escolha no aviso, para não perguntar de novo.
+          Você pode mudar essa escolha a qualquer momento em “Preferências de
+          cookies”, no rodapé.
         </p>
       </LegalSection>
 
@@ -181,7 +200,9 @@ const BODY: Record<Locale, ReactNode> = {
         <p>
           <strong className="text-ink">Datos que nos proporcionas</strong> en el
           formulario de contacto: nombre, celular/WhatsApp, correo electrónico
-          (opcional) y el registro de tu consentimiento.
+          (opcional) y el registro de tu consentimiento. Cuando el formulario se envía
+          desde el panel de una unidad del mapa, guardamos también la unidad y la opción
+          de interés (unidad entera, fracción o lista de espera).
         </p>
         <p>
           <strong className="text-ink">Datos técnicos recopilados automáticamente</strong>{" "}
@@ -194,14 +215,22 @@ const BODY: Record<Locale, ReactNode> = {
           métricas agregadas y anónimas (páginas visitadas, tipo de dispositivo,
           rendimiento del sitio), sin cookies y sin identificarte.
         </p>
+        <p>
+          <strong className="text-ink">Google Analytics, solo con tu aceptación</strong>: si
+          aceptas en el aviso de cookies, usamos Google Analytics 4 para medir visitas y
+          acciones en el sitio, como clics en WhatsApp, en unidades del mapa y en el cambio
+          de idioma. Usa cookies e identificadores del navegador. Sin tu aceptación, Google
+          Analytics no se carga.
+        </p>
       </LegalSection>
 
       <LegalSection title="3. Para qué usamos los datos">
         <ul>
-          <li>Contactarte para informar disponibilidad, precios y agendar visitas a los studios;</li>
+          <li>Contactarte sobre la compra de las unidades y agendar visitas a los studios;</li>
           <li>Responder a tus dudas y solicitudes;</li>
           <li>Proteger el sitio contra abusos y envíos automatizados (el hash de la IP solo sirve para limitar envíos repetidos);</li>
-          <li>Entender, de forma agregada, cómo se usa el sitio y mejorar su rendimiento.</li>
+          <li>Entender, de forma agregada, cómo se usa el sitio y mejorar su rendimiento;</li>
+          <li>Con tu aceptación, medir visitas y acciones en el sitio con Google Analytics.</li>
         </ul>
         <p>No vendemos ni alquilamos tus datos personales.</p>
       </LegalSection>
@@ -210,7 +239,8 @@ const BODY: Record<Locale, ReactNode> = {
         <p>
           Tratamos los datos del formulario con base en tu{" "}
           <strong className="text-ink">consentimiento</strong> (art. 7, I, de la
-          LGPD), que puedes revocar en cualquier momento. La prevención de abusos y
+          LGPD), que puedes revocar en cualquier momento. Google Analytics también
+          depende de tu consentimiento, dado en el aviso de cookies. La prevención de abusos y
           las estadísticas anónimas se basan en el{" "}
           <strong className="text-ink">interés legítimo</strong> (art. 7, IX),
           siempre con el mínimo de datos necesario.
@@ -224,7 +254,8 @@ const BODY: Record<Locale, ReactNode> = {
         </p>
         <ul>
           <li>Vercel Inc. — alojamiento del sitio y estadísticas anónimas de uso;</li>
-          <li>Neon Inc. — base de datos donde se almacenan los contactos.</li>
+          <li>Neon Inc. — base de datos donde se almacenan los contactos;</li>
+          <li>Google LLC — Google Analytics 4, solo si aceptas las cookies.</li>
         </ul>
         <p>
           Estos proveedores pueden procesar datos fuera de Brasil, con las garantías
@@ -262,9 +293,12 @@ const BODY: Record<Locale, ReactNode> = {
 
       <LegalSection title="8. Cookies y almacenamiento en el navegador">
         <p>
-          No usamos cookies publicitarias ni de rastreo. El sitio guarda solo una
-          información técnica en tu navegador (localStorage) para no volver a mostrarte
-          el formulario de contacto después de que lo completes o lo cierres.
+          No usamos cookies publicitarias. Si aceptas en el aviso de cookies, Google
+          Analytics guarda cookies de medición (como _ga) en tu navegador; si las
+          rechazas, no se guarda ninguna cookie de medición. El sitio guarda en tu
+          navegador (localStorage) solo tu elección en el aviso, para no volver a
+          preguntarte. Puedes cambiarla en cualquier momento en “Preferencias de
+          cookies”, en el pie de página.
         </p>
       </LegalSection>
 
@@ -324,6 +358,8 @@ const BODY: Record<Locale, ReactNode> = {
         <p>
           <strong className="text-ink">Data you give us</strong> in the contact form:
           name, mobile/WhatsApp number, email (optional) and the record of your consent.
+          When the form is sent from a unit&apos;s panel on the map, we also store the unit
+          and the option you are interested in (whole unit, share or waiting list).
         </p>
         <p>
           <strong className="text-ink">Technical data collected automatically</strong>{" "}
@@ -336,14 +372,22 @@ const BODY: Record<Locale, ReactNode> = {
           anonymous metrics (pages visited, device type, site performance), without
           cookies and without identifying you.
         </p>
+        <p>
+          <strong className="text-ink">Google Analytics, only if you accept</strong>: if you
+          accept in the cookie notice, we use Google Analytics 4 to measure visits and
+          actions on the site, such as clicks on WhatsApp, on map units and on the language
+          switch. It uses cookies and browser identifiers. Without your acceptance, Google
+          Analytics is not loaded.
+        </p>
       </LegalSection>
 
       <LegalSection title="3. How we use the data">
         <ul>
-          <li>Getting in touch to share availability and prices and to schedule visits to the studios;</li>
+          <li>Getting in touch about buying the units and scheduling visits to the studios;</li>
           <li>Answering your questions and requests;</li>
           <li>Protecting the site against abuse and automated submissions (the IP hash is only used to limit repeated submissions);</li>
-          <li>Understanding, in aggregate, how the site is used and improving its performance.</li>
+          <li>Understanding, in aggregate, how the site is used and improving its performance;</li>
+          <li>With your acceptance, measuring visits and actions on the site with Google Analytics.</li>
         </ul>
         <p>We do not sell or rent your personal data.</p>
       </LegalSection>
@@ -351,7 +395,8 @@ const BODY: Record<Locale, ReactNode> = {
       <LegalSection title="4. Legal bases">
         <p>
           We process form data on the basis of your <strong className="text-ink">consent</strong>{" "}
-          (art. 7, I, LGPD), which you may withdraw at any time. Abuse prevention and
+          (art. 7, I, LGPD), which you may withdraw at any time. Google Analytics also
+          depends on your consent, given in the cookie notice. Abuse prevention and
           anonymous statistics rely on our <strong className="text-ink">legitimate interest</strong>{" "}
           (art. 7, IX), always using the minimum data necessary.
         </p>
@@ -364,7 +409,8 @@ const BODY: Record<Locale, ReactNode> = {
         </p>
         <ul>
           <li>Vercel Inc. — site hosting and anonymous usage statistics;</li>
-          <li>Neon Inc. — the database where contacts are stored.</li>
+          <li>Neon Inc. — the database where contacts are stored;</li>
+          <li>Google LLC — Google Analytics 4, only if you accept cookies.</li>
         </ul>
         <p>
           These providers may process data outside Brazil, with the safeguards set out in
@@ -401,9 +447,11 @@ const BODY: Record<Locale, ReactNode> = {
 
       <LegalSection title="8. Cookies and browser storage">
         <p>
-          We do not use advertising or tracking cookies. The site only stores a technical
-          record in your browser (localStorage) so that it does not show the contact form
-          again after you fill it in or close it.
+          We do not use advertising cookies. If you accept in the cookie notice, Google
+          Analytics stores measurement cookies (such as _ga) in your browser; if you
+          decline, no measurement cookie is stored. The site only keeps your choice in the
+          notice in your browser (localStorage), so it does not ask again. You can change
+          it at any time under “Cookie preferences” in the footer.
         </p>
       </LegalSection>
 

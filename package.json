@@ -2,7 +2,7 @@
   "name": "box-living-studios",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page da Box Living Studios - locacao de studios mobiliados construidos a partir de containers.",
+  "description": "Landing page da Box Living Studios - venda de studios de container, inteiros ou em cotas, em Ingleses, Florianopolis.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

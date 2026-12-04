@@ -28,19 +28,19 @@ const highlights: Array<{ icon: LucideIcon; label: L10n }> = [
 
 const COPY = {
   eyebrow: {
-    pt: "Morar bem pode ser mais simples",
-    es: "Vivir bien puede ser más sencillo",
-    en: "Living well can be simpler",
+    pt: "Studio 20 m² em Ingleses",
+    es: "Studio 20 m² en Ingleses",
+    en: "20 m² Studio in Ingleses",
   },
   title: {
-    pt: "Um novo jeito de morar. Compacto, completo e sustentável.",
-    es: "Un nuevo estilo de vida. Compacto, completo y sostenible.",
-    en: "A new way to live. Compact, complete and sustainable.",
+    pt: "Um studio pronto e mobiliado, a 700 m da Praia dos Ingleses.",
+    es: "Un monoambiente listo y amueblado, a 700 m de la Playa dos Ingleses.",
+    en: "A ready, furnished studio, 700 m from Praia dos Ingleses.",
   },
   body: {
-    pt: "Studios mobiliados feitos a partir de containers, com design inteligente, conforto e praticidade para acompanhar o seu ritmo.",
-    es: "Studios amueblados hechos a partir de contenedores, con diseño inteligente, confort y practicidad para acompañar tu ritmo.",
-    en: "Furnished studios built from shipping containers, with smart design, comfort and practicality to match your pace.",
+    pt: "Containers adaptados em studios de 20 m², vendidos mobiliados e equipados. Compre a unidade inteira ou uma cota e use o studio na sua parte do ano.",
+    es: "Contenedores adaptados en monoambientes de 20 m², vendidos amueblados y equipados. Compra la unidad entera o una fracción y usa el monoambiente en tu parte del año.",
+    en: "Shipping containers turned into 20 m² studios, sold furnished and equipped. Buy the whole unit or a share and use the studio for your part of the year.",
   },
   explore: {
     pt: "Conhecer os studios",
@@ -53,9 +53,9 @@ const COPY = {
     en: "Facade of the Box Living studios built from shipping containers, lit up at dusk and integrated into the landscaping.",
   },
   cardTitle: {
-    pt: "Studios prontos para morar",
-    es: "Studios listos para habitar",
-    en: "Studios ready to move into",
+    pt: "Studios prontos para usar",
+    es: "Monoambientes listos para usar",
+    en: "Studios ready to use",
   },
 } satisfies Record<string, L10n>;
 

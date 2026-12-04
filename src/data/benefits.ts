@@ -23,14 +23,14 @@ export const benefits: Benefit[] = [
   {
     icon: KeyRound,
     title: {
-      pt: "Pronto para morar",
-      es: "Listo para vivir",
-      en: "Move-in ready",
+      pt: "Pronto para usar",
+      es: "Listo para usar",
+      en: "Ready to use",
     },
     description: {
-      pt: "O studio chega mobiliado e organizado. Você entra com a mala e já começa a viver.",
-      es: "El studio llega amueblado y organizado. Llegas con la maleta y ya empiezas a vivir.",
-      en: "The studio comes furnished and organized. Bring your suitcase and start living right away.",
+      pt: "O studio é vendido mobiliado e equipado. Nos seus dias de uso, é só chegar com a mala.",
+      es: "El monoambiente se vende amueblado y equipado. En tus días de uso, solo llegas con la maleta.",
+      en: "The studio is sold furnished and equipped. On your days there, just bring your suitcase.",
     },
   },
   {
@@ -49,14 +49,14 @@ export const benefits: Benefit[] = [
   {
     icon: Sparkles,
     title: {
-      pt: "Praticidade no dia a dia",
-      es: "Practicidad en el día a día",
-      en: "Practical everyday living",
+      pt: "Manutenção na taxa",
+      es: "Mantenimiento en la tasa",
+      en: "Upkeep in the fee",
     },
     description: {
-      pt: "Manutenção simples, rotina leve e menos tempo perdido com o que não importa.",
-      es: "Mantenimiento simple, rutina liviana y menos tiempo perdido en lo que no importa.",
-      en: "Simple upkeep, an easy routine and less time lost on things that don't matter.",
+      pt: "A manutenção do container e a conservação das áreas comuns entram na taxa de administração.",
+      es: "El mantenimiento del contenedor y la conservación de las áreas comunes entran en la tasa de administración.",
+      en: "Upkeep of the container and care of the shared areas are covered by the management fee.",
     },
   },
   {

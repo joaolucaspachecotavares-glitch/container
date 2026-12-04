@@ -15,9 +15,9 @@ const COPY = {
     en: "Facilities designed for everyday life",
   },
   description: {
-    pt: "Espaços e serviços do condomínio para deixar a rotina mais prática e tranquila.",
-    es: "Espacios y servicios del condominio para que tu rutina sea más práctica y tranquila.",
-    en: "Shared spaces and building services that make your routine easier and more relaxed.",
+    pt: "Espaços e serviços do condomínio para deixar os seus dias no studio mais práticos e tranquilos.",
+    es: "Espacios y servicios del condominio para que tus días en el monoambiente sean más prácticos y tranquilos.",
+    en: "Shared spaces and building services that make your days at the studio easier and more relaxed.",
   },
 } satisfies Record<string, L10n>;
 

@@ -2,17 +2,17 @@
  * ============================================================================
  *  STUDIOS DISPONIVEIS
  * ============================================================================
- *  Para adicionar/editar unidades, altere apenas este array.
- *  Cada studio gera automaticamente a pagina /studios/<id>.
- *  - `area`, `capacity`, `price` e `status` sao editaveis livremente.
- *  - Deixe `price` como null para exibir "Consulte valores".
+ *  O tipo de studio vendido. Cada studio gera a pagina /studios/<id>.
+ *  - Precos de venda e taxa vem de `SALE_PRICES` (src/data/inventory.ts); o estado
+ *    de cada unidade vem do banco (/admin).
  *  - Imagens apontam para /public/images/studios/. Se o arquivo nao existir,
  *    o site mostra um placeholder elegante com o nome esperado (nada quebra).
- *  - Textos marcados com // REVISAR sao rascunhos e precisam ser confirmados.
  * ============================================================================
  */
 
-import type { L10n, Locale } from "@/i18n/locales";
+import type { L10n } from "@/i18n/locales";
+import { formatBRL } from "@/lib/sales/present";
+import { SALE_PRICES } from "./inventory";
 
 export type StudioStatus = "disponivel" | "ultimas-unidades" | "indisponivel";
 
@@ -38,10 +38,6 @@ export interface Studio {
   /** Itens inclusos exibidos no card da home. */
   includes: L10n[];
   status: StudioStatus;
-  /** Valor mensal em reais. null => "Consulte valores". */
-  price: number | null;
-  /** Condominio mensal em reais, cobrado a parte. null => nao exibe. */
-  condoFee: number | null;
   /** Caminho da foto de capa. */
   image: string;
   /** alt descritivo da foto de capa. */
@@ -65,75 +61,42 @@ export const STUDIO_STATUS_LABEL: Record<StudioStatus, L10n> = {
   indisponivel: { pt: "Indisponível", es: "No disponible", en: "Unavailable" },
 };
 
-const priceFormatter = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-  maximumFractionDigits: 0,
-});
-
-const CONSULT_PRICE: L10n = {
-  pt: "Consulte valores",
-  es: "Precio bajo consulta",
-  en: "Price on request",
-};
-
-/** Ex.: "R$ 1.500", ou o texto "Consulte valores" quando o preco e nulo. */
-export function formatStudioPrice(price: number | null, locale: Locale = "pt"): string {
-  return price === null ? CONSULT_PRICE[locale] : priceFormatter.format(price);
-}
-
-/** Condominio mensal, cobrado a parte do aluguel. */
-const CONDO_FEE = 200;
-
-/** Contas incluidas no valor do aluguel (vale para todos os studios). */
-export const RENT_INCLUDES: readonly L10n[] = [
-  { pt: "Água", es: "Agua", en: "Water" },
-  { pt: "Luz", es: "Luz", en: "Electricity" },
-  { pt: "Internet", es: "Internet", en: "Internet" },
-];
-
-const RENT_INCLUDES_AND: L10n = { pt: "e", es: "e", en: "and" };
-const RENT_INCLUDES_STATE: L10n = { pt: "inclusas", es: "incluidos", en: "included" };
-
-/** Ex.: "Água, luz e internet inclusas". */
-export function formatRentIncludes(locale: Locale = "pt"): string {
-  const items = RENT_INCLUDES.map((item, index) =>
-    index === 0 ? item[locale] : item[locale].toLowerCase(),
-  );
-  const last = items.pop();
-  return `${items.join(", ")} ${RENT_INCLUDES_AND[locale]} ${last} ${RENT_INCLUDES_STATE[locale]}`;
-}
-
-const CONDO_ITEM: L10n = {
-  pt: `Condomínio: ${formatStudioPrice(CONDO_FEE, "pt")} por mês`,
-  es: `Condominio: ${formatStudioPrice(CONDO_FEE, "es")} al mes`,
-  en: `Condo fee: ${formatStudioPrice(CONDO_FEE, "en")} per month`,
-};
-
-/** Grupos da ficha tecnica sobre o que esta (ou nao) no valor do aluguel. */
-const RENT_SPEC_GROUPS: StudioSpecGroup[] = [
+/** O que a compra inclui e o custo mensal (spec, secao 2). */
+const SALE_SPEC_GROUPS: StudioSpecGroup[] = [
   {
-    title: {
-      pt: "Incluso no aluguel",
-      es: "Incluido en el alquiler",
-      en: "Included in the rent",
-    },
+    title: { pt: "Na compra", es: "En la compra", en: "With the purchase" },
     items: [
       {
-        pt: "Studio mobiliado com os itens listados",
-        es: "Studio amueblado con los artículos listados",
-        en: "Furnished studio with the listed items",
+        pt: "Studio mobiliado e equipado com os itens desta ficha",
+        es: "Monoambiente amueblado y equipado con los artículos de esta ficha",
+        en: "Studio furnished and equipped with the items on this sheet",
       },
-      ...RENT_INCLUDES,
+      {
+        pt: "Direito de uso do container; não inclui fração do terreno",
+        es: "Derecho de uso del contenedor; no incluye fracción del terreno",
+        en: "Right of use of the container; no share of the land is included",
+      },
+      {
+        pt: "Contrato particular de compra e venda com cessão de uso",
+        es: "Contrato privado de compraventa con cesión de uso",
+        en: "Private purchase and sale agreement with assignment of use",
+      },
     ],
   },
   {
-    title: {
-      pt: "Cobrado à parte",
-      es: "Se cobra por separado",
-      en: "Charged separately",
-    },
-    items: [CONDO_ITEM],
+    title: { pt: "Por mês", es: "Por mes", en: "Per month" },
+    items: [
+      {
+        pt: `Taxa de administração: ${formatBRL(SALE_PRICES.adminFeeMonth, "pt")} por container, dividida entre os cotistas`,
+        es: `Tasa de administración: ${formatBRL(SALE_PRICES.adminFeeMonth, "es")} por contenedor, dividida entre los copropietarios`,
+        en: `Management fee: ${formatBRL(SALE_PRICES.adminFeeMonth, "en")} per container, split between the co-owners`,
+      },
+      {
+        pt: "Demais custos, se houver, detalhados no contrato",
+        es: "Otros costos, si los hay, detallados en el contrato",
+        en: "Any other costs are set out in the contract",
+      },
+    ],
   },
 ];
 
@@ -225,7 +188,7 @@ export const studios: Studio[] = [
     id: "studio-20m2",
     name: { pt: "Studio 20 m²", es: "Studio 20 m²", en: "20 m² Studio" },
     area: STUDIO_AREA,
-    capacity: { pt: "1 pessoa", es: "1 persona", en: "1 person" },
+    capacity: { pt: "Até 2 pessoas", es: "Hasta 2 personas", en: "Up to 2 people" },
     includes: [
       {
         pt: "Cama de casal e roupeiro",
@@ -249,35 +212,32 @@ export const studios: Studio[] = [
       },
     ],
     status: "disponivel",
-    price: 1500,
-    condoFee: CONDO_FEE,
     image: "/images/studios/studio-duo.webp",
     imageAlt: {
-      pt: "Interior de studio compacto da Box Living com cama, cozinha integrada, banheiro e marcenaria em madeira.",
-      es: "Interior de studio compacto de Box Living con cama, cocina integrada, baño y carpintería de madera.",
-      en: "Interior of a Box Living compact studio with a bed, open kitchen, bathroom and wood carpentry.",
+      pt: "Interior do Studio 20 m² da Box Living com cama de casal, cozinha integrada, banheiro e marcenaria em madeira.",
+      es: "Interior del Studio 20 m² de Box Living con cama de matrimonio, cocina integrada, baño y carpintería de madera.",
+      en: "Interior of the Box Living 20 m² Studio with a double bed, open kitchen, bathroom and wood carpentry.",
     },
 
-    // REVISAR: textos de rascunho.
     description: [
       {
-        pt: "O Studio Compacto foi pensado para quem quer morar sozinho com praticidade: cada metro tem uma função, da cama ao roupeiro, da cozinha ao banheiro. Você chega com a mala e já encontra tudo pronto para a rotina.",
-        es: "El Studio Compacto está pensado para quien quiere vivir solo con practicidad: cada metro tiene una función, desde la cama hasta el ropero, desde la cocina hasta el baño. Llegas con la maleta y ya encuentras todo listo para tu rutina.",
-        en: "The Compact Studio is designed for anyone who wants to live alone with practicality: every square meter has a purpose, from the bed to the wardrobe, from the kitchen to the bathroom. Bring your suitcase and find everything ready for your routine.",
+        pt: "O Studio 20 m² é um container adaptado e pronto para usar: cama de casal, roupeiro, cozinha com indução e airfryer, banheiro com box de vidro e ar-condicionado. Ele é vendido mobiliado e equipado, com os itens da ficha técnica.",
+        es: "El Studio 20 m² es un contenedor adaptado y listo para usar: cama de matrimonio, ropero, cocina con inducción y airfryer, baño con mampara de vidrio y aire acondicionado. Se vende amueblado y equipado, con los artículos de la ficha técnica.",
+        en: "The 20 m² Studio is an adapted container, ready to use: double bed, wardrobe, induction kitchen with air fryer, bathroom with a glass shower and air conditioning. It is sold furnished and equipped, with the items on the specification sheet.",
       },
       {
-        pt: "Ideal para estudantes, profissionais em início de carreira ou quem passa boa parte do dia fora e quer um lugar confortável, organizado e fácil de manter para voltar.",
-        es: "Ideal para estudiantes, profesionales al inicio de su carrera o quienes pasan buena parte del día fuera y quieren un lugar cómodo, organizado y fácil de mantener al que volver.",
-        en: "Ideal for students, early-career professionals or anyone who spends much of the day out and wants a comfortable, organized and easy-to-maintain place to come back to.",
+        pt: `Você pode comprar a unidade inteira, por ${formatBRL(SALE_PRICES.whole, "pt")} em até 3x, ou uma cota de ${formatBRL(SALE_PRICES.share, "pt")} à vista, com até ${SALE_PRICES.sharesTotal} cotistas por unidade. Quem compra a unidade inteira usa o studio 4 meses por ano; cada cotista, 1 mês por ano. As regras de uso e o agendamento ficam no contrato.`,
+        es: `Se puede comprar la unidad entera, por ${formatBRL(SALE_PRICES.whole, "es")} hasta en 3 pagos, o una fracción de ${formatBRL(SALE_PRICES.share, "es")} al contado, con hasta ${SALE_PRICES.sharesTotal} copropietarios por unidad. Quien compra la unidad entera usa el monoambiente 4 meses al año; cada copropietario, 1 mes al año. Las reglas de uso y la reserva de fechas quedan en el contrato.`,
+        en: `You can buy the whole unit, for ${formatBRL(SALE_PRICES.whole, "en")} in up to 3 instalments, or a ${formatBRL(SALE_PRICES.share, "en")} share paid in full, with up to ${SALE_PRICES.sharesTotal} co-owners per unit. A whole-unit owner uses the studio 4 months a year; each co-owner, 1 month a year. Usage rules and scheduling are set out in the contract.`,
       },
     ],
     gallery: [
       {
         src: "/images/studios/studio-duo.webp",
         alt: {
-          pt: "Visão geral do Studio Compacto com cama, cozinha integrada e marcenaria em madeira.",
-          es: "Vista general del Studio Compacto con cama, cocina integrada y carpintería de madera.",
-          en: "Overview of the Compact Studio with bed, open kitchen and wood carpentry.",
+          pt: "Visão geral do Studio 20 m² com cama, cozinha integrada e marcenaria em madeira.",
+          es: "Vista general del Studio 20 m² con cama, cocina integrada y carpintería de madera.",
+          en: "Overview of the 20 m² Studio with bed, open kitchen and wood carpentry.",
         },
         caption: {
           pt: "Visão geral do studio.",
@@ -288,9 +248,9 @@ export const studios: Studio[] = [
       {
         src: "/images/studios/studio-compacto/foto-02.webp",
         alt: {
-          pt: "Área de dormir do Studio Compacto com cama de casal, TV, luminária de cabeceira e porta de vidro para a varanda com vista para o jardim.",
-          es: "Zona de dormir del Studio Compacto con cama de matrimonio, TV, lámpara de cabecera y puerta de vidrio a la terraza con vista al jardín.",
-          en: "Sleeping area of the Compact Studio with a double bed, TV, bedside lamp and glass door to the balcony overlooking the garden.",
+          pt: "Área de dormir do Studio 20 m² com cama de casal, TV, luminária de cabeceira e porta de vidro para a varanda com vista para o jardim.",
+          es: "Zona de dormir del Studio 20 m² con cama de matrimonio, TV, lámpara de cabecera y puerta de vidrio a la terraza con vista al jardín.",
+          en: "Sleeping area of the 20 m² Studio with a double bed, TV, bedside lamp and glass door to the balcony overlooking the garden.",
         },
         caption: {
           pt: "Área de dormir com acesso à varanda.",
@@ -301,9 +261,9 @@ export const studios: Studio[] = [
       {
         src: "/images/studios/studio-compacto/foto-03.webp",
         alt: {
-          pt: "Vista do Studio Compacto a partir da cama: bancada de refeições, cozinha compacta, banheiro com box de vidro, roupeiro e porta de entrada.",
-          es: "Vista del Studio Compacto desde la cama: barra para comer, cocina compacta, baño con mampara de vidrio, ropero y puerta de entrada.",
-          en: "View of the Compact Studio from the bed: dining counter, compact kitchen, bathroom with glass shower enclosure, wardrobe and front door.",
+          pt: "Vista do Studio 20 m² a partir da cama: bancada de refeições, cozinha compacta, banheiro com box de vidro, roupeiro e porta de entrada.",
+          es: "Vista del Studio 20 m² desde la cama: barra para comer, cocina compacta, baño con mampara de vidrio, ropero y puerta de entrada.",
+          en: "View of the 20 m² Studio from the bed: dining counter, compact kitchen, bathroom with glass shower enclosure, wardrobe and front door.",
         },
         caption: {
           pt: "Visão do studio de ponta a ponta.",
@@ -313,16 +273,15 @@ export const studios: Studio[] = [
       },
     ],
     specs: [
-      // REVISAR: confirmar cada item com a equipe.
       ...SHARED_SPEC_GROUPS,
-      ...RENT_SPEC_GROUPS,
+      ...SALE_SPEC_GROUPS,
     ],
     floorPlan: {
       src: "/images/studios/planta-studio.webp",
       alt: {
-        pt: "Planta baixa do Studio Compacto: entrada com bancada de refeições, cozinha, banheiro, cama de casal e deck externo.",
-        es: "Planta baja del Studio Compacto: entrada con barra para comer, cocina, baño, cama de matrimonio y deck exterior.",
-        en: "Floor plan of the Compact Studio: entrance with dining counter, kitchen, bathroom, double bed and outdoor deck.",
+        pt: "Planta baixa do Studio 20 m²: entrada com bancada de refeições, cozinha, banheiro, cama de casal e deck externo.",
+        es: "Plano del Studio 20 m²: entrada con barra para comer, cocina, baño, cama de matrimonio y deck exterior.",
+        en: "Floor plan of the 20 m² Studio: entrance with dining counter, kitchen, bathroom, double bed and outdoor deck.",
       },
     },
   },

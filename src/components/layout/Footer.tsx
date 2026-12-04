@@ -4,15 +4,18 @@ import Link from "next/link";
 import { Mail, MessageCircle, Instagram } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { navLinks, siteConfig } from "@/config/site";
+import { registrationLine } from "@/lib/registration";
 import { buildWhatsAppUrl, defaultWhatsAppMessage } from "@/lib/whatsapp";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { ui } from "@/i18n/ui";
+import { hasAnalytics, openCookiePreferences } from "./CookieConsent";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const { t, href } = useLocale();
+  const { t, href, locale } = useLocale();
+  const registration = registrationLine(siteConfig.legal.registration, locale);
 
   return (
     <footer className="bg-olive-dark text-cream">
@@ -104,9 +107,20 @@ export function Footer() {
             >
               {t(ui.termsOfUse)}
             </Link>
+            {hasAnalytics && (
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="text-cream underline-offset-4 transition-colors hover:underline"
+              >
+                {t(ui.cookiePreferences)}
+              </button>
+            )}
             <LanguageSwitcher tone="dark" />
           </div>
         </div>
+
+        {registration && <p className="mt-6 text-xs text-cream">{registration}</p>}
 
         <p className="mt-6 max-w-3xl text-[11px] leading-relaxed text-cream">
           {t(siteConfig.contentDisclaimer)}

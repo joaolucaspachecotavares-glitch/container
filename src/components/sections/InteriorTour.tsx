@@ -17,9 +17,9 @@ const COPY = {
     en: "Inside a Box Living studio",
   },
   description: {
-    pt: "Detalhes reais dos ambientes que você vai usar todos os dias.",
-    es: "Detalles reales de los espacios que vas a usar todos los días.",
-    en: "Real details of the spaces you'll use every day.",
+    pt: "Detalhes reais dos ambientes que vêm com o studio.",
+    es: "Detalles reales de los espacios que vienen con el monoambiente.",
+    en: "Real details of the spaces that come with the studio.",
   },
 } satisfies Record<string, L10n>;
 

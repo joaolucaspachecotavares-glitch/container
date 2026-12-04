@@ -11,14 +11,14 @@ import type { L10n } from "@/i18n/locales";
 const COPY = {
   eyebrow: { pt: "Localização", es: "Ubicación", en: "Location" },
   title: {
-    pt: "Perto do que importa na sua rotina",
-    es: "Cerca de lo que importa en tu rutina",
-    en: "Close to what matters in your routine",
+    pt: "Em Ingleses, a 700 m da praia",
+    es: "En Ingleses, a 700 m de la playa",
+    en: "In Ingleses, 700 m from the beach",
   },
   description: {
-    pt: "A região foi escolhida pensando em deslocamento curto, serviços por perto e boa vizinhança.",
-    es: "La zona fue elegida pensando en traslados cortos, servicios cercanos y buena vecindad.",
-    en: "The area was chosen with short trips, nearby services and a good neighborhood in mind.",
+    pt: "Farmácia e ponto de ônibus a 100 m, mercado a 500 m e a Praia dos Ingleses a 700 m.",
+    es: "Farmacia y parada de autobús a 100 m, supermercado a 500 m y la Playa dos Ingleses a 700 m.",
+    en: "A pharmacy and a bus stop 100 m away, a supermarket 500 m away and Praia dos Ingleses 700 m away.",
   },
   pendingTitle: {
     pt: "Localização estratégica — detalhes em breve",

@@ -10,6 +10,7 @@
  */
 
 import type { L10n } from "@/i18n/locales";
+import type { Registration } from "@/lib/registration";
 
 /** Dominio de producao usado como fallback final. */
 const PRODUCTION_DOMAIN = "https://www.boxliving.com.br";
@@ -41,9 +42,6 @@ export const siteConfig = {
   name: "Box Living Studios",
   url: resolveSiteUrl(),
 
-  description:
-    "Studios mobiliados construídos a partir de containers, com design inteligente, conforto e arquitetura sustentável. Consulte disponibilidade e agende uma visita.",
-
   /**
    * Contato principal. O telefone e a fonte unica de verdade para todos os
    * links de WhatsApp do site.
@@ -72,10 +70,10 @@ export const siteConfig = {
       es: "Florianópolis, Santa Catarina",
       en: "Florianópolis, Santa Catarina",
     },
-    addressLine: "Servidão Maria Reis Silva, 49 – Florianópolis, SC",
+    addressLine: "Servidão Maria Reis Silva, 49 – Ingleses, Florianópolis/SC, CEP 88058-091",
     // URL de incorporacao do Google Maps (iframe src).
     mapEmbedUrl:
-      "https://www.google.com/maps?q=Servid%C3%A3o+Maria+Reis+Silva,+49,+Florian%C3%B3polis,+SC&output=embed",
+      "https://www.google.com/maps?q=Servid%C3%A3o+Maria+Reis+Silva,+49,+Ingleses,+Florian%C3%B3polis,+SC,+88058-091&output=embed",
     // Foto real da regiao ou do empreendimento.
     image: "/images/location/regiao-01.webp",
     nearby: [
@@ -145,9 +143,14 @@ export const siteConfig = {
     /** Encarregado de dados (DPO), exigido pela LGPD. */
     dpoName: "Viviane Ramos Pacheco Tavares",
     dpoEmail: "boxliving@gmail.com" as string,
+    /**
+     * Registro do empreendimento e CRECI, exibidos no rodape quando preenchidos.
+     * PREENCHER depois de falar com o advogado (vazio = nao aparece no site).
+     */
+    registration: { incorporation: "", creci: "" } as Registration,
     /** Foro para os termos de uso. */
     jurisdiction: "Florianópolis/SC",
-    lastUpdated: "29 de setembro de 2026",
+    lastUpdated: "3 de dezembro de 2026",
   },
 
   /**

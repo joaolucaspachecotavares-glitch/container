@@ -55,7 +55,7 @@ const COPY = {
   eyebrow: { pt: "Box Living Studios · Studio 20 m²", es: "Box Living Studios · Studio 20 m²", en: "Box Living Studios · 20 m² Studio" },
   title: {
     pt: "Studios container à venda em Ingleses, Florianópolis",
-    es: "Studios container en venta en Ingleses, Florianópolis",
+    es: "Monoambientes container en venta en Ingleses, Florianópolis",
     en: "Container studios for sale in Ingleses, Florianópolis",
   },
   talkWhatsApp: { pt: "Falar no WhatsApp", es: "Hablar por WhatsApp", en: "Chat on WhatsApp" },

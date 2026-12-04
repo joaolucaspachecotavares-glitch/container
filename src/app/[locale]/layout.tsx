@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteConfig } from "@/config/site";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_HTML_LANG, isLocale } from "@/i18n/locales";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HOME_SEO, pageMetadata } from "@/lib/seo";
 import { organizationLd } from "@/lib/structured-data";
@@ -52,7 +53,10 @@ export default async function LocaleLayout({
   return (
     <html lang={LOCALE_HTML_LANG[locale]} className={manrope.variable}>
       <body className="font-sans antialiased">
-        <LocaleProvider locale={locale}>{children}</LocaleProvider>
+        <LocaleProvider locale={locale}>
+          {children}
+          <CookieConsent />
+        </LocaleProvider>
         <JsonLd data={organizationLd()} />
         {/* Metricas anonimas, sem cookies. Ative em Vercel -> Analytics / Speed Insights. */}
         <Analytics />

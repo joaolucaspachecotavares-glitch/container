@@ -11,9 +11,9 @@ import type { L10n } from "@/i18n/locales";
 const COPY = {
   eyebrow: { pt: "Depoimentos", es: "Testimonios", en: "Testimonials" },
   title: {
-    pt: "Quem já mora na Box Living",
-    es: "Quienes ya viven en Box Living",
-    en: "Who already lives at Box Living",
+    pt: "Quem já conhece a Box Living",
+    es: "Quienes ya conocen Box Living",
+    en: "People who already know Box Living",
   },
 } satisfies Record<string, L10n>;
 

@@ -7,7 +7,7 @@ import { formatBRL } from "@/lib/sales/present";
 
 /**
  * Textos de busca e de compartilhamento por idioma, e o canonical/hreflang de cada
- * página. Preços vêm de `SALE_PRICES`; nada de promessa de retorno ou renda.
+ * página. Preços vêm de `SALE_PRICES`; só fatos do produto, sem promessa de ganho.
  */
 
 export interface SeoText {
