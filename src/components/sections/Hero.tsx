@@ -34,12 +34,12 @@ const COPY = {
   },
   title: {
     pt: "Um studio pronto e mobiliado, a 700 m da Praia dos Ingleses.",
-    es: "Un monoambiente listo y amueblado, a 700 m de la Playa dos Ingleses.",
+    es: "Un monoambiente listo y amueblado, a 700 m de la Praia dos Ingleses.",
     en: "A ready, furnished studio, 700 m from Praia dos Ingleses.",
   },
   body: {
     pt: "Containers adaptados em studios de 20 m², vendidos mobiliados e equipados. Compre a unidade inteira ou uma cota e use o studio na sua parte do ano.",
-    es: "Contenedores adaptados en monoambientes de 20 m², vendidos amueblados y equipados. Compra la unidad entera o una fracción y usa el monoambiente en tu parte del año.",
+    es: "Contenedores convertidos en monoambientes de 20 m², vendidos amueblados y equipados. Compra la unidad entera o una fracción y usa el monoambiente en tu parte del año.",
     en: "Shipping containers turned into 20 m² studios, sold furnished and equipped. Buy the whole unit or a share and use the studio for your part of the year.",
   },
   explore: {

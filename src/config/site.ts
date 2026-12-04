@@ -82,7 +82,7 @@ export const siteConfig = {
         detail: { pt: "100 m", es: "100 m", en: "100 m away" },
       },
       {
-        label: { pt: "Praia dos Ingleses", es: "Playa dos Ingleses", en: "Praia dos Ingleses beach" },
+        label: { pt: "Praia dos Ingleses", es: "Praia dos Ingleses", en: "Praia dos Ingleses beach" },
         detail: { pt: "700 m", es: "700 m", en: "700 m away" },
       },
       {
