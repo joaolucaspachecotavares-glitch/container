@@ -3,6 +3,8 @@ import type { Locale } from "@/i18n/locales";
 import { unitOffer } from "./offer";
 import { formatBRL, type SaleOption } from "./present";
 
+// En español, "cuota" también es "parcela": la parte de la unidad se llama "fracción".
+
 const BLOCK = {
   frente: { pt: "bloco da frente", es: "bloque del frente", en: "front block" },
   lado: { pt: "bloco lateral", es: "bloque lateral", en: "side block" },
@@ -31,12 +33,12 @@ export function unitWhatsAppMessage(unit: InventoryUnit, option: SaleOption, loc
   if (option === "share") {
     const remaining = {
       pt: left === 1 ? "Vi que resta 1 cota." : `Vi que restam ${left} cotas.`,
-      es: left === 1 ? "Vi que queda 1 cuota." : `Vi que quedan ${left} cuotas.`,
+      es: left === 1 ? "Vi que queda 1 fracción." : `Vi que quedan ${left} fracciones.`,
       en: left === 1 ? "I saw there is 1 share left." : `I saw there are ${left} shares left.`,
     }[locale];
     return {
       pt: `Olá! Tenho interesse em comprar 1 cota da unidade ${where} da Box Living, por ${share}. ${remaining}`,
-      es: `¡Hola! Me interesa comprar 1 cuota de la unidad ${where} de Box Living, por ${share}. ${remaining}`,
+      es: `¡Hola! Me interesa comprar 1 fracción de la unidad ${where} de Box Living, por ${share}. ${remaining}`,
       en: `Hi! I'm interested in buying 1 share of unit ${where} at Box Living, for ${share}. ${remaining}`,
     }[locale];
   }

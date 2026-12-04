@@ -7,7 +7,7 @@ export type SaleOption = "whole" | "share" | "waitlist";
 
 export const OFFER_STATUS_LABEL: Record<OfferStatus, L10n> = {
   available: { pt: "Disponível", es: "Disponible", en: "Available" },
-  partial: { pt: "Cotas disponíveis", es: "Cuotas disponibles", en: "Shares available" },
+  partial: { pt: "Cotas disponíveis", es: "Fracciones disponibles", en: "Shares available" },
   reserved: { pt: "Reservada", es: "Reservada", en: "Reserved" },
   sold: { pt: "Vendida", es: "Vendida", en: "Sold" },
 };
@@ -15,6 +15,16 @@ export const OFFER_STATUS_LABEL: Record<OfferStatus, L10n> = {
 /** Reais com o separador de milhar do idioma: "R$ 120.000" (pt/es), "R$ 120,000" (en). */
 export function formatBRL(value: number, locale: Locale): string {
   return `R$ ${Math.round(value).toLocaleString(locale === "en" ? "en-US" : "pt-BR")}`;
+}
+
+/** Contagem por estado só das unidades que estão no mapa (e têm linha no inventário). */
+export function legendCounts(mapCodes: readonly string[], units: readonly InventoryUnit[]): Record<OfferStatus, number> {
+  const counts: Record<OfferStatus, number> = { available: 0, partial: 0, reserved: 0, sold: 0 };
+  for (const code of mapCodes) {
+    const unit = units.find((u) => u.code === code);
+    if (unit) counts[unitOffer(unit.sale).status] += 1;
+  }
+  return counts;
 }
 
 /** Botões de compra conforme a regra do spec (seção 5). */
@@ -34,11 +44,11 @@ export function priceLine(unit: InventoryUnit, locale: Locale): string {
   const total = unit.sale.sharesTotal;
   switch (offer.status) {
     case "available":
-      return { pt: `${whole} ou cotas de ${share}`, es: `${whole} o cuotas de ${share}`, en: `${whole} or shares of ${share}` }[locale];
+      return { pt: `${whole} ou cotas de ${share}`, es: `${whole} o fracciones de ${share}`, en: `${whole} or shares of ${share}` }[locale];
     case "partial":
       return {
         pt: `${offer.sharesFree} de ${total} cotas livres · ${share}`,
-        es: `${offer.sharesFree} de ${total} cuotas libres · ${share}`,
+        es: `${offer.sharesFree} de ${total} fracciones libres · ${share}`,
         en: `${offer.sharesFree} of ${total} shares free · ${share}`,
       }[locale];
     default:

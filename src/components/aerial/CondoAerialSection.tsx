@@ -12,7 +12,7 @@ import type { L10n } from "@/i18n/locales";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { unitOffer, type OfferStatus } from "@/lib/sales/offer";
-import { OFFER_STATUS_LABEL, priceLine } from "@/lib/sales/present";
+import { OFFER_STATUS_LABEL, legendCounts, priceLine } from "@/lib/sales/present";
 import { BarbecueIllustration } from "./BarbecueIllustration";
 import { CondoScene, STATUS_COLOR, type SceneUnit } from "./CondoScene";
 import { UnitPanel } from "./UnitPanel";
@@ -97,13 +97,7 @@ const COPY = {
   frontBlock: { pt: "Bloco da frente", es: "Bloque del frente", en: "Front block" },
   sideBlock: { pt: "Bloco lateral", es: "Bloque lateral", en: "Side block" },
   soon: { pt: "Em breve", es: "Próximamente", en: "Coming soon" },
-  plan: { pt: "Planta", es: "Planta", en: "Floor plan" },
-  video: { pt: "Vídeo", es: "Video", en: "Video" },
-  videoSoon: { pt: "Vídeo em breve", es: "Video próximamente", en: "Video coming soon" },
-  details: { pt: "Ver detalhes do studio", es: "Ver detalles del studio", en: "See studio details" },
   close: { pt: "Fechar", es: "Cerrar", en: "Close" },
-  area: { pt: "Área", es: "Área", en: "Area" },
-  price: { pt: "Aluguel", es: "Alquiler", en: "Rent" },
   zoomIn: { pt: "Aproximar", es: "Acercar", en: "Zoom in" },
   zoomOut: { pt: "Afastar", es: "Alejar", en: "Zoom out" },
   reset: { pt: "Centralizar", es: "Centrar", en: "Reset view" },
@@ -138,6 +132,8 @@ const UNITS: ResolvedUnit[] = condoUnits.map((unit) => ({
   studio: unit.studioId ? getStudio(unit.studioId) : undefined,
   face: unitFace(unit),
 }));
+
+const MAP_CODES = UNITS.map((unit) => unit.id);
 
 /** Posicao de um ponto do mapa na tela, em % da area do mapa (para o cartao do hover). */
 function screenPercent([cx, cy]: Pt, view: View): { left: number; top: number } {
@@ -176,8 +172,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
   const selectedSale = selected ? saleOf(selected.id) : undefined;
   const hoveredSale = hovered ? saleOf(hovered.id) : undefined;
 
-  const statusCount = (status: OfferStatus) =>
-    inventory.units.filter((u) => unitOffer(u.sale).status === status).length;
+  const counts = legendCounts(MAP_CODES, inventory.units);
 
   const sceneUnits: SceneUnit[] = UNITS.map((unit) => {
     const sale = saleOf(unit.id);
@@ -189,7 +184,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
       clickable: unit.studio !== undefined && sale !== undefined,
       status,
       dimmed: onlyAvailable && !open,
-      label: sale ? `${describe(unit)}, ${priceLine(sale, locale)}` : describe(unit),
+      label: sale ? `${describe(unit)}, ${priceLine(sale, locale)}` : `${t(COPY.unit)} ${unit.id} · ${t(COPY.soon)}`,
     };
   });
 
@@ -283,6 +278,8 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
   const closePanel = () => {
     const wasOpen = selectedId !== null;
     setSelectedId(null);
+    // No toque, o navegador nao manda mouseleave: sem isto o cartao ficaria preso no mapa.
+    setHoveredId(null);
     setView(INITIAL_VIEW);
     // No celular, volta para o mapa depois de fechar o painel.
     if (wasOpen && window.matchMedia("(max-width: 1023px)").matches) {
@@ -324,7 +321,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
                 <svg
                   viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
                   className="h-full w-full"
-                  role="img"
+                  role="group"
                   aria-label={t(COPY.mapLabel)}
                 >
                   <defs>
@@ -387,7 +384,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
                 {LEGEND_ORDER.map((status) => (
                   <li key={status} className="flex items-center gap-1.5">
                     <span className="h-3 w-3 rounded-sm" style={{ background: STATUS_COLOR[status].swatch }} aria-hidden="true" />
-                    {`${t(OFFER_STATUS_LABEL[status])} (${statusCount(status)})`}
+                    {`${t(OFFER_STATUS_LABEL[status])} (${counts[status]})`}
                   </li>
                 ))}
               </ul>
@@ -463,7 +460,7 @@ function HoverCard({ at, title, subtitle, status, statusLabel, price }: HoverCar
   const below = at.top < 30;
   return (
     <div
-      role="status"
+      aria-hidden="true"
       className="pointer-events-none absolute z-10 w-56 rounded-xl bg-[#0e130e]/95 px-3 py-2.5 text-cream shadow-soft-lg"
       style={{
         left: `${left}%`,

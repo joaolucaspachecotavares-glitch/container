@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { staticInventory, type InventoryUnit } from "@/data/inventory";
 import { unitOffer, type SaleState } from "./offer";
-import { feeLine, formatBRL, priceLine, purchaseOptions } from "./present";
+import { feeLine, formatBRL, legendCounts, priceLine, purchaseOptions } from "./present";
 
 const base = staticInventory("ingleses").units.find((u) => u.code === "205") as InventoryUnit;
 const unit = (sale: Partial<SaleState>): InventoryUnit => ({ ...base, sale: { ...base.sale, ...sale } });
@@ -37,7 +37,7 @@ describe("purchaseOptions", () => {
 describe("priceLine", () => {
   it("shows both prices on a free unit", () => {
     expect(priceLine(unit({}), "pt")).toBe("R$ 120.000 ou cotas de R$ 40.000");
-    expect(priceLine(unit({}), "es")).toBe("R$ 120.000 o cuotas de R$ 40.000");
+    expect(priceLine(unit({}), "es")).toBe("R$ 120.000 o fracciones de R$ 40.000");
     expect(priceLine(unit({}), "en")).toBe("R$ 120,000 or shares of R$ 40,000");
   });
   it("shows the free shares on a partial unit", () => {
@@ -57,5 +57,19 @@ describe("feeLine", () => {
   });
   it("shows only the unit fee when no share is on sale", () => {
     expect(feeLine(unit({ soldWhole: true }), "es")).toBe("R$ 400/mes por unidad");
+  });
+});
+
+describe("legendCounts", () => {
+  it("counts only the units that are on the map", () => {
+    const units = staticInventory("ingleses").units.map((u) =>
+      u.code === "104" ? { ...u, sale: { ...u.sale, soldWhole: true } } : u,
+    );
+    const extra = { ...units[0], code: "999" };
+    expect(legendCounts(["101", "104", "205"], [...units, extra])).toEqual({ available: 2, partial: 0, reserved: 0, sold: 1 });
+  });
+
+  it("does not count a map unit that has no inventory row", () => {
+    expect(legendCounts(["101", "777"], staticInventory("ingleses").units)).toEqual({ available: 1, partial: 0, reserved: 0, sold: 0 });
   });
 });

@@ -23,11 +23,11 @@ const COPY = {
   frontBlock: { pt: "Bloco da frente", es: "Bloque del frente", en: "Front block" },
   sideBlock: { pt: "Bloco lateral", es: "Bloque lateral", en: "Side block" },
   product: { pt: "Studio 20 m²", es: "Studio 20 m²", en: "20 m² Studio" },
-  shares: { pt: "Cotas", es: "Cuotas", en: "Shares" },
+  shares: { pt: "Cotas", es: "Fracciones", en: "Shares" },
   freeOf: { pt: "livres", es: "libres", en: "free" },
   whole: { pt: "Unidade inteira", es: "Unidad entera", en: "Whole unit" },
-  wholeTerms: { pt: "em até 3x", es: "hasta en 3 cuotas", en: "in up to 3 instalments" },
-  share: { pt: "Cota (1 de {n})", es: "Cuota (1 de {n})", en: "Share (1 of {n})" },
+  wholeTerms: { pt: "em até 3x", es: "hasta en 3 pagos", en: "in up to 3 instalments" },
+  share: { pt: "Cota (1 de {n})", es: "Fracción (1 de {n})", en: "Share (1 of {n})" },
   shareTerms: { pt: "à vista", es: "al contado", en: "paid upfront" },
   fee: { pt: "Taxa de administração", es: "Tasa de administración", en: "Management fee" },
   plan: { pt: "Planta", es: "Planta", en: "Floor plan" },
@@ -42,7 +42,7 @@ const COPY = {
   },
   slot: {
     pt: "Cotas: {list}",
-    es: "Cuotas: {list}",
+    es: "Fracciones: {list}",
     en: "Shares: {list}",
   },
 } satisfies Record<string, L10n>;
@@ -61,7 +61,7 @@ const SLOT_CLASS: Record<ShareSlot, string> = {
 
 const BUTTON_LABEL: Record<SaleOption, L10n> = {
   whole: { pt: "Comprar inteira", es: "Comprar entera", en: "Buy the whole unit" },
-  share: { pt: "Comprar cota", es: "Comprar cuota", en: "Buy a share" },
+  share: { pt: "Comprar cota", es: "Comprar fracción", en: "Buy a share" },
   waitlist: { pt: "Entrar na lista de espera", es: "Entrar en la lista de espera", en: "Join the waiting list" },
 };
 

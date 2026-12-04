@@ -25,8 +25,14 @@ describe("unitWhatsAppMessage", () => {
   it("uses the singular when one share is left", () => {
     const u = pick("205", { sharesSold: 3 });
     expect(unitWhatsAppMessage(u, "share", "pt")).toMatch(/Vi que resta 1 cota\.$/);
-    expect(unitWhatsAppMessage(u, "share", "es")).toMatch(/Vi que queda 1 cuota\.$/);
+    expect(unitWhatsAppMessage(u, "share", "es")).toMatch(/Vi que queda 1 fracción\.$/);
     expect(unitWhatsAppMessage(u, "share", "en")).toMatch(/I saw there is 1 share left\.$/);
+  });
+
+  it("never calls a share 'cuota' in Spanish (it also means instalment)", () => {
+    expect(unitWhatsAppMessage(pick("205"), "share", "es")).toBe(
+      "¡Hola! Me interesa comprar 1 fracción de la unidad 205 (bloque lateral, planta alta) de Box Living, por R$ 40.000. Vi que quedan 4 fracciones.",
+    );
   });
 
   it("writes Spanish and English versions", () => {

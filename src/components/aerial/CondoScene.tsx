@@ -992,7 +992,10 @@ interface CondoSceneProps {
 export function CondoScene({ units, bbqLabel, hoveredId, selectedId, onSelect, onHover }: CondoSceneProps) {
   return (
     <>
-      <StaticScene />
+      {/* Desenho decorativo: fora da arvore de acessibilidade; so os botoes contam. */}
+      <g aria-hidden="true">
+        <StaticScene />
+      </g>
       <AreaPin
         id={BBQ_ID}
         at={project(...BBQ_PIN)}
