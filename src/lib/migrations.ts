@@ -138,4 +138,12 @@ export const MIGRATIONS: Migration[] = [
       ON CONFLICT (block_id, code) DO NOTHING`,
     ],
   },
+  {
+    id: "005_leads_unit_option",
+    statements: [
+      // "option" e palavra do SQL: a coluna se chama sale_option.
+      "ALTER TABLE leads ADD COLUMN IF NOT EXISTS unit_code TEXT",
+      "ALTER TABLE leads ADD COLUMN IF NOT EXISTS sale_option TEXT",
+    ],
+  },
 ];

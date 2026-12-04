@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasErrors, normalizeLead, validateLead } from "./lead";
+import { hasErrors, normalizeLead, parseLeadContext, validateLead } from "./lead";
 
 const valid = {
   name: "Maria Silva",
@@ -96,5 +96,22 @@ describe("normalizeLead", () => {
       email: null,
       consent: true,
     });
+  });
+});
+
+describe("parseLeadContext", () => {
+  it("keeps a valid unit code and option", () => {
+    expect(parseLeadContext({ unitCode: "205", option: "share" })).toEqual({ unitCode: "205", saleOption: "share" });
+    expect(parseLeadContext({ unitCode: "104", option: "waitlist" })).toEqual({ unitCode: "104", saleOption: "waitlist" });
+  });
+
+  it("drops anything that is not a 3-digit code or a known option", () => {
+    expect(parseLeadContext({ unitCode: "205'; DROP TABLE leads;--", option: "inteiro" })).toEqual({ unitCode: null, saleOption: null });
+    expect(parseLeadContext({ unitCode: 205, option: ["share"] })).toEqual({ unitCode: null, saleOption: null });
+    expect(parseLeadContext({ unitCode: "x".repeat(500) })).toEqual({ unitCode: null, saleOption: null });
+  });
+
+  it("is empty for a lead without a unit (general form)", () => {
+    expect(parseLeadContext({})).toEqual({ unitCode: null, saleOption: null });
   });
 });

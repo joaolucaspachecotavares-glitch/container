@@ -51,7 +51,7 @@ export default async function AdminLeadsPage() {
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
-                {["Data", "Nome", "Celular", "E-mail", "Consent.", "Origem"].map((h) => (
+                {["Data", "Nome", "Celular", "E-mail", "Unidade", "Opção", "Consent.", "Origem"].map((h) => (
                   <th key={h} className="whitespace-nowrap border-b-2 border-line px-3 py-2 text-left">
                     {h}
                   </th>
@@ -65,6 +65,8 @@ export default async function AdminLeadsPage() {
                   <td className={cell}>{lead.name}</td>
                   <td className={cell}>{lead.phone}</td>
                   <td className={cell}>{lead.email ?? "-"}</td>
+                  <td className={cell}>{lead.unit_code ?? "-"}</td>
+                  <td className={cell}>{optionLabel(lead.sale_option)}</td>
                   <td className={cell}>{lead.consent ? "sim" : "não"}</td>
                   <td className={cell}>{lead.source ?? "-"}</td>
                 </tr>
@@ -78,6 +80,16 @@ export default async function AdminLeadsPage() {
 }
 
 const cell = "whitespace-nowrap border-b border-line px-3 py-2";
+
+const OPTION_LABEL: Record<string, string> = {
+  whole: "Inteira",
+  share: "Cota",
+  waitlist: "Lista de espera",
+};
+
+function optionLabel(option: string | null): string {
+  return option ? (OPTION_LABEL[option] ?? option) : "-";
+}
 
 function Shell({ count, children }: { count: number | null; children: React.ReactNode }) {
   return (

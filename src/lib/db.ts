@@ -95,13 +95,15 @@ export async function insertLead(
     source: string;
     userAgent: string;
     ipHash: string | null;
+    unitCode?: string | null;
+    saleOption?: string | null;
   },
 ): Promise<void> {
   if (!canWrite(sql)) throw new Error("Banco remoto fora da producao: so leitura.");
   await ensureSchema(sql);
   await sql`
-    INSERT INTO leads (name, phone, email, consent, source, user_agent, ip_hash)
-    VALUES (${lead.name}, ${lead.phone}, ${lead.email}, ${lead.consent}, ${lead.source}, ${lead.userAgent}, ${lead.ipHash})
+    INSERT INTO leads (name, phone, email, consent, source, user_agent, ip_hash, unit_code, sale_option)
+    VALUES (${lead.name}, ${lead.phone}, ${lead.email}, ${lead.consent}, ${lead.source}, ${lead.userAgent}, ${lead.ipHash}, ${lead.unitCode ?? null}, ${lead.saleOption ?? null})
   `;
 }
 
@@ -121,7 +123,7 @@ export async function countRecentLeads(sql: Sql, ipHash: string, minutes: number
 export async function listLeads(sql: Sql, limit?: number): Promise<LeadRow[]> {
   await ensureSchema(sql);
   const rows = await sql<LeadRow[]>`
-    SELECT id, name, phone, email, consent, source, user_agent, created_at
+    SELECT id, name, phone, email, consent, source, user_agent, unit_code, sale_option, created_at
     FROM leads
     ORDER BY created_at DESC
     ${limit ? sql`LIMIT ${limit}` : sql``}
@@ -137,5 +139,7 @@ export interface LeadRow {
   consent: boolean;
   source: string | null;
   user_agent: string | null;
+  unit_code: string | null;
+  sale_option: string | null;
   created_at: string;
 }

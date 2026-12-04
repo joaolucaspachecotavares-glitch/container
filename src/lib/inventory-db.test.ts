@@ -6,7 +6,7 @@
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { FREE_STATE } from "@/lib/sales/offer";
-import { ensureSchema, resetSchemaCache } from "./db";
+import { ensureSchema, insertLead, listLeads, resetSchemaCache } from "./db";
 import { isLocalDatabaseHost } from "./deployment";
 import { listInventory, updateUnitSale } from "./inventory-db";
 
@@ -74,6 +74,23 @@ describe.skipIf(!url)("inventory-db (Postgres)", () => {
     await expect(
       sql`UPDATE units SET sold_whole = TRUE, shares_sold = 1 WHERE code = '101'`,
     ).rejects.toThrow();
+  });
+
+  it("saves a lead with the unit and the option, and lists them", async () => {
+    await insertLead(sql, {
+      name: "Teste Integracao",
+      phone: "(48) 90000-0000",
+      email: null,
+      consent: true,
+      source: "painel-unidade",
+      userAgent: "vitest",
+      ipHash: null,
+      unitCode: "205",
+      saleOption: "share",
+    });
+    const [lead] = (await listLeads(sql, 50)).filter((l) => l.name === "Teste Integracao");
+    expect(lead).toMatchObject({ unit_code: "205", sale_option: "share", source: "painel-unidade" });
+    await sql`DELETE FROM leads WHERE name = 'Teste Integracao'`;
   });
 
   it("throws for a unit that does not exist", async () => {

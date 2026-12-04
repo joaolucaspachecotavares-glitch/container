@@ -22,6 +22,12 @@ describe("MIGRATIONS", () => {
     expect(ids).toContain("003_inventory");
     expect(ids).toContain("004_seed_ingleses");
   });
+
+  it("acrescenta unidade e opcao aos leads", () => {
+    const leads = MIGRATIONS.find((m) => m.id === "005_leads_unit_option");
+    expect(leads?.statements.join(" ")).toMatch(/unit_code/);
+    expect(leads?.statements.join(" ")).toMatch(/sale_option/);
+  });
 });
 
 describe("isIdempotent", () => {

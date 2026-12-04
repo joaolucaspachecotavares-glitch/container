@@ -91,3 +91,26 @@ export function normalizeLead(input: LeadInput) {
     consent: input.consent === true,
   };
 }
+
+export type LeadSaleOption = "whole" | "share" | "waitlist";
+
+const SALE_OPTIONS: readonly LeadSaleOption[] = ["whole", "share", "waitlist"];
+
+/**
+ * Unidade e opção do lead enviado pelo painel da unidade. Qualquer valor fora do
+ * formato vira null: nunca grava o texto cru que veio do navegador.
+ */
+export function parseLeadContext(body: Record<string, unknown>): {
+  unitCode: string | null;
+  saleOption: LeadSaleOption | null;
+} {
+  const code = body.unitCode;
+  const option = body.option;
+  return {
+    unitCode: typeof code === "string" && /^\d{3}$/.test(code) ? code : null,
+    saleOption:
+      typeof option === "string" && (SALE_OPTIONS as readonly string[]).includes(option)
+        ? (option as LeadSaleOption)
+        : null,
+  };
+}
