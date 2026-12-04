@@ -64,4 +64,10 @@ describe("routeLocale", () => {
       expect(routeLocale(path), path).toEqual({ action: "next" });
     }
   });
+
+  it("leaves the Vercel Analytics and Speed Insights beacons alone", () => {
+    for (const path of ["/_vercel/insights/view", "/_vercel/speed-insights/vitals"]) {
+      expect(routeLocale(path), path).toEqual({ action: "next" });
+    }
+  });
 });

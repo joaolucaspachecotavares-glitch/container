@@ -30,7 +30,7 @@ export function switchLocalePath(pathname: string, target: Locale): string {
 export type LocaleRoute = { action: "next" } | { action: "redirect" | "rewrite"; path: string };
 
 /** Áreas que não são páginas do site e nunca passam pela regra de idioma. */
-const OUTSIDE = ["/admin", "/api", "/og", "/_next"];
+const OUTSIDE = ["/admin", "/api", "/og", "/_next", "/_vercel"];
 
 /** O que o middleware faz com um caminho pedido pelo navegador. */
 export function routeLocale(pathname: string): LocaleRoute {

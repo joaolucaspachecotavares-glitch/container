@@ -10,8 +10,9 @@ import { parseBasicAuth, safeEqual } from "@/lib/auth";
  *    /pt/...), "/pt/..." redireciona (301) para o caminho sem prefixo, /es e /en passam.
  */
 export const config = {
-  // Fora: arquivos internos do Next, API, imagem social e qualquer arquivo com extensao.
-  matcher: ["/((?!_next/|api/|og/|.*\\..*).*)"],
+  // Fora: arquivos internos do Next, API, imagem social, metricas da Vercel
+  // (/_vercel/insights e /_vercel/speed-insights) e qualquer arquivo com extensao.
+  matcher: ["/((?!_next/|_vercel/|api/|og/|.*\\..*).*)"],
 };
 
 export function middleware(request: NextRequest) {
