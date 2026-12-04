@@ -133,7 +133,6 @@ export const siteConfig = {
 
   /**
    * Dados da empresa exibidos na politica de privacidade e nos termos de uso.
-   * PREENCHER com os dados oficiais e revisar os textos com um advogado.
    */
   legal: {
     companyName: "Place Holding", // Confirmar a razão social completa (ex.: com "Ltda"). Box Living é a marca.

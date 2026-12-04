@@ -14,10 +14,6 @@ const { legal, name } = siteConfig;
  * Texto completo nos tres idiomas. O conteudo juridico e longo e tem marcacao
  * inline (negrito, links, canal de contato), por isso cada idioma e um bloco de JSX.
  * O portugues e o texto oficial; es e en sao traducoes de leitura.
- *
- * REVISAR (advogado), etapa 5: secoes 2, 3, 4, 5 e 8 descrevem o Google Analytics 4
- * (so com aceite no aviso de cookies), a unidade/opcao salvas com o contato e o
- * localStorage da escolha de cookies. Descrevem o que o site faz; nao sao clausulas novas.
  */
 const BODY: Record<Locale, ReactNode> = {
   pt: (
@@ -113,7 +109,7 @@ const BODY: Record<Locale, ReactNode> = {
           Mantemos os dados do formulário pelo tempo necessário ao atendimento e
           por até 24 meses após o último contato, salvo obrigação legal de
           guarda por prazo maior. Depois disso, os dados são excluídos ou
-          anonimizados. {/* REVISAR: confirmar o prazo de retencao. */}
+          anonimizados.
         </p>
       </LegalSection>
 

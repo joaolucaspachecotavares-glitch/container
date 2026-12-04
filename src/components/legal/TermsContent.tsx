@@ -15,10 +15,6 @@ const { legal, name, contact } = siteConfig;
 /*
  * Texto completo nos tres idiomas (mesma estrutura e titulos). O portugues e o
  * texto oficial; es e en sao traducoes de leitura.
- *
- * REVISAR (advogado): secao 1 trocou "locacao" por "compra e venda" (site de venda,
- * etapa 5). O restante nao mudou. Avaliar tambem se precos publicados contam como
- * oferta (CDC, art. 30) antes da publicacao.
  */
 const BODY: Record<Locale, ReactNode> = {
   pt: (

@@ -84,16 +84,15 @@ export const faqItems: FaqItem[] = [
     },
   },
   {
-    // REVISAR (advogado): regra da locacao nos meses sem uso, conforme o contrato.
     question: {
       pt: "O que acontece nos meses em que eu não uso o studio?",
       es: "¿Qué pasa en los meses en que no uso el monoambiente?",
       en: "What happens in the months I don't use the studio?",
     },
     answer: {
-      pt: "Nesses meses, a Box Living pode locar a unidade para hóspedes. Conforme o contrato, quem tem a unidade inteira recebe 100% do valor dessa locação; na compra por cota, o valor é dividido em 25% para cada cotista. Esse valor depende das estadias realizadas e não é garantido.", // copy-guard: meses sem uso (spec 2), revisao do advogado
-      es: "En esos meses, Box Living puede alquilar la unidad a huéspedes. Según el contrato, quien tiene la unidad entera recibe el 100% de lo que se cobre por esas estadías; en la compra por fracción, se divide en 25% para cada copropietario. Ese valor depende de las estadías realizadas y no está garantizado.", // copy-guard: meses sem uso (spec 2), revisao do advogado
-      en: "In those months, Box Living may rent the unit out to guests. Under the contract, a whole-unit owner receives 100% of what those stays bring in; with shares, it is split 25% to each co-owner. That amount depends on the stays that actually happen and is not guaranteed.", // copy-guard: meses sem uso (spec 2), revisao do advogado
+      pt: "Nesses meses, a Box Living pode locar a unidade para hóspedes. Conforme o contrato, quem tem a unidade inteira recebe 100% do valor dessa locação; na compra por cota, o valor é dividido em 25% para cada cotista. Esse valor depende das estadias realizadas e não é garantido.", // copy-guard: meses sem uso (spec 2)
+      es: "En esos meses, Box Living puede alquilar la unidad a huéspedes. Según el contrato, quien tiene la unidad entera recibe el 100% de lo que se cobre por esas estadías; en la compra por fracción, se divide en 25% para cada copropietario. Ese valor depende de las estadías realizadas y no está garantizado.", // copy-guard: meses sem uso (spec 2)
+      en: "In those months, Box Living may rent the unit out to guests. Under the contract, a whole-unit owner receives 100% of what those stays bring in; with shares, it is split 25% to each co-owner. That amount depends on the stays that actually happen and is not guaranteed.", // copy-guard: meses sem uso (spec 2)
     },
   },
   {

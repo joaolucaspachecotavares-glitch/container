@@ -11,9 +11,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /*
- * REVISAR: texto-base. Precisa ser revisado por um advogado e ter os dados de
- * `siteConfig.legal` preenchidos antes de ser considerado oficial.
- *
  * O texto visivel fica em TermsContent (cliente), no idioma da URL.
  */
 export default function TermsPage() {
