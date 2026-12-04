@@ -1,0 +1,61 @@
+import type { InventoryUnit } from "@/data/inventory";
+import type { L10n, Locale } from "@/i18n/locales";
+import { adminFeePerOwner, unitOffer, type Offer, type OfferStatus } from "./offer";
+
+/** O que a pessoa pode pedir pelo WhatsApp numa unidade. */
+export type SaleOption = "whole" | "share" | "waitlist";
+
+export const OFFER_STATUS_LABEL: Record<OfferStatus, L10n> = {
+  available: { pt: "Disponível", es: "Disponible", en: "Available" },
+  partial: { pt: "Cotas disponíveis", es: "Cuotas disponibles", en: "Shares available" },
+  reserved: { pt: "Reservada", es: "Reservada", en: "Reserved" },
+  sold: { pt: "Vendida", es: "Vendida", en: "Sold" },
+};
+
+/** Reais com o separador de milhar do idioma: "R$ 120.000" (pt/es), "R$ 120,000" (en). */
+export function formatBRL(value: number, locale: Locale): string {
+  return `R$ ${Math.round(value).toLocaleString(locale === "en" ? "en-US" : "pt-BR")}`;
+}
+
+/** Botões de compra conforme a regra do spec (seção 5). */
+export function purchaseOptions(offer: Offer): SaleOption[] {
+  const options: SaleOption[] = [];
+  if (offer.canBuyWhole) options.push("whole");
+  if (offer.canBuyShare) options.push("share");
+  if (offer.waitlist) options.push("waitlist");
+  return options;
+}
+
+/** Linha de preço do cartão do mapa. */
+export function priceLine(unit: InventoryUnit, locale: Locale): string {
+  const offer = unitOffer(unit.sale);
+  const whole = formatBRL(unit.wholePrice, locale);
+  const share = formatBRL(unit.sharePrice, locale);
+  const total = unit.sale.sharesTotal;
+  switch (offer.status) {
+    case "available":
+      return { pt: `${whole} ou cotas de ${share}`, es: `${whole} o cuotas de ${share}`, en: `${whole} or shares of ${share}` }[locale];
+    case "partial":
+      return {
+        pt: `${offer.sharesFree} de ${total} cotas livres · ${share}`,
+        es: `${offer.sharesFree} de ${total} cuotas libres · ${share}`,
+        en: `${offer.sharesFree} of ${total} shares free · ${share}`,
+      }[locale];
+    default:
+      return OFFER_STATUS_LABEL[offer.status][locale];
+  }
+}
+
+/** Taxa de administração; com cotas à venda, mostra também a parte de cada cotista. */
+export function feeLine(unit: InventoryUnit, locale: Locale): string {
+  const total = unit.sale.sharesTotal;
+  const fee = formatBRL(unit.adminFeeMonth, locale);
+  const perUnit = { pt: `${fee}/mês por unidade`, es: `${fee}/mes por unidad`, en: `${fee}/month per unit` }[locale];
+  if (!unitOffer(unit.sale).canBuyShare) return perUnit;
+  const part = formatBRL(adminFeePerOwner(unit.adminFeeMonth, total), locale);
+  return {
+    pt: `${perUnit} · ${part}/mês por cotista, com ${total} cotistas`,
+    es: `${perUnit} · ${part}/mes por copropietario, con ${total} copropietarios`,
+    en: `${perUnit} · ${part}/month per shareholder, with ${total} shareholders`,
+  }[locale];
+}
