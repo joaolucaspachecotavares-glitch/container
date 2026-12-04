@@ -11,10 +11,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /*
- * REVISAR: texto-base elaborado a partir do funcionamento real do site.
- * Precisa ser revisado por um advogado e ter os dados de `siteConfig.legal`
- * preenchidos antes de ser considerado oficial.
- *
  * O texto visivel fica em PrivacyPolicyContent (cliente), no idioma da URL.
  */
 export default function PrivacyPolicyPage() {
