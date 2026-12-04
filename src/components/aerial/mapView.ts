@@ -56,3 +56,22 @@ export function twoFingerView(start: View, a0: Pt, b0: Pt, a1: Pt, b1: Pt): View
   const qy = (m0[1] - start.y) / start.k;
   return clampView({ k, x: m1[0] - qx * k, y: m1[1] - qy * k });
 }
+
+/**
+ * Zoom de um evento de roda com Ctrl/⌘, proporcional ao deslocamento: a pinça do
+ * trackpad manda muitos eventos pequenos (zoom suave), a roda do mouse manda
+ * "dentes" grandes (~1/5 por dente). `deltaMode` 1 = linhas.
+ */
+export function wheelZoomFactor(deltaY: number, deltaMode: number): number {
+  const factor = Math.exp(-deltaY * (deltaMode === 1 ? 0.05 : 0.002));
+  return Math.min(1.25, Math.max(0.8, factor));
+}
+
+type FocusTarget = { tagName?: string; closest?: (_selector: string) => unknown } | null;
+
+/** Esc fecha o painel, menos com o foco num campo ou no formulário de lead (perderia o que foi digitado). */
+export function escapeClosesPanel(target: FocusTarget): boolean {
+  if (!target) return true;
+  if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT") return false;
+  return !target.closest?.("form");
+}

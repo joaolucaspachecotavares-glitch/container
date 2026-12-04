@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasErrors, normalizeLead, parseLeadContext, validateLead } from "./lead";
+import { hasErrors, normalizeLead, honeypotTriggered, parseLeadContext, validateLead } from "./lead";
 
 const valid = {
   name: "Maria Silva",
@@ -113,5 +113,17 @@ describe("parseLeadContext", () => {
 
   it("is empty for a lead without a unit (general form)", () => {
     expect(parseLeadContext({})).toEqual({ unitCode: null, saleOption: null });
+  });
+});
+
+describe("honeypotTriggered", () => {
+  it("flags a bot that filled the hidden field", () => {
+    expect(honeypotTriggered({ hp_url: "http://spam.example" })).toBe(true);
+  });
+
+  it("never drops a real lead: blank field, or a 'company' that autofill may fill", () => {
+    expect(honeypotTriggered({})).toBe(false);
+    expect(honeypotTriggered({ hp_url: "   " })).toBe(false);
+    expect(honeypotTriggered({ company: "Minha Empresa Ltda" })).toBe(false);
   });
 });

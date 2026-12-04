@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { countRecentLeads, getDb, insertLead } from "@/lib/db";
 import { isReadOnlyDeployment } from "@/lib/deployment";
-import { validateLead, hasErrors, normalizeLead, parseLeadContext } from "@/lib/lead";
+import { validateLead, hasErrors, honeypotTriggered, normalizeLead, parseLeadContext } from "@/lib/lead";
 import { log } from "@/lib/log";
 import { LEAD_RATE_LIMIT, clientIp, hashIp, isOverLeadLimit } from "@/lib/rate-limit";
 
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   }
 
   // Honeypot: campo que humanos nunca preenchem.
-  if (typeof body.company === "string" && body.company.trim() !== "") {
+  if (honeypotTriggered(body)) {
     log.warn("lead.honeypot_triggered");
     return NextResponse.json({ ok: true }, { status: 201 });
   }

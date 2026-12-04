@@ -23,8 +23,10 @@ import {
   FOCUS_K,
   INITIAL_VIEW,
   clampView,
+  escapeClosesPanel,
   twoFingerView,
   wheelIntent,
+  wheelZoomFactor,
   zoomAt,
   type View,
 } from "./mapView";
@@ -146,6 +148,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
   const pinchRef = useRef<{ view: View; a: Pt; b: Pt } | null>(null);
   const [dragging, setDragging] = useState(false);
   const [pinching, setPinching] = useState(false);
+  const [wheeling, setWheeling] = useState(false);
   const [exploring, setExploring] = useState(false);
   const [wheelHint, setWheelHint] = useState(false);
   const [isMac, setIsMac] = useState(false);
@@ -188,7 +191,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
   useEffect(() => {
     if (!selectedId) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && escapeClosesPanel(event.target as HTMLElement | null)) {
         setSelectedId(null);
         setView(INITIAL_VIEW);
       }
@@ -211,6 +214,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
     const el = mapRef.current;
     if (!el) return;
     let hintTimer: number | undefined;
+    let wheelTimer: number | undefined;
     const onWheel = (event: WheelEvent) => {
       if (wheelIntent(event) === "scroll") {
         setWheelHint(true);
@@ -223,13 +227,18 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
       const rect = el.getBoundingClientRect();
       const px = ((event.clientX - rect.left) / rect.width) * VIEW_W;
       const py = ((event.clientY - rect.top) / rect.height) * VIEW_H;
-      const factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
+      const factor = wheelZoomFactor(event.deltaY, event.deltaMode);
+      // Sem a transicao de 600 ms enquanto a roda/pinca manda eventos seguidos.
+      setWheeling(true);
+      window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => setWheeling(false), 200);
       setView((v) => zoomAt(v, factor, px, py));
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       el.removeEventListener("wheel", onWheel);
       window.clearTimeout(hintTimer);
+      window.clearTimeout(wheelTimer);
     };
   }, []);
 
@@ -402,7 +411,7 @@ export function CondoAerialSection({ inventory }: { inventory: Inventory }) {
                     style={{
                       transform: `translate(${view.x}px, ${view.y}px) scale(${view.k})`,
                       transformOrigin: "0 0",
-                      transition: dragging || pinching ? "none" : "transform 600ms ease-out",
+                      transition: dragging || pinching || wheeling ? "none" : "transform 600ms ease-out",
                     }}
                   >
                     <CondoScene

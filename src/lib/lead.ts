@@ -114,3 +114,11 @@ export function parseLeadContext(body: Record<string, unknown>): {
         : null,
   };
 }
+
+/**
+ * Campo-isca (invisível) preenchido = robô. O nome `hp_url` não é reconhecido pelo
+ * preenchimento automático do navegador; "company" era, e derrubaria leads reais.
+ */
+export function honeypotTriggered(body: Record<string, unknown>): boolean {
+  return typeof body.hp_url === "string" && body.hp_url.trim() !== "";
+}

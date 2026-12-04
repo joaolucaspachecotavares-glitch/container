@@ -9,6 +9,7 @@ import { FREE_STATE } from "@/lib/sales/offer";
 import { ensureSchema, insertLead, listLeads, resetSchemaCache } from "./db";
 import { isLocalDatabaseHost } from "./deployment";
 import { listInventory, updateUnitSale } from "./inventory-db";
+import { MIGRATIONS } from "./migrations";
 
 const rawUrl = process.env.TEST_DATABASE_URL;
 const url = rawUrl && isLocalDatabaseHost(new URL(rawUrl).hostname) ? rawUrl : undefined;
@@ -91,6 +92,23 @@ describe.skipIf(!url)("inventory-db (Postgres)", () => {
     const [lead] = (await listLeads(sql, 50)).filter((l) => l.name === "Teste Integracao");
     expect(lead).toMatchObject({ unit_code: "205", sale_option: "share", source: "painel-unidade" });
     await sql`DELETE FROM leads WHERE name = 'Teste Integracao'`;
+  });
+
+  it("lists leads from a database that has not run migration 005 yet (read-only preview)", async () => {
+    // So a migration 001: como a producao antes do merge, vista por uma previa que nao migra.
+    await sql.unsafe("DROP SCHEMA IF EXISTS legacy_leads CASCADE; CREATE SCHEMA legacy_leads");
+    const legacy = postgres(url ?? "", { max: 1, prepare: false, onnotice: () => {}, connection: { search_path: "legacy_leads" } });
+    try {
+      await legacy.unsafe(MIGRATIONS.find((m) => m.id === "001_create_leads")!.statements.join(";"));
+      await legacy`INSERT INTO leads (name, phone, consent) VALUES ('Antigo', '(48) 90000-0001', true)`;
+      const leads = await listLeads(legacy);
+      expect(leads).toHaveLength(1);
+      expect(leads[0]).toMatchObject({ name: "Antigo" });
+      expect(leads[0].unit_code ?? null).toBeNull();
+    } finally {
+      await legacy.end();
+      await sql.unsafe("DROP SCHEMA legacy_leads CASCADE");
+    }
   });
 
   it("throws for a unit that does not exist", async () => {

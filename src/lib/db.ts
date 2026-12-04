@@ -119,11 +119,15 @@ export async function countRecentLeads(sql: Sql, ipHash: string, minutes: number
   return row?.count ?? 0;
 }
 
-/** Leads mais recentes primeiro. Sem `limit`, retorna todos. */
+/**
+ * Leads mais recentes primeiro. Sem `limit`, retorna todos.
+ * `*` e nao a lista de colunas: numa previa (so leitura) o banco ainda nao tem as
+ * colunas das migrations novas, e a lista quebraria a aba Leads e o CSV.
+ */
 export async function listLeads(sql: Sql, limit?: number): Promise<LeadRow[]> {
   await ensureSchema(sql);
   const rows = await sql<LeadRow[]>`
-    SELECT id, name, phone, email, consent, source, user_agent, unit_code, sale_option, created_at
+    SELECT *
     FROM leads
     ORDER BY created_at DESC
     ${limit ? sql`LIMIT ${limit}` : sql``}
@@ -139,7 +143,8 @@ export interface LeadRow {
   consent: boolean;
   source: string | null;
   user_agent: string | null;
-  unit_code: string | null;
-  sale_option: string | null;
+  /** Ausente num banco que ainda nao rodou a migration 005. */
+  unit_code?: string | null;
+  sale_option?: string | null;
   created_at: string;
 }

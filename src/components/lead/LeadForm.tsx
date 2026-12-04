@@ -18,7 +18,7 @@ const COPY = {
   interest: { pt: "Tenho interesse em", es: "Me interesa", en: "I'm interested in" },
   whole: { pt: "Unidade inteira", es: "Unidad entera", en: "The whole unit" },
   share: { pt: "Uma cota", es: "Una fracción", en: "A share" },
-  company: { pt: "Empresa", es: "Empresa", en: "Company" },
+  honeypot: { pt: "Deixe em branco", es: "Déjalo en blanco", en: "Leave blank" },
   name: { pt: "Nome", es: "Nombre", en: "Name" },
   phone: { pt: "Celular / WhatsApp", es: "Celular / WhatsApp", en: "Mobile / WhatsApp" },
   email: { pt: "E-mail", es: "Correo electrónico", en: "Email" },
@@ -102,7 +102,7 @@ export function LeadForm({ unitCode, options }: LeadFormProps) {
   const [errors, setErrors] = useState<LeadErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [option, setOption] = useState<SaleOption>(options[0]);
-  const [values, setValues] = useState({ name: "", phone: "", email: "", consent: false, company: "" });
+  const [values, setValues] = useState({ name: "", phone: "", email: "", consent: false, hp_url: "" });
   const choosable = options.filter((o): o is "whole" | "share" => o === "whole" || o === "share");
 
   function update<K extends keyof typeof values>(key: K, value: (typeof values)[K]) {
@@ -164,15 +164,15 @@ export function LeadForm({ unitCode, options }: LeadFormProps) {
         aria-hidden="true"
         style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}
       >
-        <label htmlFor={`${id}-company`}>{t(COPY.company)}</label>
+        <label htmlFor={`${id}-hp`}>{t(COPY.honeypot)}</label>
         <input
-          id={`${id}-company`}
+          id={`${id}-hp`}
           type="text"
-          name="company"
+          name="hp_url"
           tabIndex={-1}
           autoComplete="off"
-          value={values.company}
-          onChange={(e) => update("company", e.target.value)}
+          value={values.hp_url}
+          onChange={(e) => update("hp_url", e.target.value)}
         />
       </div>
 

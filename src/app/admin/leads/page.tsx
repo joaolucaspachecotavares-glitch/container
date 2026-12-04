@@ -87,7 +87,7 @@ const OPTION_LABEL: Record<string, string> = {
   waitlist: "Lista de espera",
 };
 
-function optionLabel(option: string | null): string {
+function optionLabel(option: string | null | undefined): string {
   return option ? (OPTION_LABEL[option] ?? option) : "-";
 }
 
