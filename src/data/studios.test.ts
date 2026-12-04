@@ -9,6 +9,7 @@ import {
   getStudio,
   studios,
 } from "./studios";
+import { condoUnits } from "./aerial-map";
 
 const publicFile = (src: string) => join(process.cwd(), "public", src);
 
@@ -73,4 +74,16 @@ describe("aluguel e condominio", () => {
       );
     },
   );
+});
+
+describe("um produto so: Studio 20 m²", () => {
+  it("tem um studio, em /studios/studio-20m2", () => {
+    expect(studios.map((s) => s.id)).toEqual(["studio-20m2"]);
+    expect(studios[0].name).toEqual({ pt: "Studio 20 m²", es: "Studio 20 m²", en: "20 m² Studio" });
+  });
+
+  it("todas as unidades do mapa abrem esse studio", () => {
+    expect(condoUnits).toHaveLength(16);
+    condoUnits.forEach((unit) => expect(unit.studioId, unit.id).toBe("studio-20m2"));
+  });
 });

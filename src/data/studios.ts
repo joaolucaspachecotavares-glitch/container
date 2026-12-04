@@ -222,8 +222,8 @@ const STUDIO_AREA: L10n = { pt: "20 m²", es: "20 m²", en: "20 m²" };
 
 export const studios: Studio[] = [
   {
-    id: "studio-compacto",
-    name: { pt: "Studio Compacto", es: "Studio Compacto", en: "Compact Studio" },
+    id: "studio-20m2",
+    name: { pt: "Studio 20 m²", es: "Studio 20 m²", en: "20 m² Studio" },
     area: STUDIO_AREA,
     capacity: { pt: "1 pessoa", es: "1 persona", en: "1 person" },
     includes: [
@@ -327,111 +327,6 @@ export const studios: Studio[] = [
     },
   },
 
-  {
-    id: "studio-duo",
-    name: { pt: "Studio Duo", es: "Studio Duo", en: "Studio Duo" },
-    area: STUDIO_AREA,
-    capacity: { pt: "Até 2 pessoas", es: "Hasta 2 personas", en: "Up to 2 people" },
-    includes: [
-      {
-        pt: "Layout para casal ou colegas de moradia",
-        es: "Distribución para pareja o compañeros de casa",
-        en: "Layout for a couple or roommates",
-      },
-      {
-        pt: "Cama de casal e roupeiro",
-        es: "Cama de matrimonio y ropero",
-        en: "Double bed and wardrobe",
-      },
-      {
-        pt: "Cozinha completa com indução e airfryer",
-        es: "Cocina completa con inducción y airfryer",
-        en: "Full kitchen with induction and air fryer",
-      },
-      {
-        pt: "Ar-condicionado e área externa compartilhada",
-        es: "Aire acondicionado y área exterior compartida",
-        en: "Air conditioning and shared outdoor area",
-      },
-    ],
-    status: "disponivel",
-    price: 2000,
-    condoFee: CONDO_FEE,
-    image: "/images/studios/studio-duo.webp",
-    imageAlt: {
-      pt: "Studio Duo da Box Living com cama, cozinha integrada, banheiro e acesso à área externa.",
-      es: "Studio Duo de Box Living con cama, cocina integrada, baño y acceso al área exterior.",
-      en: "Box Living Studio Duo with bed, open kitchen, bathroom and access to the outdoor area.",
-    },
-
-    // REVISAR: textos de rascunho.
-    description: [
-      {
-        pt: "O Studio Duo foi desenhado para dividir o espaço sem abrir mão do conforto: cama de casal, roupeiro e uma cozinha completa para a rotina a dois.",
-        es: "El Studio Duo fue diseñado para compartir el espacio sin renunciar a la comodidad: cama de matrimonio, ropero y una cocina completa para la rutina de dos.",
-        en: "The Studio Duo is designed to share space without giving up comfort: a double bed, a wardrobe and a full kitchen for life as a pair.",
-      },
-      {
-        pt: "Uma boa escolha para casais ou colegas de moradia que querem uma casa pronta, com fogão de indução, airfryer e acesso à área externa compartilhada para os momentos ao ar livre.",
-        es: "Una buena opción para parejas o compañeros de casa que quieren un hogar listo para vivir, con placa de inducción, airfryer y acceso al área exterior compartida para los momentos al aire libre.",
-        en: "A good choice for couples or roommates who want a home ready to move into, with an induction cooktop, air fryer and access to the shared outdoor area for time outside.",
-      },
-    ],
-    gallery: [
-      {
-        src: "/images/studios/studio-duo.webp",
-        alt: {
-          pt: "Visão geral do Studio Duo com cama, cozinha integrada e acesso à varanda.",
-          es: "Vista general del Studio Duo con cama, cocina integrada y acceso a la terraza.",
-          en: "Overview of the Studio Duo with bed, open kitchen and access to the balcony.",
-        },
-        caption: {
-          pt: "Visão geral do studio.",
-          es: "Vista general del studio.",
-          en: "Studio overview.",
-        },
-      },
-      {
-        src: "/images/studios/studio-duo/foto-02.webp",
-        alt: {
-          pt: "Área de dormir do Studio Duo com cama, TV, luminária de cabeceira e porta de vidro para a varanda com vista para o jardim.",
-          es: "Zona de dormir del Studio Duo con cama, TV, lámpara de cabecera y puerta de vidrio a la terraza con vista al jardín.",
-          en: "Sleeping area of the Studio Duo with bed, TV, bedside lamp and glass door to the balcony overlooking the garden.",
-        },
-        caption: {
-          pt: "Área de dormir com acesso à varanda.",
-          es: "Zona de dormir con acceso a la terraza.",
-          en: "Sleeping area with access to the balcony.",
-        },
-      },
-      {
-        src: "/images/studios/studio-duo/foto-03.webp",
-        alt: {
-          pt: "Vista do Studio Duo a partir da cama: bancada de refeições, cozinha compacta, banheiro com box de vidro, roupeiro e porta de entrada.",
-          es: "Vista del Studio Duo desde la cama: barra para comer, cocina compacta, baño con mampara de vidrio, ropero y puerta de entrada.",
-          en: "View of the Studio Duo from the bed: dining counter, compact kitchen, bathroom with glass shower enclosure, wardrobe and front door.",
-        },
-        caption: {
-          pt: "Visão do studio de ponta a ponta.",
-          es: "Vista completa del studio, de punta a punta.",
-          en: "The full studio, end to end.",
-        },
-      },
-    ],
-    specs: [
-      // REVISAR: confirmar cada item com a equipe.
-      ...SHARED_SPEC_GROUPS,
-      ...RENT_SPEC_GROUPS,
-    ],
-    floorPlan: {
-      src: "/images/studios/planta-studio.webp",
-      alt: {
-        pt: "Planta baixa do Studio Duo: entrada com bancada de refeições, cozinha, banheiro, cama de casal e deck externo.",
-        es: "Planta baja del Studio Duo: entrada con barra para comer, cocina, baño, cama de matrimonio y deck exterior.",
-        en: "Floor plan of the Studio Duo: entrance with dining counter, kitchen, bathroom, double bed and outdoor deck.",
-      },
-    },
-  },
 ];
 
 export function getStudio(id: string): Studio | undefined {

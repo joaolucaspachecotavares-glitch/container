@@ -43,7 +43,7 @@ function unitsOf(block: CondoBlock, firstSlotNumber: number, studioId: string): 
 }
 
 // Todas as unidades sao o mesmo studio de 20 m2.
-const STUDIO_ID = "studio-compacto";
+const STUDIO_ID = "studio-20m2";
 
 export const condoUnits: CondoUnit[] = [
   ...unitsOf("frente", 1, STUDIO_ID),
