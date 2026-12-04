@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { countRecentLeads, getDb, insertLead } from "@/lib/db";
-import { validateLead, hasErrors, normalizeLead } from "@/lib/lead";
+import { isReadOnlyDeployment } from "@/lib/deployment";
+import { validateLead, hasErrors, honeypotTriggered, normalizeLead, parseLeadContext } from "@/lib/lead";
 import { log } from "@/lib/log";
 import { LEAD_RATE_LIMIT, clientIp, hashIp, isOverLeadLimit } from "@/lib/rate-limit";
 
@@ -9,7 +10,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * POST /api/lead
- * Grava um lead capturado no modal de entrada da landing page.
+ * Grava um lead do formulario da landing (painel da unidade ou formulario geral),
+ * com a unidade e a opcao de compra quando vierem do painel.
  *
  * Respostas:
  *  201 { ok: true }                 -> gravado
@@ -30,7 +32,7 @@ export async function POST(request: Request) {
   }
 
   // Honeypot: campo que humanos nunca preenchem.
-  if (typeof body.company === "string" && body.company.trim() !== "") {
+  if (honeypotTriggered(body)) {
     log.warn("lead.honeypot_triggered");
     return NextResponse.json({ ok: true }, { status: 201 });
   }
@@ -45,6 +47,12 @@ export async function POST(request: Request) {
   const errors = validateLead(input);
   if (hasErrors(errors)) {
     return NextResponse.json({ ok: false, errors }, { status: 400 });
+  }
+
+  // So leitura (previa, ou banco remoto fora da producao): responde como gravado, sem gravar.
+  if (isReadOnlyDeployment()) {
+    log.warn("lead.read_only_skipped");
+    return NextResponse.json({ ok: true }, { status: 201 });
   }
 
   const sql = getDb();
@@ -71,14 +79,16 @@ export async function POST(request: Request) {
       }
     }
 
-    const source = String(body.source ?? "modal-entrada").slice(0, 60);
+    const source = String(body.source ?? "formulario").slice(0, 60);
+    const context = parseLeadContext(body);
     await insertLead(sql, {
       ...normalizeLead(input),
       source,
       userAgent: (request.headers.get("user-agent") ?? "").slice(0, 300),
       ipHash,
+      ...context,
     });
-    log.info("lead.created", { source });
+    log.info("lead.created", { source, unit: context.unitCode, option: context.saleOption });
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (err) {
     log.error("lead.insert_failed", err);

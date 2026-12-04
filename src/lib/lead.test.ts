@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasErrors, normalizeLead, validateLead } from "./lead";
+import { hasErrors, normalizeLead, honeypotTriggered, parseLeadContext, validateLead } from "./lead";
 
 const valid = {
   name: "Maria Silva",
@@ -96,5 +96,34 @@ describe("normalizeLead", () => {
       email: null,
       consent: true,
     });
+  });
+});
+
+describe("parseLeadContext", () => {
+  it("keeps a valid unit code and option", () => {
+    expect(parseLeadContext({ unitCode: "205", option: "share" })).toEqual({ unitCode: "205", saleOption: "share" });
+    expect(parseLeadContext({ unitCode: "104", option: "waitlist" })).toEqual({ unitCode: "104", saleOption: "waitlist" });
+  });
+
+  it("drops anything that is not a 3-digit code or a known option", () => {
+    expect(parseLeadContext({ unitCode: "205'; DROP TABLE leads;--", option: "inteiro" })).toEqual({ unitCode: null, saleOption: null });
+    expect(parseLeadContext({ unitCode: 205, option: ["share"] })).toEqual({ unitCode: null, saleOption: null });
+    expect(parseLeadContext({ unitCode: "x".repeat(500) })).toEqual({ unitCode: null, saleOption: null });
+  });
+
+  it("is empty for a lead without a unit (general form)", () => {
+    expect(parseLeadContext({})).toEqual({ unitCode: null, saleOption: null });
+  });
+});
+
+describe("honeypotTriggered", () => {
+  it("flags a bot that filled the hidden field", () => {
+    expect(honeypotTriggered({ hp_url: "http://spam.example" })).toBe(true);
+  });
+
+  it("never drops a real lead: blank field, or a 'company' that autofill may fill", () => {
+    expect(honeypotTriggered({})).toBe(false);
+    expect(honeypotTriggered({ hp_url: "   " })).toBe(false);
+    expect(honeypotTriggered({ company: "Minha Empresa Ltda" })).toBe(false);
   });
 });

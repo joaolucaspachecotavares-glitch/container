@@ -10,14 +10,14 @@ import type { L10n } from "@/i18n/locales";
 const COPY = {
   eyebrow: { pt: "Vamos conversar", es: "Conversemos", en: "Let's talk" },
   title: {
-    pt: "Seu próximo espaço pode caber perfeitamente na sua vida",
-    es: "Tu próximo espacio puede encajar perfectamente en tu vida",
-    en: "Your next space can fit perfectly into your life",
+    pt: "Quer conhecer o studio antes de decidir?",
+    es: "¿Quieres conocer el monoambiente antes de decidir?",
+    en: "Want to see the studio before you decide?",
   },
   description: {
-    pt: "Consulte disponibilidade, tire dúvidas e agende uma visita. O jeito mais rápido de falar com a gente é pelo WhatsApp.",
-    es: "Consulta disponibilidad, resuelve tus dudas y agenda una visita. La forma más rápida de hablar con nosotros es por WhatsApp.",
-    en: "Check availability, ask your questions and book a visit. The fastest way to reach us is on WhatsApp.",
+    pt: "Tire dúvidas sobre a unidade inteira ou a cota e agende uma visita. O jeito mais rápido de falar com a gente é pelo WhatsApp.",
+    es: "Resuelve tus dudas sobre la unidad entera o la fracción y agenda una visita. La forma más rápida de hablar con nosotros es por WhatsApp.",
+    en: "Ask about the whole unit or a share and book a visit. The fastest way to reach us is on WhatsApp.",
   },
   cta: {
     pt: "Falar no WhatsApp",

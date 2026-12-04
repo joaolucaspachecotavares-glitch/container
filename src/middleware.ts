@@ -1,16 +1,32 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { routeLocale } from "@/i18n/paths";
 import { parseBasicAuth, safeEqual } from "@/lib/auth";
 
 /**
- * Protege /admin com HTTP Basic Auth.
- * Defina ADMIN_PASSWORD (e opcionalmente ADMIN_USER, padrao "admin") no ambiente.
- * Para trocar a senha: altere ADMIN_PASSWORD na Vercel e faca Redeploy.
+ * 1. Protege /admin com HTTP Basic Auth.
+ *    Defina ADMIN_PASSWORD (e opcionalmente ADMIN_USER, padrao "admin") no ambiente.
+ *    Para trocar a senha: altere ADMIN_PASSWORD na Vercel e faca Redeploy.
+ * 2. Idioma pela URL: "/" e "/studios/..." servem o portugues (reescrita interna para
+ *    /pt/...), "/pt/..." redireciona (301) para o caminho sem prefixo, /es e /en passam.
  */
 export const config = {
-  matcher: ["/admin/:path*"],
+  // Fora: arquivos internos do Next, API, imagem social, metricas da Vercel
+  // (/_vercel/insights e /_vercel/speed-insights) e qualquer arquivo com extensao.
+  matcher: ["/((?!_next/|_vercel/|api/|og/|.*\\..*).*)"],
 };
 
 export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return adminAuth(request);
+
+  const route = routeLocale(pathname);
+  if (route.action === "next") return NextResponse.next();
+  const url = request.nextUrl.clone();
+  url.pathname = route.path;
+  return route.action === "redirect" ? NextResponse.redirect(url, 301) : NextResponse.rewrite(url);
+}
+
+function adminAuth(request: NextRequest) {
   const expectedPass = process.env.ADMIN_PASSWORD;
   const expectedUser = process.env.ADMIN_USER || "admin";
 

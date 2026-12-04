@@ -9,14 +9,14 @@ import type { L10n } from "@/i18n/locales";
 const COPY = {
   eyebrow: { pt: "Benefícios", es: "Beneficios", en: "Benefits" },
   title: {
-    pt: "O que você ganha morando na Box Living",
-    es: "Lo que ganas al vivir en Box Living",
-    en: "What you gain by living at Box Living",
+    pt: "O que vem com cada studio",
+    es: "Lo que viene con cada monoambiente",
+    en: "What comes with every studio",
   },
   description: {
-    pt: "Vantagens concretas do primeiro dia: um espaço pronto, planejado e fácil de manter.",
-    es: "Ventajas concretas desde el primer día: un espacio listo, planificado y fácil de mantener.",
-    en: "Concrete advantages from day one: a ready, well-planned space that's easy to maintain.",
+    pt: "Um espaço pronto, planejado e fácil de manter, desde o primeiro dia de uso.",
+    es: "Un espacio listo, planificado y fácil de mantener, desde el primer día de uso.",
+    en: "A ready, well-planned space that's easy to look after, from your first day of use.",
   },
 } satisfies Record<string, L10n>;
 

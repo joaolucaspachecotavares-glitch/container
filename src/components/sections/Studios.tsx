@@ -10,24 +10,25 @@ import { StudioStatusBadge } from "@/components/studio/StudioStatusBadge";
 import { StudioPrice } from "@/components/studio/StudioPrice";
 import { studios } from "@/data/studios";
 import { buildWhatsAppUrl, studioWhatsAppMessage } from "@/lib/whatsapp";
+import { cn } from "@/lib/cn";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { L10n } from "@/i18n/locales";
 
 const COPY = {
   eyebrow: {
-    pt: "Studios disponíveis",
-    es: "Studios disponibles",
-    en: "Available studios",
+    pt: "O studio",
+    es: "El monoambiente",
+    en: "The studio",
   },
   title: {
-    pt: "Escolha o studio que combina com o seu momento",
-    es: "Elige el studio que combina con tu momento",
-    en: "Choose the studio that fits your moment",
+    pt: "Um tipo de studio, 16 unidades",
+    es: "Un tipo de monoambiente, 16 unidades",
+    en: "One type of studio, 16 units",
   },
   description: {
-    pt: "Unidades pensadas para diferentes rotinas. Metragens, valores e disponibilidade são confirmados pela equipe.",
-    es: "Unidades pensadas para distintas rutinas. Las metrajes, los valores y la disponibilidad los confirma el equipo.",
-    en: "Units designed for different routines. Sizes, prices and availability are confirmed by our team.",
+    pt: "Todas as unidades têm a mesma planta de 20 m². A situação de cada uma está no mapa, no topo da página.",
+    es: "Todas las unidades tienen la misma planta de 20 m². El estado de cada una está en el mapa, arriba de la página.",
+    en: "Every unit has the same 20 m² floor plan. The status of each one is on the map at the top of the page.",
   },
   // Seguido do nome do studio.
   viewDetailsFor: {
@@ -53,7 +54,8 @@ const COPY = {
 } satisfies Record<string, L10n>;
 
 export function Studios() {
-  const { t } = useLocale();
+  const { t, href } = useLocale();
+  const single = studios.length === 1;
 
   return (
     <Section id="studios" tone="white">
@@ -63,18 +65,22 @@ export function Studios() {
         description={t(COPY.description)}
       />
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {/* Um produto so: o card fica horizontal (foto ao lado) em vez de sozinho numa grade de 3 colunas. */}
+      <div className={single ? "mt-12" : "mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"}>
         {studios.map((studio, index) => {
           const isUnavailable = studio.status === "indisponivel";
-          const detailsHref = `/studios/${studio.id}`;
+          const detailsHref = href(`/studios/${studio.id}`);
           const studioName = t(studio.name);
           return (
             <Reveal
               key={studio.id}
               delay={index * 70}
-              className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft"
+              className={cn(
+                "flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft",
+                single && "md:flex-row",
+              )}
             >
-              <div className="relative">
+              <div className={cn("relative", single && "md:w-1/2 md:shrink-0")}>
                 <Link
                   href={detailsHref}
                   aria-label={`${t(COPY.viewDetailsFor)} ${studioName}`}
@@ -84,7 +90,7 @@ export function Studios() {
                     src={studio.image}
                     alt={t(studio.imageAlt)}
                     ratio="4/3"
-                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                    sizes={single ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"}
                     imageClassName="transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </Link>
@@ -124,7 +130,7 @@ export function Studios() {
                 </ul>
 
                 <div className="mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-t border-line pt-4">
-                  <StudioPrice studio={studio} />
+                  <StudioPrice />
                   <Link
                     href={detailsHref}
                     className="inline-flex items-center gap-1 text-sm font-semibold text-olive underline-offset-4 hover:underline"

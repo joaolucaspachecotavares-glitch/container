@@ -4,15 +4,18 @@ import Link from "next/link";
 import { Mail, MessageCircle, Instagram } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { navLinks, siteConfig } from "@/config/site";
+import { registrationLine } from "@/lib/registration";
 import { buildWhatsAppUrl, defaultWhatsAppMessage } from "@/lib/whatsapp";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { ui } from "@/i18n/ui";
+import { hasAnalytics, openCookiePreferences } from "./CookieConsent";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const { t } = useLocale();
+  const { t, href, locale } = useLocale();
+  const registration = registrationLine(siteConfig.legal.registration, locale);
 
   return (
     <footer className="bg-olive-dark text-cream">
@@ -33,7 +36,7 @@ export function Footer() {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={href(link.href)}
                     className="text-cream underline-offset-4 transition-colors hover:underline"
                   >
                     {t(link.label)}
@@ -93,20 +96,31 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link
-              href={siteConfig.privacyPolicyUrl}
+              href={href(siteConfig.privacyPolicyUrl)}
               className="text-cream underline-offset-4 transition-colors hover:underline"
             >
               {t(ui.privacyPolicy)}
             </Link>
             <Link
-              href={siteConfig.termsUrl}
+              href={href(siteConfig.termsUrl)}
               className="text-cream underline-offset-4 transition-colors hover:underline"
             >
               {t(ui.termsOfUse)}
             </Link>
+            {hasAnalytics && (
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="text-cream underline-offset-4 transition-colors hover:underline"
+              >
+                {t(ui.cookiePreferences)}
+              </button>
+            )}
             <LanguageSwitcher tone="dark" />
           </div>
         </div>
+
+        {registration && <p className="mt-6 text-xs text-cream">{registration}</p>}
 
         <p className="mt-6 max-w-3xl text-[11px] leading-relaxed text-cream">
           {t(siteConfig.contentDisclaimer)}

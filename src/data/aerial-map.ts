@@ -42,8 +42,10 @@ function unitsOf(block: CondoBlock, firstSlotNumber: number, studioId: string): 
   );
 }
 
+// Todas as unidades sao o mesmo studio de 20 m2.
+const STUDIO_ID = "studio-20m2";
+
 export const condoUnits: CondoUnit[] = [
-  // REVISAR: qual tipo de studio fica em cada bloco.
-  ...unitsOf("frente", 1, "studio-compacto"),
-  ...unitsOf("lado", 5, "studio-duo"),
+  ...unitsOf("frente", 1, STUDIO_ID),
+  ...unitsOf("lado", 5, STUDIO_ID),
 ];

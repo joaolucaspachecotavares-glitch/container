@@ -1,67 +1,28 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-import {
-  DEFAULT_LOCALE,
-  LOCALE_HTML_LANG,
-  LOCALE_STORAGE_KEY,
-  isLocale,
-  type L10n,
-  type Locale,
-} from "./locales";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { localePath } from "./paths";
+import type { L10n, Locale } from "./locales";
 
 interface LocaleContextValue {
   locale: Locale;
-  setLocale: (_locale: Locale) => void;
   /** Devolve a versao do texto no idioma atual. */
   t: (_text: L10n) => string;
+  /** Caminho de uma pagina do site no idioma atual (ex.: href("/#faq") -> "/es#faq"). */
+  href: (_path: string) => string;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 /**
- * Guarda o idioma escolhido. O servidor sempre renderiza em portugues; ao montar,
- * o provedor le a escolha salva (localStorage) e troca o texto. Assim nao ha
- * divergencia de hidratacao.
+ * O idioma vem da URL (/, /es, /en): o layout de app/[locale] o passa para ca, e o
+ * servidor ja renderiza no idioma certo. Trocar de idioma e trocar de URL.
  */
-export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-      if (isLocale(saved)) setLocaleState(saved);
-    } catch {
-      // Storage bloqueado (modo privado, politica do navegador): fica no padrao.
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = LOCALE_HTML_LANG[locale];
-  }, [locale]);
-
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-    try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-    } catch {
-      // Sem persistencia: a troca vale so para esta visita.
-    }
-  }, []);
-
+export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
   const value = useMemo<LocaleContextValue>(
-    () => ({ locale, setLocale, t: (text) => text[locale] }),
-    [locale, setLocale],
+    () => ({ locale, t: (text) => text[locale], href: (path) => localePath(locale, path) }),
+    [locale],
   );
-
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
 

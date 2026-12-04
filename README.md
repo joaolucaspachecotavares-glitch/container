@@ -2,7 +2,7 @@
 
 Landing page da **Box Living Studios**: locação de studios mobiliados
 construídos a partir de containers. Página única, focada em conversão via
-WhatsApp, com um modal de captura de leads como conversão secundária.
+WhatsApp, com um formulário de lead opcional no painel de cada unidade.
 
 - **Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS · `next/image` · `next/font` · Lucide React
 - **Animações:** apenas CSS/Tailwind + IntersectionObserver (respeita `prefers-reduced-motion`)
@@ -64,7 +64,7 @@ src/
                         InteriorTour, Process, Amenities, Sustainability,
                         Location, Testimonials, Faq, FinalCta
     gallery/            Gallery (filtros + mosaico), GalleryLightbox
-    lead/               LeadGateModal (modal de entrada na 1ª visita)
+    lead/               LeadForm (formulário do painel da unidade)
     ui/                 Button, Badge, Section, Container, Accordion,
                         Reveal, SmartImage
   data/                 studios.ts, gallery.ts, amenities.ts, faq.ts,
@@ -162,12 +162,12 @@ Para usar uma foto real: apague esse arquivo e coloque um
 
 ---
 
-## Captura de leads (modal de entrada)
+## Captura de leads (painel da unidade)
 
-Na **primeira visita**, um modal pede Nome, Celular e E-mail (com aceite da
-política de privacidade). Ao enviar, os dados vão para um banco Postgres.
-O visitante pode fechar em "Agora não" — o modal não volta a aparecer
-(controle por `localStorage`, chave `bls_lead_v1`).
+No painel de cada unidade do mapa, o link **"Receber planta e condições"** abre
+um formulário opcional com Nome, Celular e E-mail (com aceite da política de
+privacidade). O lead vai para o banco Postgres com a unidade e a opção de
+interesse (inteira, cota ou lista de espera). Nada abre sozinho.
 
 O botão do fim da página (seção "Vamos conversar") é **só o link do WhatsApp** —
 não tem mais formulário.
@@ -208,7 +208,7 @@ ADMIN_PASSWORD=alguma-senha
 ```
 
 Depois de criar o banco na Vercel você pode puxar as variáveis com
-`vercel env pull .env.local`. Sem `POSTGRES_URL`, o modal responde com erro
+`vercel env pull .env.local`. Sem `POSTGRES_URL`, o formulário responde com erro
 honesto (não finge que salvou) e o `/api/lead` retorna 503.
 
 ---

@@ -35,7 +35,7 @@ const COPY = {
 
 /** Conteudo da pagina 404 (cliente, para traduzir). O metadata fica em not-found.tsx. */
 export function NotFoundContent() {
-  const { t } = useLocale();
+  const { t, href } = useLocale();
 
   return (
     <PageShell>
@@ -54,10 +54,10 @@ export function NotFoundContent() {
             {t(COPY.body)}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button as="a" href="/" size="lg">
+            <Button as="a" href={href("/")} size="lg">
               {t(COPY.goHome)}
             </Button>
-            <Button as="a" href="/#studios" variant="secondary" size="lg">
+            <Button as="a" href={href("/#studios")} variant="secondary" size="lg">
               {t(COPY.seeStudios)}
             </Button>
           </div>

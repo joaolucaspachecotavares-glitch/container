@@ -2,13 +2,10 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LOCALES, type L10n } from "@/i18n/locales";
-import {
-  STUDIO_STATUS_LABEL,
-  formatRentIncludes,
-  formatStudioPrice,
-  getStudio,
-  studios,
-} from "./studios";
+import { formatBRL } from "@/lib/sales/present";
+import { STUDIO_STATUS_LABEL, getStudio, studios } from "./studios";
+import { condoUnits } from "./aerial-map";
+import { SALE_PRICES } from "./inventory";
 
 const publicFile = (src: string) => join(process.cwd(), "public", src);
 
@@ -43,34 +40,48 @@ describe("dados dos studios", () => {
   );
 });
 
-describe("getStudio / formatStudioPrice", () => {
+describe("getStudio", () => {
   it("encontra por id e retorna undefined para id desconhecido", () => {
     expect(getStudio(studios[0].id)).toBe(studios[0]);
     expect(getStudio("nao-existe")).toBeUndefined();
   });
+});
 
-  it("formata o valor em reais e trata preco nulo", () => {
-    expect(formatStudioPrice(1500).replace(/\s/g, " ")).toBe("R$ 1.500");
-    expect(formatStudioPrice(null)).toBe("Consulte valores");
-    expect(formatStudioPrice(null, "en")).toBe("Price on request");
+describe("ficha de venda", () => {
+  const groupText = (title: string) =>
+    studios[0].specs
+      .find((group) => group.title.pt === title)
+      ?.items.map((item) => item.pt)
+      .join(" | ");
+
+  it("não tem mais valor mensal nem condomínio de locação", () => {
+    expect(studios[0]).not.toHaveProperty("price");
+    expect(studios[0]).not.toHaveProperty("condoFee");
+  });
+
+  it("diz o que vem na compra: mobiliado, direito de uso, sem fração do terreno, contrato", () => {
+    const text = groupText("Na compra");
+    expect(text).toMatch(/mobiliado e equipado/i);
+    expect(text).toMatch(/direito de uso/i);
+    expect(text).toMatch(/não inclui fração do terreno/i);
+    expect(text).toMatch(/contrato particular de compra e venda com cessão de uso/i);
+  });
+
+  it("mostra a taxa de administração do inventário, dividida entre os cotistas", () => {
+    const text = groupText("Por mês") ?? "";
+    expect(text).toContain(formatBRL(SALE_PRICES.adminFeeMonth, "pt"));
+    expect(text).toMatch(/dividida entre os cotistas/);
   });
 });
 
-describe("aluguel e condominio", () => {
-  it("descreve as contas inclusas", () => {
-    expect(formatRentIncludes()).toBe("Água, luz e internet inclusas");
-    expect(formatRentIncludes("es")).toBe("Agua, luz e internet incluidos");
-    expect(formatRentIncludes("en")).toBe("Water, electricity and internet included");
+describe("um produto so: Studio 20 m²", () => {
+  it("tem um studio, em /studios/studio-20m2", () => {
+    expect(studios.map((s) => s.id)).toEqual(["studio-20m2"]);
+    expect(studios[0].name).toEqual({ pt: "Studio 20 m²", es: "Studio 20 m²", en: "20 m² Studio" });
   });
 
-  it.each(studios.map((s) => [s.name.pt, s] as const))(
-    "%s: condominio na ficha tecnica bate com condoFee",
-    (_, studio) => {
-      const extra = studio.specs.find((group) => group.title.pt === "Cobrado à parte");
-      if (studio.condoFee === null) return expect(extra).toBeUndefined();
-      expect(extra?.items.map((item) => item.pt).join(" ").replace(/\s/g, " ")).toContain(
-        formatStudioPrice(studio.condoFee).replace(/\s/g, " "),
-      );
-    },
-  );
+  it("todas as unidades do mapa abrem esse studio", () => {
+    expect(condoUnits).toHaveLength(16);
+    condoUnits.forEach((unit) => expect(unit.studioId, unit.id).toBe("studio-20m2"));
+  });
 });

@@ -59,9 +59,9 @@ export const processSteps: ProcessStep[] = [
   {
     step: { pt: "Depois", es: "Después", en: "After" },
     title: {
-      pt: "Studio pronto para morar",
-      es: "Studio listo para vivir",
-      en: "Studio ready to live in",
+      pt: "Studio pronto",
+      es: "Monoambiente listo",
+      en: "The finished studio",
     },
     description: {
       pt: "O módulo finalizado recebe acabamento, mobiliário e paisagismo, entregando um espaço confortável e contemporâneo.",

@@ -1,4 +1,5 @@
 import postgres from "postgres";
+import { databaseUrl, writesAllowed } from "./deployment";
 import { log } from "./log";
 import { MIGRATIONS } from "./migrations";
 
@@ -15,33 +16,13 @@ import { MIGRATIONS } from "./migrations";
  * ============================================================================
  */
 
-type Sql = ReturnType<typeof postgres>;
+export type Sql = ReturnType<typeof postgres>;
 
 let client: Sql | null = null;
 
-function connectionString(): string | null {
-  // Nomes padrao.
-  const direct =
-    process.env.POSTGRES_URL ||
-    process.env.DATABASE_URL ||
-    process.env.POSTGRES_PRISMA_URL;
-  if (direct) return direct;
-
-  // Fallback: integracoes (ex.: Neon na Vercel) prefixam as variaveis com o
-  // nome do banco, ex. "boxliving_POSTGRES_URL". Pega a versao pooled.
-  const keys = Object.keys(process.env);
-  const pooled = keys.find(
-    (k) => /_POSTGRES_URL$/.test(k) && !/NON_POOLING|NO_SSL/.test(k),
-  );
-  if (pooled && process.env[pooled]) return process.env[pooled] as string;
-
-  const anyUrl = keys.find((k) => /_(POSTGRES_URL|DATABASE_URL)$/.test(k));
-  return anyUrl ? (process.env[anyUrl] as string) ?? null : null;
-}
-
 /** Retorna o cliente Postgres (singleton) ou null se nao houver banco configurado. */
 export function getDb(): Sql | null {
-  const url = connectionString();
+  const url = databaseUrl();
   if (!url) return null;
 
   if (!client) {
@@ -59,8 +40,17 @@ export function getDb(): Sql | null {
 
 let schemaReady: Promise<void> | null = null;
 
-/** Aplica as migrations pendentes (uma vez por processo; tenta de novo se falhar). */
-function ensureSchema(sql: Sql): Promise<void> {
+/** Pode gravar neste banco? Decide pelo host da conexao em uso (ver deployment.ts). */
+export function canWrite(sql: Sql): boolean {
+  return writesAllowed(process.env, sql.options.host);
+}
+
+/**
+ * Aplica as migrations pendentes (uma vez por processo; tenta de novo se falhar).
+ * Fora da producao, num banco remoto, nao faz nada: ele pode ser o da producao.
+ */
+export function ensureSchema(sql: Sql): Promise<void> {
+  if (!canWrite(sql)) return Promise.resolve();
   if (!schemaReady) {
     schemaReady = runMigrations(sql).catch((error) => {
       schemaReady = null;
@@ -68,6 +58,11 @@ function ensureSchema(sql: Sql): Promise<void> {
     });
   }
   return schemaReady;
+}
+
+/** So para testes: esquece que as migrations ja rodaram neste processo. */
+export function resetSchemaCache(): void {
+  schemaReady = null;
 }
 
 async function runMigrations(sql: Sql): Promise<void> {
@@ -100,12 +95,15 @@ export async function insertLead(
     source: string;
     userAgent: string;
     ipHash: string | null;
+    unitCode?: string | null;
+    saleOption?: string | null;
   },
 ): Promise<void> {
+  if (!canWrite(sql)) throw new Error("Banco remoto fora da producao: so leitura.");
   await ensureSchema(sql);
   await sql`
-    INSERT INTO leads (name, phone, email, consent, source, user_agent, ip_hash)
-    VALUES (${lead.name}, ${lead.phone}, ${lead.email}, ${lead.consent}, ${lead.source}, ${lead.userAgent}, ${lead.ipHash})
+    INSERT INTO leads (name, phone, email, consent, source, user_agent, ip_hash, unit_code, sale_option)
+    VALUES (${lead.name}, ${lead.phone}, ${lead.email}, ${lead.consent}, ${lead.source}, ${lead.userAgent}, ${lead.ipHash}, ${lead.unitCode ?? null}, ${lead.saleOption ?? null})
   `;
 }
 
@@ -121,11 +119,15 @@ export async function countRecentLeads(sql: Sql, ipHash: string, minutes: number
   return row?.count ?? 0;
 }
 
-/** Leads mais recentes primeiro. Sem `limit`, retorna todos. */
+/**
+ * Leads mais recentes primeiro. Sem `limit`, retorna todos.
+ * `*` e nao a lista de colunas: numa previa (so leitura) o banco ainda nao tem as
+ * colunas das migrations novas, e a lista quebraria a aba Leads e o CSV.
+ */
 export async function listLeads(sql: Sql, limit?: number): Promise<LeadRow[]> {
   await ensureSchema(sql);
   const rows = await sql<LeadRow[]>`
-    SELECT id, name, phone, email, consent, source, user_agent, created_at
+    SELECT *
     FROM leads
     ORDER BY created_at DESC
     ${limit ? sql`LIMIT ${limit}` : sql``}
@@ -141,5 +143,8 @@ export interface LeadRow {
   consent: boolean;
   source: string | null;
   user_agent: string | null;
+  /** Ausente num banco que ainda nao rodou a migration 005. */
+  unit_code?: string | null;
+  sale_option?: string | null;
   created_at: string;
 }

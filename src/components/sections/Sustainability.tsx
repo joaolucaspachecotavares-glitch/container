@@ -50,7 +50,7 @@ const pillars: Array<{ icon: LucideIcon; title: L10n; description: L10n }> = [
       en: "Ongoing improvements",
     },
     description: {
-      pt: "Soluções adicionais de eficiência podem ser incorporadas e serão informadas pelo cliente.",
+      pt: "Soluções adicionais de eficiência podem ser incorporadas, e o cliente será informado.",
       es: "Podrán incorporarse soluciones adicionales de eficiencia, y se informará al cliente.",
       en: "Additional efficiency solutions may be added, and the client will be informed.",
     },

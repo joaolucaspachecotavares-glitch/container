@@ -15,10 +15,21 @@ import { Location } from "@/components/sections/Location";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { LeadGateModal } from "@/components/lead/LeadGateModal";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
+import { getInventory } from "@/lib/inventory";
+import { condoLd, faqLd } from "@/lib/structured-data";
 
-export default function HomePage() {
+// O estado das unidades vem do banco (cache de 5 min, renovado na hora pelo /admin).
+// Uma pagina montada com o inventario reserva (banco fora) nao fica congelada.
+export const revalidate = 300;
+
+// Título, descrição e hreflang da home vêm do layout do idioma ([locale]/layout.tsx).
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
+  const inventory = await getInventory();
   return (
     <>
       <SkipLink />
@@ -27,7 +38,7 @@ export default function HomePage() {
 
       <main id="conteudo">
         <span id="top" aria-hidden="true" />
-        <CondoAerialSection />
+        <CondoAerialSection inventory={inventory} />
         <Hero />
         <Concept />
         <Benefits />
@@ -45,7 +56,8 @@ export default function HomePage() {
 
       <Footer />
       <WhatsAppFloat />
-      <LeadGateModal />
+      <JsonLd data={condoLd(locale)} />
+      <JsonLd data={faqLd(locale)} />
     </>
   );
 }

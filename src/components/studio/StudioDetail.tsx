@@ -35,9 +35,9 @@ const COPY = {
   },
   aboutEyebrow: { pt: "Sobre o studio", es: "Sobre el studio", en: "About the studio" },
   aboutTitle: {
-    pt: "Como é morar no",
-    es: "Cómo es vivir en el",
-    en: "What it's like to live in",
+    pt: "Como é o",
+    es: "Cómo es el",
+    en: "A closer look at the",
   },
   galleryEyebrow: { pt: "Galeria", es: "Galería", en: "Gallery" },
   galleryTitle: {
@@ -57,9 +57,9 @@ const COPY = {
     en: "Everything included in the studio",
   },
   specsDescription: {
-    pt: "Itens e condições confirmados pela equipe no momento da proposta.",
-    es: "Ítems y condiciones confirmados por el equipo al momento de la propuesta.",
-    en: "Items and conditions confirmed by our team when the proposal is made.",
+    pt: "Os itens que vêm com o studio e o que a compra inclui.",
+    es: "Los artículos que vienen con el monoambiente y lo que incluye la compra.",
+    en: "The items that come with the studio and what the purchase includes.",
   },
   floorEyebrow: { pt: "Planta baixa", es: "Planta", en: "Floor plan" },
   floorTitle: {
@@ -75,7 +75,7 @@ const COPY = {
 } satisfies Record<string, L10n>;
 
 export function StudioDetail({ studio }: { studio: Studio }) {
-  const { t } = useLocale();
+  const { t, href } = useLocale();
   const studioName = t(studio.name);
   const whatsAppMessage = studioWhatsAppMessage(studioName);
   const isUnavailable = studio.status === "indisponivel";
@@ -85,7 +85,7 @@ export function StudioDetail({ studio }: { studio: Studio }) {
       <section className="bg-cream pt-28 pb-16 sm:pt-32 lg:pb-24">
         <Container>
           <Link
-            href="/#studios"
+            href={href("/#studios")}
             className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-olive"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function StudioDetail({ studio }: { studio: Studio }) {
               </div>
 
               <div className="mt-6 border-t border-line pt-5">
-                <StudioPrice studio={studio} size="lg" />
+                <StudioPrice size="lg" />
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">

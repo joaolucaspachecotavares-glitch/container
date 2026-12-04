@@ -65,14 +65,14 @@ export function localizeLastUpdated(value: string, locale: Locale): string {
 
 /** Layout das paginas legais (politica de privacidade, termos de uso). */
 export function LegalDocument({ title, children }: { title: string; children: ReactNode }) {
-  const { locale, t } = useLocale();
+  const { locale, t, href } = useLocale();
 
   return (
     <PageShell>
       <section className="bg-cream pt-28 pb-10 sm:pt-32">
         <Container className="max-w-3xl">
           <Link
-            href="/"
+            href={href("/")}
             className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-olive"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

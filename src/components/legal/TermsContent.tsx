@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { localePath } from "@/i18n/paths";
 import type { ReactNode } from "react";
 import { ContactChannel } from "@/components/legal/ContactChannel";
 import { LegalDocument, LegalSection } from "@/components/legal/LegalDocument";
@@ -14,6 +15,10 @@ const { legal, name, contact } = siteConfig;
 /*
  * Texto completo nos tres idiomas (mesma estrutura e titulos). O portugues e o
  * texto oficial; es e en sao traducoes de leitura.
+ *
+ * REVISAR (advogado): secao 1 trocou "locacao" por "compra e venda" (site de venda,
+ * etapa 5). O restante nao mudou. Avaliar tambem se precos publicados contam como
+ * oferta (CDC, art. 30) antes da publicacao.
  */
 const BODY: Record<Locale, ReactNode> = {
   pt: (
@@ -30,9 +35,9 @@ const BODY: Record<Locale, ReactNode> = {
           contato com a equipe. Ele tem caráter informativo:{" "}
           <strong className="text-ink">
             nenhuma informação publicada aqui constitui proposta, reserva ou
-            contrato de locação
+            contrato de compra e venda
           </strong>
-          . A locação só se formaliza por contrato assinado entre as partes.
+          . A compra só se formaliza por contrato assinado entre as partes.
         </p>
       </LegalSection>
 
@@ -75,7 +80,7 @@ const BODY: Record<Locale, ReactNode> = {
       <LegalSection title="6. Privacidade">
         <p>
           O tratamento dos seus dados pessoais está descrito na nossa{" "}
-          <Link className="font-medium text-olive underline" href={siteConfig.privacyPolicyUrl}>
+          <Link className="font-medium text-olive underline" href={localePath("pt", siteConfig.privacyPolicyUrl)}>
             política de privacidade
           </Link>
           .
@@ -130,9 +135,9 @@ const BODY: Record<Locale, ReactNode> = {
           carácter informativo:{" "}
           <strong className="text-ink">
             ninguna información publicada aquí constituye propuesta, reserva ni contrato
-            de alquiler
+            de compraventa
           </strong>
-          . El alquiler solo se formaliza mediante un contrato firmado por las partes.
+          . La compra solo se formaliza mediante un contrato firmado por las partes.
         </p>
       </LegalSection>
 
@@ -174,7 +179,7 @@ const BODY: Record<Locale, ReactNode> = {
       <LegalSection title="6. Privacidad">
         <p>
           El tratamiento de tus datos personales está descrito en nuestra{" "}
-          <Link className="font-medium text-olive underline" href={siteConfig.privacyPolicyUrl}>
+          <Link className="font-medium text-olive underline" href={localePath("es", siteConfig.privacyPolicyUrl)}>
             política de privacidad
           </Link>
           .
@@ -228,9 +233,9 @@ const BODY: Record<Locale, ReactNode> = {
           The site presents {name}&apos;s studios and lets you get in touch with our team.
           It is for information only:{" "}
           <strong className="text-ink">
-            nothing published here constitutes an offer, a reservation or a rental agreement
+            nothing published here constitutes an offer, a reservation or a purchase agreement
           </strong>
-          . A rental is only formalized through a contract signed by the parties.
+          . A purchase is only formalized through a contract signed by the parties.
         </p>
       </LegalSection>
 
@@ -272,7 +277,7 @@ const BODY: Record<Locale, ReactNode> = {
       <LegalSection title="6. Privacy">
         <p>
           The processing of your personal data is described in our{" "}
-          <Link className="font-medium text-olive underline" href={siteConfig.privacyPolicyUrl}>
+          <Link className="font-medium text-olive underline" href={localePath("en", siteConfig.privacyPolicyUrl)}>
             privacy policy
           </Link>
           .

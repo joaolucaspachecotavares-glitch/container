@@ -16,7 +16,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { t } = useLocale();
+  const { t, href } = useLocale();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -44,7 +44,7 @@ export function Header() {
       )}
     >
       <Container className="flex h-20 items-center justify-between">
-        <Link href="/#top" className="flex items-center" aria-label={t(ui.homeLinkLabel)}>
+        <Link href={href("/#top")} className="flex items-center" aria-label={t(ui.homeLinkLabel)}>
           <Logo width={76} />
         </Link>
 
@@ -53,7 +53,7 @@ export function Header() {
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={href(link.href)}
                   className="transition-colors hover:text-olive"
                 >
                   {t(link.label)}
@@ -93,7 +93,7 @@ export function Header() {
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={href(link.href)}
                   className="block rounded-lg px-2 py-3 transition-colors hover:bg-olive/5 hover:text-olive"
                   onClick={() => setMenuOpen(false)}
                 >

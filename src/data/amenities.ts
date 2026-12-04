@@ -18,11 +18,6 @@ export const amenities: Amenity[] = [
       es: "Internet de alta velocidad",
       en: "High-speed internet",
     },
-    detail: {
-      pt: "Inclusa no aluguel",
-      es: "Incluida en el alquiler",
-      en: "Included in the rent",
-    },
   },
   {
     icon: Trees,

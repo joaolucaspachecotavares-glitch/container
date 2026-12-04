@@ -53,9 +53,9 @@ export const ui = {
     en: "Contact",
   },
   footerTagline: {
-    pt: "Studios mobiliados construídos a partir de containers. Design inteligente, conforto e arquitetura sustentável.",
-    es: "Studios amueblados construidos a partir de contenedores. Diseño inteligente, confort y arquitectura sostenible.",
-    en: "Furnished studios built from shipping containers. Smart design, comfort and sustainable architecture.",
+    pt: "Studios de 20 m² feitos de container, à venda inteiros ou em cotas, em Ingleses, Florianópolis.",
+    es: "Monoambientes de 20 m² hechos con contenedores, en venta enteros o por fracciones, en Ingleses, Florianópolis.",
+    en: "20 m² studios built from containers, for sale whole or in shares, in Ingleses, Florianópolis.",
   },
   allRightsReserved: {
     pt: "Todos os direitos reservados.",
@@ -71,5 +71,10 @@ export const ui = {
     pt: "Termos de uso",
     es: "Términos de uso",
     en: "Terms of use",
+  },
+  cookiePreferences: {
+    pt: "Preferências de cookies",
+    es: "Preferencias de cookies",
+    en: "Cookie preferences",
   },
 } satisfies Record<string, L10n>;
