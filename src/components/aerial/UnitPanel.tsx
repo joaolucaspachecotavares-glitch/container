@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MessageCircle, X } from "lucide-react";
+import { ChevronDown, MessageCircle, X } from "lucide-react";
+import { LeadForm } from "@/components/lead/LeadForm";
 import { SmartImage } from "@/components/ui/SmartImage";
 import type { InventoryUnit } from "@/data/inventory";
 import type { Studio } from "@/data/studios";
@@ -33,6 +34,7 @@ const COPY = {
   plan: { pt: "Planta", es: "Planta", en: "Floor plan" },
   video: { pt: "Vídeo", es: "Video", en: "Video" },
   videoSoon: { pt: "Vídeo em breve", es: "Video próximamente", en: "Video coming soon" },
+  leadToggle: { pt: "Receber planta e condições", es: "Recibir planta y condiciones", en: "Get the floor plan and terms" },
   details: { pt: "Ver detalhes do studio", es: "Ver detalles del studio", en: "See studio details" },
   close: { pt: "Fechar", es: "Cerrar", en: "Close" },
   soldNote: {
@@ -75,6 +77,7 @@ interface UnitPanelProps {
 export function UnitPanel({ unit, studio, video, onClose }: UnitPanelProps) {
   const { t, locale } = useLocale();
   const [tab, setTab] = useState<"plan" | "video">("plan");
+  const [leadOpen, setLeadOpen] = useState(false);
   const offer = unitOffer(unit.sale);
   const options = purchaseOptions(offer);
   const total = unit.sale.sharesTotal;
@@ -163,6 +166,26 @@ export function UnitPanel({ unit, studio, video, onClose }: UnitPanelProps) {
               {t(BUTTON_LABEL[option])}
             </a>
           ))}
+        </div>
+      )}
+
+      {options.length > 0 && (
+        <div className="mt-4">
+          <button
+            type="button"
+            onClick={() => setLeadOpen((open) => !open)}
+            aria-expanded={leadOpen}
+            aria-controls={`lead-${unit.code}`}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-cream underline-offset-4 hover:underline"
+          >
+            {t(COPY.leadToggle)}
+            <ChevronDown className={cn("h-4 w-4 transition-transform", leadOpen && "rotate-180")} aria-hidden="true" />
+          </button>
+          {leadOpen && (
+            <div id={`lead-${unit.code}`} className="mt-3">
+              <LeadForm unitCode={unit.code} options={options} />
+            </div>
+          )}
         </div>
       )}
 

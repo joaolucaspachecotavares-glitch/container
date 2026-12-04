@@ -15,7 +15,6 @@ import { Location } from "@/components/sections/Location";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { LeadGateModal } from "@/components/lead/LeadGateModal";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { getInventory } from "@/lib/inventory";
 
@@ -51,7 +50,6 @@ export default async function HomePage() {
 
       <Footer />
       <WhatsAppFloat />
-      <LeadGateModal />
     </>
   );
 }
